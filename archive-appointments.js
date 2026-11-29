@@ -519,9 +519,49 @@ globalThis.BOOTLEG_ARCHIVE_APPOINTMENTS = {
           "type": "Special",
           "url": "https://archive.org/download/ChristmasSpecials/Victoria%20Wood%20As%20Seen%20On%20TV%20Xmas%20Special.ia.mp4"
         }
+      ],
+      "Star Spangled TV": [
+        {
+          "broadcast_end_seconds": 61174.32,
+          "broadcast_start_seconds": 55020,
+          "content_id": "archive-duets:little-miss-sunshine-2006",
+          "duration_seconds": 6154.32,
+          "seasonal_tags": [],
+          "show": "Little Miss Sunshine (2006)",
+          "source_page": "https://archive.org/details/duets-2000",
+          "title": "Little Miss Sunshine (2006)",
+          "type": "Movie",
+          "url": "https://archive.org/download/duets-2000/Little%20Miss%20Sunshine%20%282006%29.mp4"
+        }
       ]
     },
     "18": {
+      "GirlyPop": [
+        {
+          "broadcast_end_seconds": 61187.94,
+          "broadcast_start_seconds": 55320,
+          "content_id": "archive-duets:13-going-on-30-2004",
+          "duration_seconds": 5867.94,
+          "seasonal_tags": [],
+          "show": "13 Going on 30 (2004)",
+          "source_page": "https://archive.org/details/duets-2000",
+          "title": "13 Going on 30 (2004)",
+          "type": "Movie",
+          "url": "https://archive.org/download/duets-2000/13%20Going%20on%2030%20%282004%29.mp4"
+        },
+        {
+          "broadcast_end_seconds": 79143.66,
+          "broadcast_start_seconds": 72420,
+          "content_id": "archive-duets:duets-2000",
+          "duration_seconds": 6723.66,
+          "seasonal_tags": [],
+          "show": "Duets (2000)",
+          "source_page": "https://archive.org/details/duets-2000",
+          "title": "Duets (2000)",
+          "type": "Movie",
+          "url": "https://archive.org/download/duets-2000/Duets%20%282000%29.mp4"
+        }
+      ],
       "Off-Licence TV": [
         {
           "broadcast_end_seconds": 60921.04,
@@ -794,6 +834,18 @@ globalThis.BOOTLEG_ARCHIVE_APPOINTMENTS = {
           "title": "Dawson’s Creek — Merry Mayhem",
           "type": "Special",
           "url": "https://archive.org/download/christmas-episodes-and-specials/dawsons_creek_season_6_-_epodise_10__Christmas%20-%20Busy%20Philipps%2C%20Bianca%20Kajlich.mp4"
+        },
+        {
+          "broadcast_end_seconds": 78473.97,
+          "broadcast_start_seconds": 72660,
+          "content_id": "archive-duets:mean-girls-2004",
+          "duration_seconds": 5813.97,
+          "seasonal_tags": [],
+          "show": "Mean Girls (2004)",
+          "source_page": "https://archive.org/details/duets-2000",
+          "title": "Mean Girls (2004)",
+          "type": "Movie",
+          "url": "https://archive.org/download/duets-2000/Mean%20Girls%20%282004%29.mp4"
         }
       ],
       "Off-Licence TV": [
@@ -842,6 +894,18 @@ globalThis.BOOTLEG_ARCHIVE_APPOINTMENTS = {
           "title": "Mickey's Twice Upon a Christmas (2004)",
           "type": "Movie",
           "url": "https://archive.org/download/the-three-caballeros-1944_202502/Mickey%27s%20Twice%20Upon%20a%20Christmas%20%282004%29.ia.mp4"
+        },
+        {
+          "broadcast_end_seconds": 82643.67,
+          "broadcast_start_seconds": 75720,
+          "content_id": "archive-duets:charlie-and-the-chocolate-factory-2005",
+          "duration_seconds": 6923.67,
+          "seasonal_tags": [],
+          "show": "Charlie and The Chocolate Factory (2005)",
+          "source_page": "https://archive.org/details/duets-2000",
+          "title": "Charlie and The Chocolate Factory (2005)",
+          "type": "Movie",
+          "url": "https://archive.org/download/duets-2000/Charlie%20and%20The%20Chocolate%20Factory%20%282005%29.mp4"
         }
       ],
       "GirlyPop": [
@@ -858,6 +922,20 @@ globalThis.BOOTLEG_ARCHIVE_APPOINTMENTS = {
           "title": "Gossip Girl — Roman Holiday",
           "type": "Special",
           "url": "https://archive.org/download/christmas-episodes-and-specials/g0%24%24ip_gir%21_season_1_-_episode_11___christmas.mp4"
+        },
+        {
+          "broadcast_end_seconds": 78667.65,
+          "broadcast_start_seconds": 73020,
+          "content_id": "archive-duets:just-friends-2005",
+          "duration_seconds": 5647.65,
+          "seasonal_tags": [
+            "christmas"
+          ],
+          "show": "Just Friends (2005)",
+          "source_page": "https://archive.org/details/duets-2000",
+          "title": "Just Friends (2005)",
+          "type": "Movie",
+          "url": "https://archive.org/download/duets-2000/Just%20Friends%20%282005%29.mp4"
         }
       ],
       "Off-Licence TV": [
@@ -1240,6 +1318,20 @@ globalThis.BOOTLEG_ARCHIVE_APPOINTMENTS = {
       ]
     },
     "28": {
+      "GirlyPop": [
+        {
+          "broadcast_end_seconds": 61178.51,
+          "broadcast_start_seconds": 55260,
+          "content_id": "archive-duets:bring-it-on-2000",
+          "duration_seconds": 5918.51,
+          "seasonal_tags": [],
+          "show": "Bring It On (2000)",
+          "source_page": "https://archive.org/details/duets-2000",
+          "title": "Bring It On (2000)",
+          "type": "Movie",
+          "url": "https://archive.org/download/duets-2000/Bring%20It%20On%20%282000%29.mp4"
+        }
+      ],
       "Off-Licence TV": [
         {
           "broadcast_end_seconds": 61196.9,
