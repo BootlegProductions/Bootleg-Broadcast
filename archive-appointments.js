@@ -330,9 +330,69 @@ globalThis.BOOTLEG_ARCHIVE_APPOINTMENTS = {
           "url": "https://archive.org/download/img-3690/Brum.mp4"
         }
       ]
+    },
+    "30": {
+      "Star Spangled TV": [
+        {
+          "broadcast_end_seconds": 46741.22,
+          "broadcast_start_seconds": 45060,
+          "content_id": "joy-of-painting:s01e01",
+          "duration_seconds": 1681.22,
+          "show": "The Joy of Painting",
+          "source_page": "https://archive.org/details/the-joy-painting-almost-hd",
+          "title": "The Joy of Painting — S01E01 — A Walk in the Woods",
+          "type": "Episode",
+          "url": "https://archive.org/download/the-joy-painting-almost-hd/The%20Joy%20of%20Painting%20-%20S01E01%20-%20A%20Walk%20in%20the%20Woods%20%28Season%201%20Episode%201%29.mp4"
+        }
+      ]
     }
   },
   "12": {
+    "1": {
+      "Star Spangled TV": [
+        {
+          "broadcast_end_seconds": 59312.19,
+          "broadcast_start_seconds": 57600,
+          "content_id": "joy-of-painting:s01e02",
+          "duration_seconds": 1712.19,
+          "show": "The Joy of Painting",
+          "source_page": "https://archive.org/details/the-joy-painting-almost-hd",
+          "title": "The Joy of Painting — S01E02 — Mt. McKinley",
+          "type": "Episode",
+          "url": "https://archive.org/download/the-joy-painting-almost-hd/The%20Joy%20of%20Painting%20-%20S01E02%20-%20Mt.%20McKinley%20%28Season%201%20Episode%202%29.mp4"
+        }
+      ]
+    },
+    "10": {
+      "Star Spangled TV": [
+        {
+          "broadcast_end_seconds": 59287.21,
+          "broadcast_start_seconds": 57600,
+          "content_id": "joy-of-painting:s01e11",
+          "duration_seconds": 1687.21,
+          "show": "The Joy of Painting",
+          "source_page": "https://archive.org/details/the-joy-painting-almost-hd",
+          "title": "The Joy of Painting — S01E11 — Winter Glow",
+          "type": "Episode",
+          "url": "https://archive.org/download/the-joy-painting-almost-hd/The%20Joy%20of%20Painting%20-%20S01E11%20-%20Winter%20Glow%20%28Season%201%20Episode%2011%29.mp4"
+        }
+      ]
+    },
+    "11": {
+      "Star Spangled TV": [
+        {
+          "broadcast_end_seconds": 59299.56,
+          "broadcast_start_seconds": 57600,
+          "content_id": "joy-of-painting:s01e12",
+          "duration_seconds": 1699.56,
+          "show": "The Joy of Painting",
+          "source_page": "https://archive.org/details/the-joy-painting-almost-hd",
+          "title": "The Joy of Painting — S01E12 — Snow Fall",
+          "type": "Episode",
+          "url": "https://archive.org/download/the-joy-painting-almost-hd/The%20Joy%20of%20Painting%20-%20S01E12%20-%20Snow%20Fall%20%28Season%201%20Episode%2012%29.mp4"
+        }
+      ]
+    },
     "12": {
       "Cartoons Cartoons": [
         {
@@ -364,6 +424,19 @@ globalThis.BOOTLEG_ARCHIVE_APPOINTMENTS = {
           "title": "Ghosts — The Ghost of Christmas",
           "type": "Special",
           "url": "https://archive.org/download/ChristmasSpecials/Ghosts%20-%20The%20Ghost%20of%20Christmas.ia.mp4"
+        }
+      ],
+      "Star Spangled TV": [
+        {
+          "broadcast_end_seconds": 59314.61,
+          "broadcast_start_seconds": 57600,
+          "content_id": "joy-of-painting:s01e13",
+          "duration_seconds": 1714.61,
+          "show": "The Joy of Painting",
+          "source_page": "https://archive.org/details/the-joy-painting-almost-hd",
+          "title": "The Joy of Painting — S01E13 — Final Reflections",
+          "type": "Episode",
+          "url": "https://archive.org/download/the-joy-painting-almost-hd/The%20Joy%20of%20Painting%20-%20S01E13%20-%20Final%20Reflections%20%28Season%201%20Episode%2013%29.mp4"
         }
       ]
     },
@@ -415,6 +488,19 @@ globalThis.BOOTLEG_ARCHIVE_APPOINTMENTS = {
           "type": "Special",
           "url": "https://archive.org/download/ChristmasSpecials/Trollied%20A%20Christmas%20Carol%20%282015%29%20S05E09.mp4"
         }
+      ],
+      "Star Spangled TV": [
+        {
+          "broadcast_end_seconds": 59211.52,
+          "broadcast_start_seconds": 57600,
+          "content_id": "joy-of-painting:s02e01",
+          "duration_seconds": 1611.52,
+          "show": "The Joy of Painting",
+          "source_page": "https://archive.org/details/the-joy-painting-almost-hd",
+          "title": "The Joy of Painting — S02E01 — Meadow Lake",
+          "type": "Episode",
+          "url": "https://archive.org/download/the-joy-painting-almost-hd/The%20Joy%20of%20Painting%20-%20S02E01%20-%20Meadow%20Lake%20%28Season%202%20Episode%201%29.mp4"
+        }
       ]
     },
     "14": {
@@ -449,6 +535,19 @@ globalThis.BOOTLEG_ARCHIVE_APPOINTMENTS = {
           "type": "Special",
           "url": "https://archive.org/download/ChristmasSpecials/Dinnerladies.Christmas.98.S01E05.ia.mp4"
         }
+      ],
+      "Star Spangled TV": [
+        {
+          "broadcast_end_seconds": 59262.84,
+          "broadcast_start_seconds": 57660,
+          "content_id": "joy-of-painting:s02e02",
+          "duration_seconds": 1602.84,
+          "show": "The Joy of Painting",
+          "source_page": "https://archive.org/details/the-joy-painting-almost-hd",
+          "title": "The Joy of Painting — S02E02 — Winter Sun",
+          "type": "Episode",
+          "url": "https://archive.org/download/the-joy-painting-almost-hd/The%20Joy%20of%20Painting%20-%20S02E02%20-%20Winter%20Sun%20%28Season%202%20Episode%202%29.mp4"
+        }
       ]
     },
     "15": {
@@ -466,6 +565,19 @@ globalThis.BOOTLEG_ARCHIVE_APPOINTMENTS = {
           "title": "Upstart Crow — A Christmas Crow",
           "type": "Special",
           "url": "https://archive.org/download/ChristmasSpecials/Upstart%20Crow%20-%20Series%202%207.%20A%20Christmas%20Crow.ia.mp4"
+        }
+      ],
+      "Star Spangled TV": [
+        {
+          "broadcast_end_seconds": 59206.25,
+          "broadcast_start_seconds": 57600,
+          "content_id": "joy-of-painting:s02e03",
+          "duration_seconds": 1606.25,
+          "show": "The Joy of Painting",
+          "source_page": "https://archive.org/details/the-joy-painting-almost-hd",
+          "title": "The Joy of Painting — S02E03 — Ebony Sea",
+          "type": "Episode",
+          "url": "https://archive.org/download/the-joy-painting-almost-hd/The%20Joy%20of%20Painting%20-%20S02E03%20-%20Ebony%20Sea%20%28Season%202%20Episode%203%29.mp4"
         }
       ]
     },
@@ -500,6 +612,19 @@ globalThis.BOOTLEG_ARCHIVE_APPOINTMENTS = {
           "title": "The Thin Blue Line — Yuletide Spirit",
           "type": "Special",
           "url": "https://archive.org/download/ChristmasSpecials/TheThinBlueLineYuletideSpiritS01e07.mp4"
+        }
+      ],
+      "Star Spangled TV": [
+        {
+          "broadcast_end_seconds": 59212.89,
+          "broadcast_start_seconds": 57600,
+          "content_id": "joy-of-painting:s02e04",
+          "duration_seconds": 1612.89,
+          "show": "The Joy of Painting",
+          "source_page": "https://archive.org/details/the-joy-painting-almost-hd",
+          "title": "The Joy of Painting — S02E04 — Shades of Grey",
+          "type": "Episode",
+          "url": "https://archive.org/download/the-joy-painting-almost-hd/The%20Joy%20of%20Painting%20-%20S02E04%20-%20Shades%20of%20Grey%20%28Season%202%20Episode%204%29.mp4"
         }
       ]
     },
@@ -576,6 +701,19 @@ globalThis.BOOTLEG_ARCHIVE_APPOINTMENTS = {
           "title": "Absolutely Fabulous — Cold Turkey",
           "type": "Special",
           "url": "https://archive.org/download/ChristmasSpecials/Absolutely.Fabulous.Cold.Turkey.ia.mp4"
+        }
+      ],
+      "Star Spangled TV": [
+        {
+          "broadcast_end_seconds": 59218.97,
+          "broadcast_start_seconds": 57600,
+          "content_id": "joy-of-painting:s02e05",
+          "duration_seconds": 1618.97,
+          "show": "The Joy of Painting",
+          "source_page": "https://archive.org/details/the-joy-painting-almost-hd",
+          "title": "The Joy of Painting — S02E05 — Autumn Splendor",
+          "type": "Episode",
+          "url": "https://archive.org/download/the-joy-painting-almost-hd/The%20Joy%20of%20Painting%20-%20S02E05%20-%20Autumn%20Splendor%20%28Season%202%20Episode%205%29.mp4"
         }
       ]
     },
@@ -675,6 +813,21 @@ globalThis.BOOTLEG_ARCHIVE_APPOINTMENTS = {
         }
       ]
     },
+    "2": {
+      "Star Spangled TV": [
+        {
+          "broadcast_end_seconds": 59102.47,
+          "broadcast_start_seconds": 57600,
+          "content_id": "joy-of-painting:s01e03",
+          "duration_seconds": 1502.47,
+          "show": "The Joy of Painting",
+          "source_page": "https://archive.org/details/the-joy-painting-almost-hd",
+          "title": "The Joy of Painting — S01E03 — Ebony Sunset",
+          "type": "Episode",
+          "url": "https://archive.org/download/the-joy-painting-almost-hd/The%20Joy%20of%20Painting%20-%20S01E03%20-%20Ebony%20Sunset%20%28Season%201%20Episode%203%29.mp4"
+        }
+      ]
+    },
     "20": {
       "GirlyPop": [
         {
@@ -736,6 +889,17 @@ globalThis.BOOTLEG_ARCHIVE_APPOINTMENTS = {
           "title": "The Magic School Bus — Holiday Special",
           "type": "Special",
           "url": "https://archive.org/download/img-3690/The%20Magic%20School%20Bus%20-%20Holiday%20Special.mp4"
+        },
+        {
+          "broadcast_end_seconds": 60834.77,
+          "broadcast_start_seconds": 59220,
+          "content_id": "joy-of-painting:s02e06",
+          "duration_seconds": 1614.77,
+          "show": "The Joy of Painting",
+          "source_page": "https://archive.org/details/the-joy-painting-almost-hd",
+          "title": "The Joy of Painting — S02E06 — Black River",
+          "type": "Episode",
+          "url": "https://archive.org/download/the-joy-painting-almost-hd/The%20Joy%20of%20Painting%20-%20S02E06%20-%20Black%20River%20%28Season%202%20Episode%206%29.mp4"
         }
       ]
     },
@@ -787,6 +951,17 @@ globalThis.BOOTLEG_ARCHIVE_APPOINTMENTS = {
         }
       ],
       "Star Spangled TV": [
+        {
+          "broadcast_end_seconds": 59212.08,
+          "broadcast_start_seconds": 57600,
+          "content_id": "joy-of-painting:s02e07",
+          "duration_seconds": 1612.08,
+          "show": "The Joy of Painting",
+          "source_page": "https://archive.org/details/the-joy-painting-almost-hd",
+          "title": "The Joy of Painting — S02E07 — Brown Mountain",
+          "type": "Episode",
+          "url": "https://archive.org/download/the-joy-painting-almost-hd/The%20Joy%20of%20Painting%20-%20S02E07%20-%20Brown%20Mountain%20%28Season%202%20Episode%207%29.mp4"
+        },
         {
           "broadcast_end_seconds": 61035.76,
           "broadcast_start_seconds": 59700,
@@ -909,6 +1084,19 @@ globalThis.BOOTLEG_ARCHIVE_APPOINTMENTS = {
           "type": "Special",
           "url": "https://archive.org/download/christmas-episodes-and-specials/outnumbered_season_4_-_episode_07___christmas%20SPECIAL.mp4"
         }
+      ],
+      "Star Spangled TV": [
+        {
+          "broadcast_end_seconds": 59211.59,
+          "broadcast_start_seconds": 57600,
+          "content_id": "joy-of-painting:s02e08",
+          "duration_seconds": 1611.59,
+          "show": "The Joy of Painting",
+          "source_page": "https://archive.org/details/the-joy-painting-almost-hd",
+          "title": "The Joy of Painting — S02E08 — Reflections",
+          "type": "Episode",
+          "url": "https://archive.org/download/the-joy-painting-almost-hd/The%20Joy%20of%20Painting%20-%20S02E08%20-%20Reflections%20%28Season%202%20Episode%208%29.mp4"
+        }
       ]
     },
     "23": {
@@ -1017,6 +1205,17 @@ globalThis.BOOTLEG_ARCHIVE_APPOINTMENTS = {
         }
       ],
       "Star Spangled TV": [
+        {
+          "broadcast_end_seconds": 57595.32,
+          "broadcast_start_seconds": 55980,
+          "content_id": "joy-of-painting:s02e09",
+          "duration_seconds": 1615.32,
+          "show": "The Joy of Painting",
+          "source_page": "https://archive.org/details/the-joy-painting-almost-hd",
+          "title": "The Joy of Painting — S02E09 — Black and White Seascape",
+          "type": "Episode",
+          "url": "https://archive.org/download/the-joy-painting-almost-hd/The%20Joy%20of%20Painting%20-%20S02E09%20-%20Black%20and%20White%20Seascape%20%28Season%202%20Episode%209%29.mp4"
+        },
         {
           "broadcast_end_seconds": 60643.83,
           "broadcast_start_seconds": 57600,
@@ -1410,6 +1609,19 @@ globalThis.BOOTLEG_ARCHIVE_APPOINTMENTS = {
           "url": "https://archive.org/download/ChristmasSpecials/TheFastShow.s03e00.christmasSpecial.mp4"
         }
       ],
+      "Star Spangled TV": [
+        {
+          "broadcast_end_seconds": 59280.7,
+          "broadcast_start_seconds": 57660,
+          "content_id": "joy-of-painting:s02e10",
+          "duration_seconds": 1620.7,
+          "show": "The Joy of Painting",
+          "source_page": "https://archive.org/details/the-joy-painting-almost-hd",
+          "title": "The Joy of Painting — S02E10 — Lazy River",
+          "type": "Episode",
+          "url": "https://archive.org/download/the-joy-painting-almost-hd/The%20Joy%20of%20Painting%20-%20S02E10%20-%20Lazy%20River%20%28Season%202%20Episode%2010%29.mp4"
+        }
+      ],
       "What": [
         {
           "broadcast_end_seconds": 61084.45,
@@ -1471,6 +1683,19 @@ globalThis.BOOTLEG_ARCHIVE_APPOINTMENTS = {
           "type": "Special",
           "url": "https://archive.org/download/ChristmasSpecials/LarkRiseToCandlefordChristmas2008S2e1.mp4"
         }
+      ],
+      "Star Spangled TV": [
+        {
+          "broadcast_end_seconds": 59210.52,
+          "broadcast_start_seconds": 57600,
+          "content_id": "joy-of-painting:s02e11",
+          "duration_seconds": 1610.52,
+          "show": "The Joy of Painting",
+          "source_page": "https://archive.org/details/the-joy-painting-almost-hd",
+          "title": "The Joy of Painting — S02E11 — Black Waterfall",
+          "type": "Episode",
+          "url": "https://archive.org/download/the-joy-painting-almost-hd/The%20Joy%20of%20Painting%20-%20S02E11%20-%20Black%20Waterfall%20%28Season%202%20Episode%2011%29.mp4"
+        }
       ]
     },
     "29": {
@@ -1505,6 +1730,64 @@ globalThis.BOOTLEG_ARCHIVE_APPOINTMENTS = {
           "type": "Special",
           "url": "https://archive.org/download/ChristmasSpecials/Trigger.happy.tv.christmas.special.mp4"
         }
+      ],
+      "Star Spangled TV": [
+        {
+          "broadcast_end_seconds": 59202.61,
+          "broadcast_start_seconds": 57600,
+          "content_id": "joy-of-painting:s02e12",
+          "duration_seconds": 1602.61,
+          "show": "The Joy of Painting",
+          "source_page": "https://archive.org/details/the-joy-painting-almost-hd",
+          "title": "The Joy of Painting — S02E12 — Mountain Waterfall",
+          "type": "Episode",
+          "url": "https://archive.org/download/the-joy-painting-almost-hd/The%20Joy%20of%20Painting%20-%20S02E12%20-%20Mountain%20Waterfall%20%28Season%202%20Episode%2012%29.mp4"
+        }
+      ]
+    },
+    "3": {
+      "Star Spangled TV": [
+        {
+          "broadcast_end_seconds": 59299.61,
+          "broadcast_start_seconds": 57600,
+          "content_id": "joy-of-painting:s01e04",
+          "duration_seconds": 1699.61,
+          "show": "The Joy of Painting",
+          "source_page": "https://archive.org/details/the-joy-painting-almost-hd",
+          "title": "The Joy of Painting — S01E04 — Winter Mist",
+          "type": "Episode",
+          "url": "https://archive.org/download/the-joy-painting-almost-hd/The%20Joy%20of%20Painting%20-%20S01E04%20-%20Winter%20Mist%20%28Season%201%20Episode%204%29.mp4"
+        }
+      ]
+    },
+    "30": {
+      "Star Spangled TV": [
+        {
+          "broadcast_end_seconds": 59201.71,
+          "broadcast_start_seconds": 57600,
+          "content_id": "joy-of-painting:s02e13",
+          "duration_seconds": 1601.71,
+          "show": "The Joy of Painting",
+          "source_page": "https://archive.org/details/the-joy-painting-almost-hd",
+          "title": "The Joy of Painting — S02E13 — Final Grace",
+          "type": "Episode",
+          "url": "https://archive.org/download/the-joy-painting-almost-hd/The%20Joy%20of%20Painting%20-%20S02E13%20-%20Final%20Grace%20%28Season%202%20Episode%2013%29.mp4"
+        }
+      ]
+    },
+    "4": {
+      "Star Spangled TV": [
+        {
+          "broadcast_end_seconds": 59296.82,
+          "broadcast_start_seconds": 57600,
+          "content_id": "joy-of-painting:s01e05",
+          "duration_seconds": 1696.82,
+          "show": "The Joy of Painting",
+          "source_page": "https://archive.org/details/the-joy-painting-almost-hd",
+          "title": "The Joy of Painting — S01E05 — Quiet Stream",
+          "type": "Episode",
+          "url": "https://archive.org/download/the-joy-painting-almost-hd/The%20Joy%20of%20Painting%20-%20S01E05%20-%20Quiet%20Stream%20%28Season%201%20Episode%205%29.mp4"
+        }
       ]
     },
     "5": {
@@ -1522,6 +1805,19 @@ globalThis.BOOTLEG_ARCHIVE_APPOINTMENTS = {
           "title": "Ben 10 — Merry Christmas",
           "type": "Special",
           "url": "https://archive.org/download/img-3690/Ben%2010%20-%20Merry%20Christmas.mp4"
+        }
+      ],
+      "Star Spangled TV": [
+        {
+          "broadcast_end_seconds": 59324.87,
+          "broadcast_start_seconds": 57600,
+          "content_id": "joy-of-painting:s01e06",
+          "duration_seconds": 1724.87,
+          "show": "The Joy of Painting",
+          "source_page": "https://archive.org/details/the-joy-painting-almost-hd",
+          "title": "The Joy of Painting — S01E06 — Winter Moon",
+          "type": "Episode",
+          "url": "https://archive.org/download/the-joy-painting-almost-hd/The%20Joy%20of%20Painting%20-%20S01E06%20-%20Winter%20Moon%20%28Season%201%20Episode%206%29.mp4"
         }
       ]
     },
@@ -1556,6 +1852,64 @@ globalThis.BOOTLEG_ARCHIVE_APPOINTMENTS = {
           "title": "TaleSpin — Jolly Molly Christmas",
           "type": "Special",
           "url": "https://archive.org/download/img-3690/TaleSpin%20-%20Jolly%20Molly%20Christmas.mp4"
+        }
+      ],
+      "Star Spangled TV": [
+        {
+          "broadcast_end_seconds": 59306.95,
+          "broadcast_start_seconds": 57600,
+          "content_id": "joy-of-painting:s01e07",
+          "duration_seconds": 1706.95,
+          "show": "The Joy of Painting",
+          "source_page": "https://archive.org/details/the-joy-painting-almost-hd",
+          "title": "The Joy of Painting — S01E07 — Autumn Mountain",
+          "type": "Episode",
+          "url": "https://archive.org/download/the-joy-painting-almost-hd/The%20Joy%20of%20Painting%20-%20S01E07%20-%20Autumn%20Mountain%20%28Season%201%20Episode%207%29.mp4"
+        }
+      ]
+    },
+    "7": {
+      "Star Spangled TV": [
+        {
+          "broadcast_end_seconds": 59360.12,
+          "broadcast_start_seconds": 57660,
+          "content_id": "joy-of-painting:s01e08",
+          "duration_seconds": 1700.12,
+          "show": "The Joy of Painting",
+          "source_page": "https://archive.org/details/the-joy-painting-almost-hd",
+          "title": "The Joy of Painting — S01E08 — Peaceful Valley",
+          "type": "Episode",
+          "url": "https://archive.org/download/the-joy-painting-almost-hd/The%20Joy%20of%20Painting%20-%20S01E08%20-%20Peaceful%20Valley%20%28Season%201%20Episode%208%29.mp4"
+        }
+      ]
+    },
+    "8": {
+      "Star Spangled TV": [
+        {
+          "broadcast_end_seconds": 59971.17,
+          "broadcast_start_seconds": 58260,
+          "content_id": "joy-of-painting:s01e09",
+          "duration_seconds": 1711.17,
+          "show": "The Joy of Painting",
+          "source_page": "https://archive.org/details/the-joy-painting-almost-hd",
+          "title": "The Joy of Painting — S01E09 — Seascape",
+          "type": "Episode",
+          "url": "https://archive.org/download/the-joy-painting-almost-hd/The%20Joy%20of%20Painting%20-%20S01E09%20-%20Seascape%20%28Season%201%20Episode%209%29.mp4"
+        }
+      ]
+    },
+    "9": {
+      "Star Spangled TV": [
+        {
+          "broadcast_end_seconds": 59302.58,
+          "broadcast_start_seconds": 57600,
+          "content_id": "joy-of-painting:s01e10",
+          "duration_seconds": 1702.58,
+          "show": "The Joy of Painting",
+          "source_page": "https://archive.org/details/the-joy-painting-almost-hd",
+          "title": "The Joy of Painting — S01E10 — Mountain Lake",
+          "type": "Episode",
+          "url": "https://archive.org/download/the-joy-painting-almost-hd/The%20Joy%20of%20Painting%20-%20S01E10%20-%20Mountain%20Lake%20%28Season%201%20Episode%2010%29.mp4"
         }
       ]
     }
