@@ -349,6 +349,22 @@ globalThis.BOOTLEG_ARCHIVE_APPOINTMENTS = {
           "type": "Special",
           "url": "https://archive.org/download/img-3690/Regular%20Show%20-%20The%20Christmas%20Special%20.mp4"
         }
+      ],
+      "Off-Licence TV": [
+        {
+          "broadcast_end_seconds": 61168.08,
+          "broadcast_start_seconds": 59400,
+          "content_id": "archive-british-christmas:a2a17f003620d4",
+          "duration_seconds": 1768.08,
+          "seasonal_tags": [
+            "christmas"
+          ],
+          "show": "Ghosts",
+          "source_page": "https://archive.org/details/ChristmasSpecials",
+          "title": "Ghosts — The Ghost of Christmas",
+          "type": "Special",
+          "url": "https://archive.org/download/ChristmasSpecials/Ghosts%20-%20The%20Ghost%20of%20Christmas.ia.mp4"
+        }
       ]
     },
     "13": {
@@ -383,6 +399,58 @@ globalThis.BOOTLEG_ARCHIVE_APPOINTMENTS = {
           "type": "Special",
           "url": "https://archive.org/download/img-3690/Kim%20Possible%20-%20A%20Very%20Possible%20Christmas.mp4"
         }
+      ],
+      "Off-Licence TV": [
+        {
+          "broadcast_end_seconds": 61143.61,
+          "broadcast_start_seconds": 58500,
+          "content_id": "archive-british-christmas:eaded777d45362",
+          "duration_seconds": 2643.61,
+          "seasonal_tags": [
+            "christmas"
+          ],
+          "show": "Trollied",
+          "source_page": "https://archive.org/details/ChristmasSpecials",
+          "title": "Trollied — A Christmas Carol",
+          "type": "Special",
+          "url": "https://archive.org/download/ChristmasSpecials/Trollied%20A%20Christmas%20Carol%20%282015%29%20S05E09.mp4"
+        }
+      ]
+    },
+    "14": {
+      "Off-Licence TV": [
+        {
+          "broadcast_end_seconds": 61109.16,
+          "broadcast_start_seconds": 59400,
+          "content_id": "archive-british-christmas:1f6e6c4df6ca60",
+          "duration_seconds": 1709.16,
+          "seasonal_tags": [
+            "christmas"
+          ],
+          "show": "Dinnerladies",
+          "source_page": "https://archive.org/details/ChristmasSpecials",
+          "title": "Dinnerladies — Christmas Special (1998)",
+          "type": "Special",
+          "url": "https://archive.org/download/ChristmasSpecials/Dinnerladies.Christmas.98.S01E05.ia.mp4"
+        }
+      ]
+    },
+    "15": {
+      "Off-Licence TV": [
+        {
+          "broadcast_end_seconds": 61155.28,
+          "broadcast_start_seconds": 58800,
+          "content_id": "archive-british-christmas:8be208ecfa70ef",
+          "duration_seconds": 2355.28,
+          "seasonal_tags": [
+            "christmas"
+          ],
+          "show": "Upstart Crow",
+          "source_page": "https://archive.org/details/ChristmasSpecials",
+          "title": "Upstart Crow — A Christmas Crow",
+          "type": "Special",
+          "url": "https://archive.org/download/ChristmasSpecials/Upstart%20Crow%20-%20Series%202%207.%20A%20Christmas%20Crow.ia.mp4"
+        }
       ]
     },
     "16": {
@@ -400,6 +468,58 @@ globalThis.BOOTLEG_ARCHIVE_APPOINTMENTS = {
           "title": "Community — Comparative Religion",
           "type": "Special",
           "url": "https://archive.org/download/christmas-episodes-and-specials/community-_season_01_-_episode_12___christmas.mp4"
+        }
+      ],
+      "Off-Licence TV": [
+        {
+          "broadcast_end_seconds": 61146.47,
+          "broadcast_start_seconds": 59400,
+          "content_id": "archive-british-christmas:a4ced97e51de10",
+          "duration_seconds": 1746.47,
+          "seasonal_tags": [
+            "christmas"
+          ],
+          "show": "The Thin Blue Line",
+          "source_page": "https://archive.org/details/ChristmasSpecials",
+          "title": "The Thin Blue Line — Yuletide Spirit",
+          "type": "Special",
+          "url": "https://archive.org/download/ChristmasSpecials/TheThinBlueLineYuletideSpiritS01e07.mp4"
+        }
+      ]
+    },
+    "17": {
+      "Off-Licence TV": [
+        {
+          "broadcast_end_seconds": 60941.42,
+          "broadcast_start_seconds": 58500,
+          "content_id": "archive-british-christmas:06b7d9d89f45a7",
+          "duration_seconds": 2441.42,
+          "seasonal_tags": [
+            "christmas"
+          ],
+          "show": "Victoria Wood: As Seen on TV",
+          "source_page": "https://archive.org/details/ChristmasSpecials",
+          "title": "Victoria Wood: As Seen on TV — Christmas Special",
+          "type": "Special",
+          "url": "https://archive.org/download/ChristmasSpecials/Victoria%20Wood%20As%20Seen%20On%20TV%20Xmas%20Special.ia.mp4"
+        }
+      ]
+    },
+    "18": {
+      "Off-Licence TV": [
+        {
+          "broadcast_end_seconds": 60921.04,
+          "broadcast_start_seconds": 58800,
+          "content_id": "archive-british-christmas:4733f3419faa13",
+          "duration_seconds": 2121.04,
+          "seasonal_tags": [
+            "christmas"
+          ],
+          "show": "Absolutely Fabulous",
+          "source_page": "https://archive.org/details/ChristmasSpecials",
+          "title": "Absolutely Fabulous — Cold Turkey",
+          "type": "Special",
+          "url": "https://archive.org/download/ChristmasSpecials/Absolutely.Fabulous.Cold.Turkey.ia.mp4"
         }
       ]
     },
@@ -450,6 +570,36 @@ globalThis.BOOTLEG_ARCHIVE_APPOINTMENTS = {
           "title": "Phineas and Ferb — Phineas and Ferb Christmas Vacation",
           "type": "Special",
           "url": "https://archive.org/download/img-3690/Phineas%20and%20Ferb%20-%20Phineas%20and%20Ferb%20Christmas%20Vacation.mp4"
+        }
+      ],
+      "Off-Licence TV": [
+        {
+          "broadcast_end_seconds": 59358.22,
+          "broadcast_start_seconds": 57000,
+          "content_id": "archive-british-christmas:16a12efb5e55cf",
+          "duration_seconds": 2358.22,
+          "seasonal_tags": [
+            "christmas"
+          ],
+          "show": "Upstart Crow",
+          "source_page": "https://archive.org/details/ChristmasSpecials",
+          "title": "Upstart Crow — A Crow Christmas Carol",
+          "type": "Special",
+          "url": "https://archive.org/download/ChristmasSpecials/Upstart%20Crow%20-%20Series%203%207.%20A%20Crow%20Christmas%20Carol.mp4"
+        },
+        {
+          "broadcast_end_seconds": 61112.04,
+          "broadcast_start_seconds": 59400,
+          "content_id": "archive-british-christmas:655c53b87733b3",
+          "duration_seconds": 1712.04,
+          "seasonal_tags": [
+            "christmas"
+          ],
+          "show": "Ghosts",
+          "source_page": "https://archive.org/details/ChristmasSpecials",
+          "title": "Ghosts — He Came!",
+          "type": "Special",
+          "url": "https://archive.org/download/ChristmasSpecials/Ghosts.He.Came.ia.mp4"
         }
       ]
     },
@@ -518,6 +668,52 @@ globalThis.BOOTLEG_ARCHIVE_APPOINTMENTS = {
       ]
     },
     "21": {
+      "Off-Licence TV": [
+        {
+          "broadcast_end_seconds": 61092.0,
+          "broadcast_start_seconds": 58500,
+          "content_id": "archive-british-christmas:c1378b93f997e7",
+          "duration_seconds": 2592.0,
+          "seasonal_tags": [
+            "christmas"
+          ],
+          "show": "Goodness Gracious Me",
+          "source_page": "https://archive.org/details/ChristmasSpecials",
+          "title": "Goodness Gracious Me — Christmas Special",
+          "type": "Special",
+          "url": "https://archive.org/download/ChristmasSpecials/Goodness%20Gracious%20Me%20-%20Christmas%20Special.mp4"
+        },
+        {
+          "broadcast_end_seconds": 83392.2,
+          "broadcast_start_seconds": 80400,
+          "content_id": "archive-british-christmas:99894965f287c0",
+          "duration_seconds": 2992.2,
+          "seasonal_tags": [
+            "christmas"
+          ],
+          "show": "Carry On Christmas (1969)",
+          "source_page": "https://archive.org/details/ChristmasSpecials",
+          "title": "Carry On Christmas (1969)",
+          "type": "Special",
+          "url": "https://archive.org/download/ChristmasSpecials/Carry%20On%20Christmas%20%281969%29%20DVDRip.mp4"
+        }
+      ],
+      "Star Spangled TV": [
+        {
+          "broadcast_end_seconds": 61035.76,
+          "broadcast_start_seconds": 59700,
+          "content_id": "archive-british-christmas:bda6dd081ce48f",
+          "duration_seconds": 1335.76,
+          "seasonal_tags": [
+            "christmas"
+          ],
+          "show": "The Fresh Prince of Bel-Air",
+          "source_page": "https://archive.org/details/ChristmasSpecials",
+          "title": "The Fresh Prince of Bel-Air — Christmas Show",
+          "type": "Special",
+          "url": "https://archive.org/download/ChristmasSpecials/The.Fresh.Prince.of.Bel-Air.S2e13.Christmas.Snow.ia.mp4"
+        }
+      ],
       "What": [
         {
           "broadcast_end_seconds": 61082.87,
@@ -570,6 +766,20 @@ globalThis.BOOTLEG_ARCHIVE_APPOINTMENTS = {
       ],
       "Off-Licence TV": [
         {
+          "broadcast_end_seconds": 58734.16,
+          "broadcast_start_seconds": 56700,
+          "content_id": "archive-british-christmas:cfe5cebf902565",
+          "duration_seconds": 2034.16,
+          "seasonal_tags": [
+            "christmas"
+          ],
+          "show": "Dinnerladies",
+          "source_page": "https://archive.org/details/ChristmasSpecials",
+          "title": "Dinnerladies — Christmas Special (1999)",
+          "type": "Special",
+          "url": "https://archive.org/download/ChristmasSpecials/Dinnerladies.Christmas.99.S02E06.mp4"
+        },
+        {
           "broadcast_end_seconds": 61136.16,
           "broadcast_start_seconds": 58800,
           "content_id": "archive-christmas:4ebc00e976f42f",
@@ -600,6 +810,36 @@ globalThis.BOOTLEG_ARCHIVE_APPOINTMENTS = {
           "title": "Gossip Girl — Roman Holiday",
           "type": "Special",
           "url": "https://archive.org/download/christmas-episodes-and-specials/g0%24%24ip_gir%21_season_1_-_episode_11___christmas.mp4"
+        }
+      ],
+      "Off-Licence TV": [
+        {
+          "broadcast_end_seconds": 59121.1,
+          "broadcast_start_seconds": 57000,
+          "content_id": "archive-british-christmas:479ea35413af03",
+          "duration_seconds": 2121.1,
+          "seasonal_tags": [
+            "christmas"
+          ],
+          "show": "The Catherine Tate Show",
+          "source_page": "https://archive.org/details/ChristmasSpecials",
+          "title": "The Catherine Tate Show — Christmas Special (2005)",
+          "type": "Special",
+          "url": "https://archive.org/download/ChristmasSpecials/The%20Catherine%20Tate%20Christmas%20Special%20%282005%29.mp4"
+        },
+        {
+          "broadcast_end_seconds": 61168.68,
+          "broadcast_start_seconds": 59400,
+          "content_id": "archive-british-christmas:34ff39f037f97b",
+          "duration_seconds": 1768.68,
+          "seasonal_tags": [
+            "christmas"
+          ],
+          "show": "Ghosts",
+          "source_page": "https://archive.org/details/ChristmasSpecials",
+          "title": "Ghosts — It’s Behind You",
+          "type": "Special",
+          "url": "https://archive.org/download/ChristmasSpecials/Ghosts.Its.Behind.You.ia.mp4"
         }
       ]
     },
@@ -652,6 +892,36 @@ globalThis.BOOTLEG_ARCHIVE_APPOINTMENTS = {
           "url": "https://archive.org/download/christmas-episodes-and-specials/PLL-%205x13%20%20%20%27A%27%20Stole%20Christmas.mp4"
         }
       ],
+      "Off-Licence TV": [
+        {
+          "broadcast_end_seconds": 59331.04,
+          "broadcast_start_seconds": 57600,
+          "content_id": "archive-british-christmas:c320acdcc5df0b",
+          "duration_seconds": 1731.04,
+          "seasonal_tags": [
+            "christmas"
+          ],
+          "show": "The Goes Wrong Show",
+          "source_page": "https://archive.org/details/ChristmasSpecials",
+          "title": "The Goes Wrong Show — The Spirit of Christmas",
+          "type": "Special",
+          "url": "https://archive.org/download/ChristmasSpecials/The.Goes.Wrong.Show.S1E1.The.Spirit.of.Christmas.ia.mp4"
+        },
+        {
+          "broadcast_end_seconds": 61176.6,
+          "broadcast_start_seconds": 59400,
+          "content_id": "archive-british-christmas:aaaa54f0b698f5",
+          "duration_seconds": 1776.6,
+          "seasonal_tags": [
+            "christmas"
+          ],
+          "show": "Ghosts",
+          "source_page": "https://archive.org/details/ChristmasSpecials",
+          "title": "Ghosts — A Christmas Gift",
+          "type": "Special",
+          "url": "https://archive.org/download/ChristmasSpecials/Ghosts.A.Christmas.Gift.ia.mp4"
+        }
+      ],
       "Star Spangled TV": [
         {
           "broadcast_end_seconds": 60873.34,
@@ -666,6 +936,20 @@ globalThis.BOOTLEG_ARCHIVE_APPOINTMENTS = {
           "title": "Arthur’s Perfect Christmas",
           "type": "Special",
           "url": "https://archive.org/download/img-3690/Arthur%20-%20Arthur%20Perfect%20Christmas.mp4"
+        },
+        {
+          "broadcast_end_seconds": 82906.24,
+          "broadcast_start_seconds": 81600,
+          "content_id": "archive-british-christmas:50113a4e6cc81d",
+          "duration_seconds": 1306.24,
+          "seasonal_tags": [
+            "christmas"
+          ],
+          "show": "The Fresh Prince of Bel-Air",
+          "source_page": "https://archive.org/details/ChristmasSpecials",
+          "title": "The Fresh Prince of Bel-Air — ’Twas the Night Before Christening",
+          "type": "Special",
+          "url": "https://archive.org/download/ChristmasSpecials/The.Fresh.Prince.of.Bel-Air.S4e13.Twas.The.Night.Before.Christening.ia.mp4"
         }
       ]
     },
@@ -795,9 +1079,55 @@ globalThis.BOOTLEG_ARCHIVE_APPOINTMENTS = {
           "type": "Special",
           "url": "https://archive.org/download/img-3690/SpongeBob%20SquarePants%20-%20Christmas%20Who.mp4"
         }
+      ],
+      "Off-Licence TV": [
+        {
+          "broadcast_end_seconds": 61126.04,
+          "broadcast_start_seconds": 59400,
+          "content_id": "archive-british-christmas:91540373a96c2b",
+          "duration_seconds": 1726.04,
+          "seasonal_tags": [
+            "christmas"
+          ],
+          "show": "The Goes Wrong Show",
+          "source_page": "https://archive.org/details/ChristmasSpecials",
+          "title": "The Goes Wrong Show — The Nativity",
+          "type": "Special",
+          "url": "https://archive.org/download/ChristmasSpecials/The.Goes.Wrong.Show.S2E1.The.Nativity.ia.mp4"
+        }
       ]
     },
     "27": {
+      "Off-Licence TV": [
+        {
+          "broadcast_end_seconds": 57849.16,
+          "broadcast_start_seconds": 54900,
+          "content_id": "archive-british-christmas:4b45d04c6553d0",
+          "duration_seconds": 2949.16,
+          "seasonal_tags": [
+            "christmas"
+          ],
+          "show": "Carry On Again Christmas (1970)",
+          "source_page": "https://archive.org/details/ChristmasSpecials",
+          "title": "Carry On Again Christmas (1970)",
+          "type": "Special",
+          "url": "https://archive.org/download/ChristmasSpecials/Carry%20on%20Again%20Christmas%20%281970%29.mp4"
+        },
+        {
+          "broadcast_end_seconds": 61187.55,
+          "broadcast_start_seconds": 57900,
+          "content_id": "archive-british-christmas:82965c647ed4e5",
+          "duration_seconds": 3287.55,
+          "seasonal_tags": [
+            "christmas"
+          ],
+          "show": "The Fast Show",
+          "source_page": "https://archive.org/details/ChristmasSpecials",
+          "title": "The Fast Show — Christmas Special",
+          "type": "Special",
+          "url": "https://archive.org/download/ChristmasSpecials/TheFastShow.s03e00.christmasSpecial.mp4"
+        }
+      ],
       "What": [
         {
           "broadcast_end_seconds": 61084.45,
@@ -812,6 +1142,56 @@ globalThis.BOOTLEG_ARCHIVE_APPOINTMENTS = {
           "title": "Psych — The Polarizing Express",
           "type": "Special",
           "url": "https://archive.org/download/christmas-episodes-and-specials/psych-_season_05_-_episode_14___christmas.mp4"
+        }
+      ]
+    },
+    "28": {
+      "Off-Licence TV": [
+        {
+          "broadcast_end_seconds": 61196.9,
+          "broadcast_start_seconds": 58200,
+          "content_id": "archive-british-christmas:47bf2c6fcb0682",
+          "duration_seconds": 2996.9,
+          "seasonal_tags": [
+            "christmas"
+          ],
+          "show": "Carry On Stuffing (1972)",
+          "source_page": "https://archive.org/details/ChristmasSpecials",
+          "title": "Carry On Stuffing (1972)",
+          "type": "Special",
+          "url": "https://archive.org/download/ChristmasSpecials/Carry%20on%20Christmas%20Carry%20on%20Stuffing%20%281972%29.mp4"
+        },
+        {
+          "broadcast_end_seconds": 86394.64,
+          "broadcast_start_seconds": 81900,
+          "content_id": "archive-british-christmas:fa36785ba7af71",
+          "duration_seconds": 4494.64,
+          "seasonal_tags": [
+            "christmas"
+          ],
+          "show": "Lark Rise to Candleford",
+          "source_page": "https://archive.org/details/ChristmasSpecials",
+          "title": "Lark Rise to Candleford — Christmas Special",
+          "type": "Special",
+          "url": "https://archive.org/download/ChristmasSpecials/LarkRiseToCandlefordChristmas2008S2e1.mp4"
+        }
+      ]
+    },
+    "29": {
+      "Off-Licence TV": [
+        {
+          "broadcast_end_seconds": 61114.42,
+          "broadcast_start_seconds": 59700,
+          "content_id": "archive-british-christmas:8b2989e4531790",
+          "duration_seconds": 1414.42,
+          "seasonal_tags": [
+            "christmas"
+          ],
+          "show": "Trigger Happy TV",
+          "source_page": "https://archive.org/details/ChristmasSpecials",
+          "title": "Trigger Happy TV — Christmas Special",
+          "type": "Special",
+          "url": "https://archive.org/download/ChristmasSpecials/Trigger.happy.tv.christmas.special.mp4"
         }
       ]
     },
