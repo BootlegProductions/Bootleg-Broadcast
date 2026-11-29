@@ -657,6 +657,22 @@ globalThis.BOOTLEG_ARCHIVE_APPOINTMENTS = {
           "type": "Special",
           "url": "https://archive.org/download/ChristmasSpecials/Ghosts.He.Came.ia.mp4"
         }
+      ],
+      "Star Spangled TV": [
+        {
+          "broadcast_end_seconds": 60703.02,
+          "broadcast_start_seconds": 57600,
+          "content_id": "archive-adventures:rudolph-the-red-nosed-reindeer-1964",
+          "duration_seconds": 3103.02,
+          "seasonal_tags": [
+            "christmas"
+          ],
+          "show": "Rudolph The Red Nosed Reindeer (1964)",
+          "source_page": "https://archive.org/details/adventures-in--christmas",
+          "title": "Rudolph The Red Nosed Reindeer (1964)",
+          "type": "Special",
+          "url": "https://archive.org/download/adventures-in--christmas/Rudolph%20The%20Red%20Nosed%20Reindeer%20%281964%29.mp4"
+        }
       ]
     },
     "20": {
@@ -804,6 +820,22 @@ globalThis.BOOTLEG_ARCHIVE_APPOINTMENTS = {
       ]
     },
     "22": {
+      "90s Toons": [
+        {
+          "broadcast_end_seconds": 60577.41,
+          "broadcast_start_seconds": 57600,
+          "content_id": "archive-adventures:the-life-and-adventures-of-santa-claus-1985",
+          "duration_seconds": 2977.41,
+          "seasonal_tags": [
+            "christmas"
+          ],
+          "show": "The Life and Adventures of Santa Claus (1985)",
+          "source_page": "https://archive.org/details/adventures-in--christmas",
+          "title": "The Life and Adventures of Santa Claus (1985)",
+          "type": "Special",
+          "url": "https://archive.org/download/adventures-in--christmas/The%20Life%20and%20Adventures%20of%20Santa%20Claus%20%281985%29.mp4"
+        }
+      ],
       "AAA": [
         {
           "broadcast_end_seconds": 75377.4,
@@ -880,6 +912,22 @@ globalThis.BOOTLEG_ARCHIVE_APPOINTMENTS = {
       ]
     },
     "23": {
+      "90s Toons": [
+        {
+          "broadcast_end_seconds": 59133.86,
+          "broadcast_start_seconds": 57600,
+          "content_id": "archive-adventures:how-the-grinch-stole-christmas-1966",
+          "duration_seconds": 1533.86,
+          "seasonal_tags": [
+            "christmas"
+          ],
+          "show": "How the Grinch Stole Christmas! (1966)",
+          "source_page": "https://archive.org/details/adventures-in--christmas",
+          "title": "How the Grinch Stole Christmas! (1966)",
+          "type": "Special",
+          "url": "https://archive.org/download/adventures-in--christmas/How%20the%20Grinch%20Stole%20Christmas%21%20%281966%29.mp4"
+        }
+      ],
       "Dizzy": [
         {
           "broadcast_end_seconds": 58947.15,
@@ -966,6 +1014,22 @@ globalThis.BOOTLEG_ARCHIVE_APPOINTMENTS = {
           "title": "Ghosts — It’s Behind You",
           "type": "Special",
           "url": "https://archive.org/download/ChristmasSpecials/Ghosts.Its.Behind.You.ia.mp4"
+        }
+      ],
+      "Star Spangled TV": [
+        {
+          "broadcast_end_seconds": 60643.83,
+          "broadcast_start_seconds": 57600,
+          "content_id": "archive-adventures:santa-claus-is-coming-to-town-1970",
+          "duration_seconds": 3043.83,
+          "seasonal_tags": [
+            "christmas"
+          ],
+          "show": "Santa Claus is Coming to town (1970)",
+          "source_page": "https://archive.org/details/adventures-in--christmas",
+          "title": "Santa Claus is Coming to town (1970)",
+          "type": "Special",
+          "url": "https://archive.org/download/adventures-in--christmas/Santa%20Claus%20is%20Coming%20to%20town%20%281970%29.mp4"
         }
       ]
     },
@@ -1107,6 +1171,22 @@ globalThis.BOOTLEG_ARCHIVE_APPOINTMENTS = {
           "type": "Special",
           "url": "https://archive.org/download/ChristmasSpecials/The.Fresh.Prince.of.Bel-Air.S4e13.Twas.The.Night.Before.Christening.ia.mp4"
         }
+      ],
+      "What": [
+        {
+          "broadcast_end_seconds": 82811.6,
+          "broadcast_start_seconds": 81300,
+          "content_id": "archive-adventures:the-twilight-zone-the-night-of-the-meek-1960",
+          "duration_seconds": 1511.6,
+          "seasonal_tags": [
+            "christmas"
+          ],
+          "show": "The Twilight Zone - The Night of the Meek (1960)",
+          "source_page": "https://archive.org/details/adventures-in--christmas",
+          "title": "The Twilight Zone - The Night of the Meek (1960)",
+          "type": "Special",
+          "url": "https://archive.org/download/adventures-in--christmas/The%20Twilight%20Zone%20-%20The%20Night%20of%20the%20Meek%20%281960%29.mp4"
+        }
       ]
     },
     "25": {
@@ -1140,6 +1220,20 @@ globalThis.BOOTLEG_ARCHIVE_APPOINTMENTS = {
           "title": "The 12 Days of Nickmas",
           "type": "Advert",
           "url": "https://archive.org/download/img-3690/The%2012%20Days%20of%20Nickmas.mp4"
+        },
+        {
+          "broadcast_end_seconds": 61168.29,
+          "broadcast_start_seconds": 59700,
+          "content_id": "archive-adventures:spongebob-squarepants-it-s-a-spongebob-christmas-2012",
+          "duration_seconds": 1468.29,
+          "seasonal_tags": [
+            "christmas"
+          ],
+          "show": "SpongeBob SquarePants - It’s a SpongeBob Christmas! (2012)",
+          "source_page": "https://archive.org/details/adventures-in--christmas",
+          "title": "SpongeBob SquarePants - It’s a SpongeBob Christmas! (2012)",
+          "type": "Special",
+          "url": "https://archive.org/download/adventures-in--christmas/SpongeBob%20SquarePants%20-%20It%E2%80%99s%20a%20SpongeBob%20Christmas%21%20%282012%29.mp4"
         }
       ],
       "Dizzy": [
@@ -1250,6 +1344,22 @@ globalThis.BOOTLEG_ARCHIVE_APPOINTMENTS = {
           "title": "The Goes Wrong Show — The Nativity",
           "type": "Special",
           "url": "https://archive.org/download/ChristmasSpecials/The.Goes.Wrong.Show.S2E1.The.Nativity.ia.mp4"
+        }
+      ],
+      "Star Spangled TV": [
+        {
+          "broadcast_end_seconds": 60948.12,
+          "broadcast_start_seconds": 57900,
+          "content_id": "archive-adventures:the-year-without-a-santa-claus-1974",
+          "duration_seconds": 3048.12,
+          "seasonal_tags": [
+            "christmas"
+          ],
+          "show": "The Year without a Santa Claus (1974)",
+          "source_page": "https://archive.org/details/adventures-in--christmas",
+          "title": "The Year without a Santa Claus (1974)",
+          "type": "Special",
+          "url": "https://archive.org/download/adventures-in--christmas/The%20Year%20without%20a%20Santa%20Claus%20%281974%29.mp4"
         }
       ]
     },
