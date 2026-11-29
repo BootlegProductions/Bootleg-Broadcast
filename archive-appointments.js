@@ -418,6 +418,22 @@ globalThis.BOOTLEG_ARCHIVE_APPOINTMENTS = {
       ]
     },
     "14": {
+      "Dizzy": [
+        {
+          "broadcast_end_seconds": 58900.3,
+          "broadcast_start_seconds": 54600,
+          "content_id": "archive-animation:the-three-caballeros-1944",
+          "duration_seconds": 4300.3,
+          "seasonal_tags": [
+            "christmas"
+          ],
+          "show": "The Three Caballeros (1944)",
+          "source_page": "https://archive.org/details/the-three-caballeros-1944_202502",
+          "title": "The Three Caballeros (1944)",
+          "type": "Movie",
+          "url": "https://archive.org/download/the-three-caballeros-1944_202502/The%20Three%20Caballeros%20%281944%29.ia.mp4"
+        }
+      ],
       "Off-Licence TV": [
         {
           "broadcast_end_seconds": 61109.16,
@@ -668,6 +684,22 @@ globalThis.BOOTLEG_ARCHIVE_APPOINTMENTS = {
       ]
     },
     "21": {
+      "Dizzy": [
+        {
+          "broadcast_end_seconds": 60733.03,
+          "broadcast_start_seconds": 54600,
+          "content_id": "archive-animation:frozen-2013",
+          "duration_seconds": 6133.03,
+          "seasonal_tags": [
+            "christmas"
+          ],
+          "show": "Frozen (2013)",
+          "source_page": "https://archive.org/details/the-three-caballeros-1944_202502",
+          "title": "Frozen (2013)",
+          "type": "Movie",
+          "url": "https://archive.org/download/the-three-caballeros-1944_202502/Frozen%20%282013%29.ia.mp4"
+        }
+      ],
       "Off-Licence TV": [
         {
           "broadcast_end_seconds": 61092.0,
@@ -796,6 +828,22 @@ globalThis.BOOTLEG_ARCHIVE_APPOINTMENTS = {
       ]
     },
     "23": {
+      "Dizzy": [
+        {
+          "broadcast_end_seconds": 58947.15,
+          "broadcast_start_seconds": 54900,
+          "content_id": "archive-animation:mickey-s-twice-upon-a-christmas-2004",
+          "duration_seconds": 4047.15,
+          "seasonal_tags": [
+            "christmas"
+          ],
+          "show": "Mickey's Twice Upon a Christmas (2004)",
+          "source_page": "https://archive.org/details/the-three-caballeros-1944_202502",
+          "title": "Mickey's Twice Upon a Christmas (2004)",
+          "type": "Movie",
+          "url": "https://archive.org/download/the-three-caballeros-1944_202502/Mickey%27s%20Twice%20Upon%20a%20Christmas%20%282004%29.ia.mp4"
+        }
+      ],
       "GirlyPop": [
         {
           "broadcast_end_seconds": 61063.81,
@@ -874,6 +922,36 @@ globalThis.BOOTLEG_ARCHIVE_APPOINTMENTS = {
           "title": "Hey Arnold! — Arnold's Christmas",
           "type": "Special",
           "url": "https://archive.org/download/img-3690/Hey%20Arnold%21%20-%20Arnold%27s%20Christmas.mp4"
+        }
+      ],
+      "Dizzy": [
+        {
+          "broadcast_end_seconds": 58432.94,
+          "broadcast_start_seconds": 54600,
+          "content_id": "archive-animation:winnie-the-pooh-a-very-merry-pooh-year-2002",
+          "duration_seconds": 3832.94,
+          "seasonal_tags": [
+            "christmas"
+          ],
+          "show": "Winnie the Pooh A Very Merry Pooh Year (2002)",
+          "source_page": "https://archive.org/details/the-three-caballeros-1944_202502",
+          "title": "Winnie the Pooh A Very Merry Pooh Year (2002)",
+          "type": "Movie",
+          "url": "https://archive.org/download/the-three-caballeros-1944_202502/Winnie%20the%20Pooh%20A%20Very%20Merry%20Pooh%20Year%20%282002%29.ia.mp4"
+        },
+        {
+          "broadcast_end_seconds": 60939.54,
+          "broadcast_start_seconds": 59400,
+          "content_id": "archive-animation:mickey-s-christmas-carol",
+          "duration_seconds": 1539.54,
+          "seasonal_tags": [
+            "christmas"
+          ],
+          "show": "Mickey's Christmas Carol",
+          "source_page": "https://archive.org/details/the-three-caballeros-1944_202502",
+          "title": "Mickey's Christmas Carol",
+          "type": "Special",
+          "url": "https://archive.org/download/the-three-caballeros-1944_202502/Mickey%27s%20Christmas%20Carol.mp4"
         }
       ],
       "GirlyPop": [
@@ -1098,6 +1176,22 @@ globalThis.BOOTLEG_ARCHIVE_APPOINTMENTS = {
       ]
     },
     "27": {
+      "90s Toons": [
+        {
+          "broadcast_end_seconds": 60977.8,
+          "broadcast_start_seconds": 55200,
+          "content_id": "archive-animation:smallfoot-2018",
+          "duration_seconds": 5777.8,
+          "seasonal_tags": [
+            "christmas"
+          ],
+          "show": "Smallfoot (2018)",
+          "source_page": "https://archive.org/details/the-three-caballeros-1944_202502",
+          "title": "Smallfoot (2018)",
+          "type": "Movie",
+          "url": "https://archive.org/download/the-three-caballeros-1944_202502/Smallfoot%20%282018%29.ia.mp4"
+        }
+      ],
       "Off-Licence TV": [
         {
           "broadcast_end_seconds": 57849.16,
@@ -1178,6 +1272,22 @@ globalThis.BOOTLEG_ARCHIVE_APPOINTMENTS = {
       ]
     },
     "29": {
+      "Dizzy": [
+        {
+          "broadcast_end_seconds": 60194.1,
+          "broadcast_start_seconds": 54900,
+          "content_id": "archive-animation:its-a-very-merry-muppet-christmas-movie-2002",
+          "duration_seconds": 5294.1,
+          "seasonal_tags": [
+            "christmas"
+          ],
+          "show": "It's a Very Merry Muppet Christmas Movie (2002)",
+          "source_page": "https://archive.org/details/the-three-caballeros-1944_202502",
+          "title": "It's a Very Merry Muppet Christmas Movie (2002)",
+          "type": "Movie",
+          "url": "https://archive.org/download/the-three-caballeros-1944_202502/Its%20a%20Very%20Merry%20Muppet%20Christmas%20Movie%20%282002%29.ia.mp4"
+        }
+      ],
       "Off-Licence TV": [
         {
           "broadcast_end_seconds": 61114.42,
