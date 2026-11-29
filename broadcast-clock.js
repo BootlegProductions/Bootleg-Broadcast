@@ -156,6 +156,40 @@ function improveContinuity(items,channel,year,month,day,breaks){
  }
  return out;
 }
+function southParkBlock(items, month, day, channel) {
+ if(channel!=='AAA')return items;
+ const entry=root.BOOTLEG_SOUTH_PARK_SCHEDULE?.[month]?.[day];
+ if(!entry)return items;
+ const [start,replace,episodes]=entry;
+ const hourEnd=start+3600;
+ const total=episodes.reduce((seconds,episode)=>seconds+episode[3],0)+(episodes.length-1)*15;
+ const covered=items.filter(p=>p.broadcast_end_seconds>start&&p.broadcast_start_seconds<(replace?hourEnd:start+total));
+ if(!covered.length)return items;
+ const first=covered[0],last=covered.at(-1);
+ if(replace){
+  if(first.broadcast_start_seconds!==start||last.broadcast_end_seconds!==hourEnd||
+     covered.some(p=>!['Episode','Break','Filler'].includes(p.type)))return items;
+ }else if(covered.length!==1||first.type!=='Break'||first.broadcast_start_seconds>start||
+          first.broadcast_end_seconds+0.001<start+total)return items;
+ const block=first.block;
+ const makeBreak=(from,to)=>({type:'Break',show:channel,title:channel+' — Channel break',
+   broadcast_start_seconds:from,broadcast_end_seconds:to,break_sequence:[-1],block});
+ const replacement=[];
+ if(first.broadcast_start_seconds<start)replacement.push(makeBreak(first.broadcast_start_seconds,start));
+ let cursor=start;
+ for(const [season,episode,title,duration,path] of episodes){
+  if(cursor>start){replacement.push(makeBreak(cursor,cursor+15));cursor+=15;}
+  const code='S'+String(season).padStart(2,'0')+'E'+String(episode).padStart(2,'0');
+  const end=Math.round((cursor+duration)*1000)/1000;
+  replacement.push({type:'Episode',show:'South Park',title:'South Park — '+code+' — '+title,
+    series_id:'south-park',season_number:season,episode_number:episode,content_id:'south-park:'+season+':'+episode,
+    url:'https://archive.org/download/northplayground/'+path,source_page:'https://archive.org/details/northplayground',
+    duration_seconds:duration,broadcast_start_seconds:cursor,broadcast_end_seconds:end,block});
+  cursor=end;
+ }
+ if(cursor<last.broadcast_end_seconds)replacement.push(makeBreak(cursor,last.broadcast_end_seconds));
+ return [...items.slice(0,items.indexOf(first)),...replacement,...items.slice(items.indexOf(last)+1)];
+}
 function plan({year,month,day,channel,items=[],breaks={}}){
  const start=wall(year,month,day),next=new Date(Date.UTC(year,month-1,day+1)),end=wall(next.getUTCFullYear(),next.getUTCMonth()+1,next.getUTCDate());
  if(items.some(p=>!Number.isFinite(p.broadcast_start_seconds)||!Number.isFinite(p.broadcast_end_seconds)))throw new Error('Written timetable missing. Rebuild the monthly schedules.');
@@ -176,7 +210,7 @@ function plan({year,month,day,channel,items=[],breaks={}}){
   if(cursor<end)segments.push({...item,broadcast_start_seconds:cursor});
   return segments;
  });
- const adjusted=improveContinuity(scheduled,channel,year,month,day,breaks);
+ const adjusted=improveContinuity(southParkBlock(scheduled,month,day,channel),channel,year,month,day,breaks);
  const seed=`written-tv-v1:${year}-${month}-${day}:${channel}`;
  const expanded=[];
  for(const p of adjusted){
