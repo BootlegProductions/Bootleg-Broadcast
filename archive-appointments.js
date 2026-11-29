@@ -1,42 +1,6 @@
-/* Programme additions from Internet Archive item img-3690, fitted into authored channel breaks. */
+/* Verified Internet Archive programmes fitted into authored channel breaks. */
 globalThis.BOOTLEG_ARCHIVE_APPOINTMENTS = {
   "10": {
-    "5": {
-      "Cartoons Cartoons": [
-        {
-          "broadcast_end_seconds": 61053.52,
-          "broadcast_start_seconds": 59700,
-          "content_id": "archive-img-3690:a3b700d2832b",
-          "duration_seconds": 1353.52,
-          "seasonal_tags": [
-            "halloween"
-          ],
-          "show": "Regular Show",
-          "source_page": "https://archive.org/details/img-3690",
-          "title": "Regular Show — Terror Tales of the Park",
-          "type": "Special",
-          "url": "https://archive.org/download/img-3690/Regular%20Show%20-%20Terror%20Tales%20of%20the%20Park.mp4"
-        }
-      ]
-    },
-    "9": {
-      "Cartoons Cartoons": [
-        {
-          "broadcast_end_seconds": 64649.21,
-          "broadcast_start_seconds": 63300,
-          "content_id": "archive-img-3690:5d2d96c256d2",
-          "duration_seconds": 1349.21,
-          "seasonal_tags": [
-            "halloween"
-          ],
-          "show": "Regular Show",
-          "source_page": "https://archive.org/details/img-3690",
-          "title": "Regular Show — Terror Tales of the Park II",
-          "type": "Special",
-          "url": "https://archive.org/download/img-3690/Regular%20Show%20-%20Terror%20Tales%20of%20the%20Park%20II.mp4"
-        }
-      ]
-    },
     "12": {
       "Dickleodeon": [
         {
@@ -284,6 +248,42 @@ globalThis.BOOTLEG_ARCHIVE_APPOINTMENTS = {
           "url": "https://archive.org/download/img-3690/The%20Proud%20Family%20-%20A%20Hero%20for%20Halloween.mp4"
         }
       ]
+    },
+    "5": {
+      "Cartoons Cartoons": [
+        {
+          "broadcast_end_seconds": 61053.52,
+          "broadcast_start_seconds": 59700,
+          "content_id": "archive-img-3690:a3b700d2832b",
+          "duration_seconds": 1353.52,
+          "seasonal_tags": [
+            "halloween"
+          ],
+          "show": "Regular Show",
+          "source_page": "https://archive.org/details/img-3690",
+          "title": "Regular Show — Terror Tales of the Park",
+          "type": "Special",
+          "url": "https://archive.org/download/img-3690/Regular%20Show%20-%20Terror%20Tales%20of%20the%20Park.mp4"
+        }
+      ]
+    },
+    "9": {
+      "Cartoons Cartoons": [
+        {
+          "broadcast_end_seconds": 64649.21,
+          "broadcast_start_seconds": 63300,
+          "content_id": "archive-img-3690:5d2d96c256d2",
+          "duration_seconds": 1349.21,
+          "seasonal_tags": [
+            "halloween"
+          ],
+          "show": "Regular Show",
+          "source_page": "https://archive.org/details/img-3690",
+          "title": "Regular Show — Terror Tales of the Park II",
+          "type": "Special",
+          "url": "https://archive.org/download/img-3690/Regular%20Show%20-%20Terror%20Tales%20of%20the%20Park%20II.mp4"
+        }
+      ]
     }
   },
   "11": {
@@ -333,58 +333,6 @@ globalThis.BOOTLEG_ARCHIVE_APPOINTMENTS = {
     }
   },
   "12": {
-    "5": {
-      "Cartoons Cartoons": [
-        {
-          "broadcast_end_seconds": 58976.43,
-          "broadcast_start_seconds": 57600,
-          "content_id": "archive-img-3690:bcf51015a556",
-          "duration_seconds": 1376.43,
-          "seasonal_tags": [
-            "christmas"
-          ],
-          "show": "Ben 10",
-          "source_page": "https://archive.org/details/img-3690",
-          "title": "Ben 10 — Merry Christmas",
-          "type": "Special",
-          "url": "https://archive.org/download/img-3690/Ben%2010%20-%20Merry%20Christmas.mp4"
-        }
-      ]
-    },
-    "6": {
-      "Dickleodeon": [
-        {
-          "broadcast_end_seconds": 77621.64,
-          "broadcast_start_seconds": 76200,
-          "content_id": "archive-img-3690:3ec3c74b3ed4",
-          "duration_seconds": 1421.64,
-          "seasonal_tags": [
-            "christmas"
-          ],
-          "show": "CatDog",
-          "source_page": "https://archive.org/details/img-3690",
-          "title": "CatDog — A Very Catdog Christmas",
-          "type": "Special",
-          "url": "https://archive.org/download/img-3690/CatDog%20-%20A%20Very%20Catdog%20Christmas.mp4"
-        }
-      ],
-      "Dizzy": [
-        {
-          "broadcast_end_seconds": 50273.62,
-          "broadcast_start_seconds": 48900,
-          "content_id": "archive-img-3690:e13883e1e0a0",
-          "duration_seconds": 1373.62,
-          "seasonal_tags": [
-            "christmas"
-          ],
-          "show": "TaleSpin",
-          "source_page": "https://archive.org/details/img-3690",
-          "title": "TaleSpin — Jolly Molly Christmas",
-          "type": "Special",
-          "url": "https://archive.org/download/img-3690/TaleSpin%20-%20Jolly%20Molly%20Christmas.mp4"
-        }
-      ]
-    },
     "12": {
       "Cartoons Cartoons": [
         {
@@ -434,6 +382,24 @@ globalThis.BOOTLEG_ARCHIVE_APPOINTMENTS = {
           "title": "Kim Possible — A Very Possible Christmas",
           "type": "Special",
           "url": "https://archive.org/download/img-3690/Kim%20Possible%20-%20A%20Very%20Possible%20Christmas.mp4"
+        }
+      ]
+    },
+    "16": {
+      "AAA": [
+        {
+          "broadcast_end_seconds": 75376.4,
+          "broadcast_start_seconds": 74100,
+          "content_id": "archive-christmas:c4505644508277",
+          "duration_seconds": 1276.4,
+          "seasonal_tags": [
+            "christmas"
+          ],
+          "show": "Community",
+          "source_page": "https://archive.org/details/christmas-episodes-and-specials",
+          "title": "Community — Comparative Religion",
+          "type": "Special",
+          "url": "https://archive.org/download/christmas-episodes-and-specials/community-_season_01_-_episode_12___christmas.mp4"
         }
       ]
     },
@@ -488,7 +454,37 @@ globalThis.BOOTLEG_ARCHIVE_APPOINTMENTS = {
       ]
     },
     "20": {
+      "GirlyPop": [
+        {
+          "broadcast_end_seconds": 76262.38,
+          "broadcast_start_seconds": 73800,
+          "content_id": "archive-christmas:14003cc72b5552",
+          "duration_seconds": 2462.38,
+          "seasonal_tags": [
+            "christmas"
+          ],
+          "show": "Gilmore Girls",
+          "source_page": "https://archive.org/details/christmas-episodes-and-specials",
+          "title": "Gilmore Girls — Santa’s Secret Stuff",
+          "type": "Special",
+          "url": "https://archive.org/download/christmas-episodes-and-specials/gi%21m0re_gir%21s_season_7_-_episode_11_%20CHristmas.mp4"
+        }
+      ],
       "Off-Licence TV": [
+        {
+          "broadcast_end_seconds": 57546.4,
+          "broadcast_start_seconds": 54900,
+          "content_id": "archive-seasonal:02072fdbae75b43",
+          "duration_seconds": 2646.4,
+          "seasonal_tags": [
+            "christmas"
+          ],
+          "show": "Mount Pleasant",
+          "source_page": "https://archive.org/details/christmas-episodes-and-specials",
+          "title": "Mount Pleasant — Christmas Special",
+          "type": "Special",
+          "url": "https://archive.org/download/christmas-episodes-and-specials/mount_pleasant_season_2_-_episode_10__SPECIAL%20-%20christmas%20ep_snowy.mp4"
+        },
         {
           "broadcast_end_seconds": 60623.34,
           "broadcast_start_seconds": 57600,
@@ -518,6 +514,92 @@ globalThis.BOOTLEG_ARCHIVE_APPOINTMENTS = {
           "title": "The Magic School Bus — Holiday Special",
           "type": "Special",
           "url": "https://archive.org/download/img-3690/The%20Magic%20School%20Bus%20-%20Holiday%20Special.mp4"
+        }
+      ]
+    },
+    "21": {
+      "What": [
+        {
+          "broadcast_end_seconds": 61082.87,
+          "broadcast_start_seconds": 58500,
+          "content_id": "archive-seasonal:11ee52745907eaf",
+          "duration_seconds": 2582.87,
+          "seasonal_tags": [
+            "christmas"
+          ],
+          "show": "Psych",
+          "source_page": "https://archive.org/details/christmas-episodes-and-specials",
+          "title": "Psych — Gus’s Dad May Have Killed an Old Guy",
+          "type": "Special",
+          "url": "https://archive.org/download/christmas-episodes-and-specials/psych-_season_02_-_episode_10___christmas.mp4"
+        }
+      ]
+    },
+    "22": {
+      "AAA": [
+        {
+          "broadcast_end_seconds": 75377.4,
+          "broadcast_start_seconds": 74100,
+          "content_id": "archive-christmas:fac1e0f46128b3",
+          "duration_seconds": 1277.4,
+          "seasonal_tags": [
+            "christmas"
+          ],
+          "show": "Community",
+          "source_page": "https://archive.org/details/christmas-episodes-and-specials",
+          "title": "Community — Abed’s Uncontrollable Christmas",
+          "type": "Special",
+          "url": "https://archive.org/download/christmas-episodes-and-specials/community-_season_02_-_episode_11%20--%202x11_-_abeds_uncontrollable_christmas___episode%20where%20they%20are%20all%20animated%20plastic%20dolls.mp4"
+        }
+      ],
+      "GirlyPop": [
+        {
+          "broadcast_end_seconds": 61095.22,
+          "broadcast_start_seconds": 58500,
+          "content_id": "archive-seasonal:401c06b8bf5ed80",
+          "duration_seconds": 2595.22,
+          "seasonal_tags": [
+            "christmas"
+          ],
+          "show": "Dawson’s Creek",
+          "source_page": "https://archive.org/details/christmas-episodes-and-specials",
+          "title": "Dawson’s Creek — Merry Mayhem",
+          "type": "Special",
+          "url": "https://archive.org/download/christmas-episodes-and-specials/dawsons_creek_season_6_-_epodise_10__Christmas%20-%20Busy%20Philipps%2C%20Bianca%20Kajlich.mp4"
+        }
+      ],
+      "Off-Licence TV": [
+        {
+          "broadcast_end_seconds": 61136.16,
+          "broadcast_start_seconds": 58800,
+          "content_id": "archive-christmas:4ebc00e976f42f",
+          "duration_seconds": 2336.16,
+          "seasonal_tags": [
+            "christmas"
+          ],
+          "show": "Outnumbered",
+          "source_page": "https://archive.org/details/christmas-episodes-and-specials",
+          "title": "Outnumbered — Christmas Special (2011)",
+          "type": "Special",
+          "url": "https://archive.org/download/christmas-episodes-and-specials/outnumbered_season_4_-_episode_07___christmas%20SPECIAL.mp4"
+        }
+      ]
+    },
+    "23": {
+      "GirlyPop": [
+        {
+          "broadcast_end_seconds": 61063.81,
+          "broadcast_start_seconds": 58500,
+          "content_id": "archive-seasonal:a5955bcf56228f9",
+          "duration_seconds": 2563.81,
+          "seasonal_tags": [
+            "christmas"
+          ],
+          "show": "Gossip Girl",
+          "source_page": "https://archive.org/details/christmas-episodes-and-specials",
+          "title": "Gossip Girl — Roman Holiday",
+          "type": "Special",
+          "url": "https://archive.org/download/christmas-episodes-and-specials/g0%24%24ip_gir%21_season_1_-_episode_11___christmas.mp4"
         }
       ]
     },
@@ -552,6 +634,22 @@ globalThis.BOOTLEG_ARCHIVE_APPOINTMENTS = {
           "title": "Hey Arnold! — Arnold's Christmas",
           "type": "Special",
           "url": "https://archive.org/download/img-3690/Hey%20Arnold%21%20-%20Arnold%27s%20Christmas.mp4"
+        }
+      ],
+      "GirlyPop": [
+        {
+          "broadcast_end_seconds": 61104.03,
+          "broadcast_start_seconds": 58500,
+          "content_id": "archive-seasonal:818698cced836e6",
+          "duration_seconds": 2604.03,
+          "seasonal_tags": [
+            "christmas"
+          ],
+          "show": "Pretty Little Liars",
+          "source_page": "https://archive.org/details/christmas-episodes-and-specials",
+          "title": "Pretty Little Liars — How the ‘A’ Stole Christmas",
+          "type": "Special",
+          "url": "https://archive.org/download/christmas-episodes-and-specials/PLL-%205x13%20%20%20%27A%27%20Stole%20Christmas.mp4"
         }
       ],
       "Star Spangled TV": [
@@ -634,6 +732,36 @@ globalThis.BOOTLEG_ARCHIVE_APPOINTMENTS = {
           "title": "Pingu — Pingu's Family Celebrate Christmas",
           "type": "Special",
           "url": "https://archive.org/download/img-3690/Pingu%20-%20Pingu%27s%20Family%20Celebrate%20Christmas.mp4"
+        },
+        {
+          "broadcast_end_seconds": 84000.46,
+          "broadcast_start_seconds": 80700,
+          "content_id": "archive-seasonal:a493412d512e994",
+          "duration_seconds": 3300.46,
+          "seasonal_tags": [
+            "christmas"
+          ],
+          "show": "Father Ted",
+          "source_page": "https://archive.org/details/christmas-episodes-and-specials",
+          "title": "Father Ted — A Christmassy Ted",
+          "type": "Special",
+          "url": "https://archive.org/download/christmas-episodes-and-specials/father_ted_season_2_-_ep_11_Christmas%20Special.mp4"
+        }
+      ],
+      "Star Spangled TV": [
+        {
+          "broadcast_end_seconds": 60832.1,
+          "broadcast_start_seconds": 57600,
+          "content_id": "archive-seasonal:ac2a7c673d33b63",
+          "duration_seconds": 3232.1,
+          "seasonal_tags": [
+            "christmas"
+          ],
+          "show": "Julie Andrews",
+          "source_page": "https://archive.org/details/christmas-episodes-and-specials",
+          "title": "Julie Andrews — The Sound of Christmas",
+          "type": "Special",
+          "url": "https://archive.org/download/christmas-episodes-and-specials/Julie%20Andrews-%20The%20Sound%20Of%20Christmas%20%281987%29.mp4"
         }
       ]
     },
@@ -666,6 +794,76 @@ globalThis.BOOTLEG_ARCHIVE_APPOINTMENTS = {
           "title": "SpongeBob SquarePants — Christmas Who",
           "type": "Special",
           "url": "https://archive.org/download/img-3690/SpongeBob%20SquarePants%20-%20Christmas%20Who.mp4"
+        }
+      ]
+    },
+    "27": {
+      "What": [
+        {
+          "broadcast_end_seconds": 61084.45,
+          "broadcast_start_seconds": 58500,
+          "content_id": "archive-seasonal:e5c462fb0f841c3",
+          "duration_seconds": 2584.45,
+          "seasonal_tags": [
+            "christmas"
+          ],
+          "show": "Psych",
+          "source_page": "https://archive.org/details/christmas-episodes-and-specials",
+          "title": "Psych — The Polarizing Express",
+          "type": "Special",
+          "url": "https://archive.org/download/christmas-episodes-and-specials/psych-_season_05_-_episode_14___christmas.mp4"
+        }
+      ]
+    },
+    "5": {
+      "Cartoons Cartoons": [
+        {
+          "broadcast_end_seconds": 58976.43,
+          "broadcast_start_seconds": 57600,
+          "content_id": "archive-img-3690:bcf51015a556",
+          "duration_seconds": 1376.43,
+          "seasonal_tags": [
+            "christmas"
+          ],
+          "show": "Ben 10",
+          "source_page": "https://archive.org/details/img-3690",
+          "title": "Ben 10 — Merry Christmas",
+          "type": "Special",
+          "url": "https://archive.org/download/img-3690/Ben%2010%20-%20Merry%20Christmas.mp4"
+        }
+      ]
+    },
+    "6": {
+      "Dickleodeon": [
+        {
+          "broadcast_end_seconds": 77621.64,
+          "broadcast_start_seconds": 76200,
+          "content_id": "archive-img-3690:3ec3c74b3ed4",
+          "duration_seconds": 1421.64,
+          "seasonal_tags": [
+            "christmas"
+          ],
+          "show": "CatDog",
+          "source_page": "https://archive.org/details/img-3690",
+          "title": "CatDog — A Very Catdog Christmas",
+          "type": "Special",
+          "url": "https://archive.org/download/img-3690/CatDog%20-%20A%20Very%20Catdog%20Christmas.mp4"
+        }
+      ],
+      "Dizzy": [
+        {
+          "broadcast_end_seconds": 50273.62,
+          "broadcast_start_seconds": 48900,
+          "content_id": "archive-img-3690:e13883e1e0a0",
+          "duration_seconds": 1373.62,
+          "seasonal_tags": [
+            "christmas"
+          ],
+          "show": "TaleSpin",
+          "source_page": "https://archive.org/details/img-3690",
+          "title": "TaleSpin — Jolly Molly Christmas",
+          "type": "Special",
+          "url": "https://archive.org/download/img-3690/TaleSpin%20-%20Jolly%20Molly%20Christmas.mp4"
         }
       ]
     }
