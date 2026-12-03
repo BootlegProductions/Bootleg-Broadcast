@@ -17,6 +17,44 @@ body[data-season="october"] #room-bg::after {
   80% { opacity: .24; }
   81% { opacity: .13; }
 }
+/* Dress the existing December artwork without moving its tabletop or CRT. */
+body[data-season="december"] #room-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 12% 28%, rgba(255, 133, 35, .20), transparent 39%),
+    radial-gradient(ellipse at 50% 6%, rgba(255, 182, 73, .19), transparent 48%),
+    radial-gradient(ellipse at 92% 25%, rgba(103, 154, 213, .21), transparent 36%);
+}
+
+body[data-season="december"] #room-bg::after {
+  content: "";
+  position: absolute;
+  top: clamp(72px, 16vh, 174px);
+  right: clamp(6px, 1.3vw, 27px);
+  width: clamp(136px, 15vw, 280px);
+  aspect-ratio: 1;
+  pointer-events: none;
+  background: url('assets/background/december-snowy-window.svg') center / contain no-repeat;
+  filter: drop-shadow(2px 6px 8px rgba(27, 12, 10, .58));
+}
+
+@media (orientation: portrait) and (max-width: 1400px) {
+  body[data-season="december"] #room-bg::after {
+    top: clamp(21px, 4.3vh, 72px);
+    right: 0;
+    left: 0;
+    width: auto;
+    height: clamp(48px, 12vw, 118px);
+    aspect-ratio: auto;
+    background-image: url('assets/background/december-evergreen-garland.svg');
+    background-size: 100% 100%;
+    filter: drop-shadow(0 3px 4px rgba(37, 18, 10, .55));
+  }
+}
+
 .christmas-bulbs { display: none; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 body[data-season="december"] .christmas-bulbs { display: block; }
 .christmas-bulbs .bulb-glow { animation: december-bulb-glow 5.6s ease-in-out infinite alternate; opacity: .28; }

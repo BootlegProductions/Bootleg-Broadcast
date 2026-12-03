@@ -2,6 +2,8 @@
 
 ## 3 December 2026
 
+- Added a candlelit snowy window on wide screens and evergreen garland on
+  portrait screens, keeping the existing decorations and CRT alignment.
 - Cartoons Cartoons uses existing classic shorts and excerpts for 08:00–12:00
   UK continuity; no core programme bookings or source files moved.
 - A failed or early-ending feed now uses its station ident and a countdown

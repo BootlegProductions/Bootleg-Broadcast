@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 132" preserveAspectRatio="none" aria-hidden="true">
+  <defs>
+    <radialGradient id="gold"><stop stop-color="#fff1bd"/><stop offset=".28" stop-color="#eeb352"/><stop offset="1" stop-color="#9c5730"/></radialGradient>
+    <radialGradient id="berry"><stop stop-color="#ffc09d"/><stop offset=".29" stop-color="#d64f3c"/><stop offset="1" stop-color="#702c32"/></radialGradient>
+    <linearGradient id="ribbon" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#f27e66"/><stop offset=".4" stop-color="#a93438"/><stop offset="1" stop-color="#501e27"/>
+    </linearGradient>
+    <g id="spray" stroke-linecap="round" fill="none">
+      <path d="M-5 16Q19 10 49 1 68-2 87-9" stroke="#24422c" stroke-width="6"/>
+      <path d="M15 11Q17-2 26-12m-4 21q8-20 15-24m-7 22q11-16 23-22M38 5q12-13 21-17M48 1l21-14m-11 11 20-11M14 12l16 14m-5-18 18 14m-8-16 21 10m-12-14 27 7m-14-11 23 7" stroke="#416a3e" stroke-width="4"/>
+      <path d="M6 13 10 3m9 8 5-17m9 11 10-16m3 13 12-10m2 8 16-8M17 11l10 11m7-18 13 12m0-15 15 8m-4-13 15 5" stroke="#799451" stroke-width="1.5"/>
+    </g>
+    <g id="bow" stroke="#7c3030" stroke-width="1.6">
+      <path d="M-4 0C-17-3-26-13-28-7c-2 5 1 17 8 17 4 0 10-4 17-7m7-3c13-3 22-13 24-7 2 5-1 17-8 17-4 0-10-4-17-7M-3 2c-1 10-10 20-7 26l8-6 6 4c-5-8 5-16 1-24m-5 0c2 15 14 15 16 24l4-6 8 2C23 11 12 3 4 1" fill="url(#ribbon)"/>
+      <rect x="-5" y="-5" width="10" height="10" rx="4" fill="#db6652"/>
+    </g>
+    <g id="deco">
+      <path d="M0-4v5" stroke="#997445" stroke-width="1.5"/>
+      <circle cy="7" r="7" fill="url(#gold)" stroke="#905a34"/>
+      <circle cx="-2" cy="5" r="1.6" fill="#fff0bd" opacity=".8"/>
+    </g>
+  </defs>
+  <path d="M-16 18C72 26 128 52 215 60S319 66 360 66s58 2 145-6 143-34 231-42" fill="none" stroke="#213925" stroke-width="9"/>
+  <g id="greenery" opacity=".96">
+    <use href="#spray" transform="translate(6 26) rotate(40) scale(0.8)"/>
+    <use href="#spray" transform="translate(11 26) rotate(-9) scale(0.96)"/>
+    <use href="#spray" transform="translate(59 41) rotate(24) scale(0.76)"/>
+    <use href="#spray" transform="translate(105 49) rotate(-8) scale(0.91)"/>
+    <use href="#spray" transform="translate(150 56) rotate(17) scale(0.73)"/>
+    <use href="#spray" transform="translate(186 63) rotate(-8) scale(0.86)"/>
+    <use href="#spray" transform="translate(236 65) rotate(8) scale(0.76)"/>
+    <use href="#spray" transform="translate(294 68) rotate(-11) scale(0.76)"/>
+  </g>
+  <use href="#greenery" transform="translate(720) scale(-1 1)"/>
+  <g stroke="#6a422d" stroke-width="1.4" fill="url(#berry)">
+    <circle cx="28" cy="56" r="4.5"/>
+    <circle cx="42" cy="52" r="4.5"/>
+    <circle cx="91" cy="57" r="4.5"/>
+    <circle cx="135" cy="66" r="4.5"/>
+    <circle cx="190" cy="74" r="4.5"/>
+    <circle cx="263" cy="75" r="4.5"/>
+    <circle cx="315" cy="78" r="4.5"/>
+    <circle cx="405" cy="78" r="4.5"/>
+    <circle cx="457" cy="75" r="4.5"/>
+    <circle cx="530" cy="74" r="4.5"/>
+    <circle cx="585" cy="66" r="4.5"/>
+    <circle cx="629" cy="57" r="4.5"/>
+    <circle cx="678" cy="52" r="4.5"/>
+    <circle cx="692" cy="56" r="4.5"/>
+  </g>
+  <use href="#deco" x="56" y="51"/><use href="#deco" x="163" y="66"/>
+  <use href="#deco" x="282" y="73"/><use href="#deco" x="438" y="73"/>
+  <use href="#deco" x="557" y="66"/><use href="#deco" x="664" y="51"/>
+  <use href="#bow" transform="translate(76 48) scale(.8)"/>
+  <use href="#bow" transform="translate(360 71) scale(1.18)"/>
+  <use href="#bow" transform="translate(644 48) scale(-.8 .8)"/>
+</svg>

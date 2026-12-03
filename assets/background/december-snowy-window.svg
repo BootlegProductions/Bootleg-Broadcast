@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" aria-hidden="true">
+  <defs>
+    <linearGradient id="wood" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#8c4d30"/>
+      <stop offset=".52" stop-color="#633522"/>
+      <stop offset="1" stop-color="#432116"/>
+    </linearGradient>
+    <linearGradient id="night" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#15223f"/>
+      <stop offset=".52" stop-color="#465476"/>
+      <stop offset="1" stop-color="#8ba8b9"/>
+    </linearGradient>
+    <linearGradient id="snow" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#d5e3e4"/>
+      <stop offset="1" stop-color="#788da3"/>
+    </linearGradient>
+    <linearGradient id="reflection" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#f0cf9a" stop-opacity=".23"/>
+      <stop offset=".62" stop-color="#f6dcb0" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="moon-glow">
+      <stop stop-color="#e8ecde" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#d2daf0" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="lamplight">
+      <stop stop-color="#ffd780" stop-opacity=".7"/>
+      <stop offset="1" stop-color="#fca349" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="panes">
+      <rect x="46" y="37" width="388" height="360" rx="4"/>
+    </clipPath>
+    <path id="pine" d="M0 0-17 38h7l-17 24h9l-15 22h28v10h10V84h28L18 62h9L10 38h7Z"/>
+    <path id="snow-pine" d="M0 1 13 32h-10l12 16H5l14 19h-7l11 13H3L0 74l-3 6h-20l11-13h-7L-5 48h-10l12-16h-10Z"/>
+    <path id="drift" d="M20 22q13 7 26 0 18 10 39 1 17 9 36 0 10 4 17 1h13v-7H20Z"/>
+  </defs>
+  <rect x="20" y="13" width="440" height="409" rx="9" fill="url(#wood)" stroke="#382417" stroke-width="6"/>
+  <rect x="30" y="22" width="420" height="387" rx="6" fill="none" stroke="#b2794d" stroke-opacity=".52" stroke-width="3"/>
+  <rect x="43" y="34" width="394" height="366" rx="5" fill="#241b22"/>
+
+  <g clip-path="url(#panes)">
+    <rect x="46" y="37" width="388" height="360" fill="url(#night)"/>
+    <circle cx="335" cy="113" r="76" fill="url(#moon-glow)"/>
+    <circle cx="335" cy="113" r="22" fill="#f1e8c6" opacity=".81"/>
+    <path d="M38 256q54-66 104-44c46 20 65-42 112-37 57 7 92 55 190 39v116H38Z" fill="#495b74"/>
+    <path d="M31 282q51-32 100-17c57 18 115-40 157-33 39 7 117 24 151 19v75H31Z" fill="#8c9fb5"/>
+    <g fill="#334a58" opacity=".9">
+      <use href="#pine" transform="translate(67 189) scale(.94)"/>
+      <use href="#pine" transform="translate(117 213) scale(.73)"/>
+      <use href="#pine" transform="translate(157 202) scale(.82)"/>
+      <use href="#pine" transform="translate(381 194) scale(.91)"/>
+      <use href="#pine" transform="translate(411 180) scale(1.13)"/>
+    </g>
+    <path d="M34 310q49-20 104-13c44 6 69 23 113 15 85-14 113-58 187-33v144H34Z" fill="url(#snow)"/>
+    <path d="M224 337q81-24 201-45c-21 9-46 23-92 42-63 26-31 60-78 72h-53q43-38 22-69Z" fill="#627c99" opacity=".55"/>
+    <g transform="translate(279 269)">
+      <path d="M0 18 32 2l31 17v32H0Z" fill="#424954"/>
+      <path d="M-6 20 30-3 68 20l-5 6-32-20L0 26Z" fill="#d8e4e5"/>
+      <path d="M47 8v-12h7v16Z" fill="#363e4b"/>
+      <ellipse cx="33" cy="36" rx="35" ry="24" fill="url(#lamplight)"/>
+      <path d="M11 29h12v11H11zm30 0h12v11H41z" fill="#ffda82"/>
+      <path d="M16.5 29v11m30-11v11" stroke="#894f38" opacity=".75"/>
+    </g>
+    <g fill="#334a59">
+      <use href="#pine" transform="translate(66 254) scale(1.18)"/>
+      <use href="#pine" transform="translate(100 282) scale(.9)"/>
+      <use href="#pine" transform="translate(403 228) scale(1.35)"/>
+    </g>
+    <g fill="#acc8d0" opacity=".8">
+      <use href="#snow-pine" transform="translate(66 254) scale(1.18)"/>
+      <use href="#snow-pine" transform="translate(403 228) scale(1.35)"/>
+    </g>
+    <g fill="#eef4ef" opacity=".71">
+      <circle cx="58" cy="94" r="2"/><circle cx="79" cy="165" r="1.2"/>
+      <circle cx="107" cy="113" r="1.8"/><circle cx="138" cy="164" r="2"/>
+      <circle cx="170" cy="77" r="1.3"/><circle cx="184" cy="124" r="1.7"/>
+      <circle cx="213" cy="163" r="1.2"/><circle cx="253" cy="80" r="1.3"/>
+      <circle cx="264" cy="139" r="1.7"/><circle cx="305" cy="176" r="1.3"/>
+      <circle cx="346" cy="67" r="2"/><circle cx="358" cy="165" r="1.6"/>
+      <circle cx="376" cy="115" r="2"/><circle cx="418" cy="94" r="1.4"/>
+      <circle cx="228" cy="253" r="1.7"/><circle cx="308" cy="226" r="1.6"/>
+      <circle cx="377" cy="271" r="1.6"/><circle cx="144" cy="293" r="1.6"/>
+      <circle cx="188" cy="328" r="2"/><circle cx="341" cy="352" r="2"/>
+    </g>
+    <path d="M41 40h125L46 245Zm220 0h39L61 398H33Z" fill="url(#reflection)"/>
+    <g fill="#e6eae0" opacity=".83">
+      <use href="#drift" transform="translate(22 370) scale(1.66 1.32)"/>
+      <use href="#drift" transform="translate(205 373) scale(1.53 1.16)"/>
+      <use href="#drift" transform="translate(18 194) scale(1.72 1.04)"/>
+      <use href="#drift" transform="translate(208 195) scale(1.56 .98)"/>
+    </g>
+  </g>
+
+  <path d="M235 34h10v365h-10zM43 211h394v11H43z" fill="url(#wood)" stroke="#37231b" stroke-width="1.8"/>
+  <path d="M238 37v359M45 214h388" stroke="#b2784e" stroke-opacity=".66" stroke-width="2"/>
+  <path d="M14 402h452l10 15-16 18H20L4 417Z" fill="url(#wood)" stroke="#4a2a1d" stroke-width="3"/>
+  <path d="M8 413h464" stroke="#ab714b" stroke-opacity=".74" stroke-width="3"/>
+  <g fill="#743829" stroke="#d2a36b" stroke-width="2">
+    <path d="M85 402v-24h12v24zm17 0v-18h12v18z"/>
+    <path d="M374 402v-19h12v19zm15 0v-25h12v25z"/>
+  </g>
+  <g fill="#ffe49c">
+    <path d="M91 377q-6-7 0-12 6 5 0 12Zm17 7q-4-5 0-10 5 5 0 10Zm272-1q-4-6 0-11 5 5 0 11Zm15-7q-5-7 0-12 6 5 0 12Z"/>
+  </g>
+</svg>
