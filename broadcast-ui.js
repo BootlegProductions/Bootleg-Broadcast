@@ -97,30 +97,35 @@ const Broadcast=(()=>{
   if(mode!=='live'){returnLive();return;}
   const c=getCurrentChannelData(),original=c?.playlist?.[currentIndex],now=viewingTime();
   if(!original||now>=original.end){sync();return;}
-  const upcoming=c.playlist.slice(currentIndex+1).filter(p=>!p.presentation&&p.type!=='Filler'&&p.editorial_kind!=='continuity-preview'&&!NON_PROGRAMME.has(p.type)).slice(0,6);
+  // A failed feed must not start another scheduled show early and then cut
+  // it off at the boundary. Play this station's ident once, then wait.
   const ident=breaks.channels?.[c.name]?.ident;
-  const candidates=[...upcoming,ident].filter(Boolean);
-  for(const candidate of candidates){
-   const urls=sources(candidate);
-   const index=urls.findIndex(url=>!edArchive.test(url)&&!blocked(url)&&!triedGapSources.has(url)&&url!==original.url);
-   if(index<0)continue;
-   triedGapSources.add(urls[index]);
-   gapMedia={...candidate,start:now,end:original.end,slot_id:original.slot_id,loop:false};
-   resetPlayer();clearCard();sourceRetry=0;stalledAttempts=0;
-   loadItemSource(gapMedia,index,0);
-   if(message)showStatus(message,2000);
-   updateRemote();return;
+  if(ident){
+   const urls=sources(ident);
+   const index=urls.findIndex(url=>!blocked(url)&&!triedGapSources.has(url)&&url!==original.url);
+   if(index>=0){
+    triedGapSources.add(urls[index]);
+    gapMedia={...ident,start:now,end:original.end,slot_id:original.slot_id,loop:false};
+    resetPlayer();clearCard();sourceRetry=0;stalledAttempts=0;
+    loadItemSource(gapMedia,index,0);
+    if(message)showStatus(message,2000);
+    updateRemote();return;
+   }
   }
   presentation('RETUNING · NEXT SCHEDULED PROGRAMME TO FOLLOW');
  }
 
  function updateIntermission(){
-  const p=item();if(!p||p.type!=='Filler'||!holding)return;
-  const timeRemaining=Math.max(0,Math.ceil((p.end||viewingTime())-viewingTime()));
+  const p=item();
+  if(!p||!holding||mode!=='live')return;
+  const at=viewingTime();
   const next=getCurrentChannelData()?.playlist?.find(q=>q.start>=p.end-0.01&&
     !NON_PROGRAMME.has(q.type)&&q.type!=='Filler'&&!q.presentation);
-  const phase=Math.floor(viewingTime()/12)%3;
-  $('broadcast-card-title').textContent=['STATION BREAK','UP NEXT ON '+(getCurrentChannelData()?.name||'BOOTLEG TV'),'TRANSMISSION RESUMING'][phase];
+  const timeRemaining=Math.max(0,Math.ceil(((next?.start??p.end??at)-at)/1000));
+  if(p.type==='Filler'){
+   const phase=Math.floor(at/12000)%3;
+   $('broadcast-card-title').textContent=['STATION BREAK','UP NEXT ON '+(getCurrentChannelData()?.name||'BOOTLEG TV'),'TRANSMISSION RESUMING'][phase];
+  }
   const count=Math.floor(timeRemaining/60)+':'+String(timeRemaining%60).padStart(2,'0');
   $('broadcast-card-next').textContent=next?
     'NEXT · '+next.title+' · '+time(next.start)+' UK  |  '+count+' TO GO':
@@ -189,7 +194,7 @@ const Broadcast=(()=>{
   const pos=livePosition();if(!pos)return;
   if(mode==='live'&&(pos.item.slot_id!==slotKey||force)){resetPlayer();load();}
   else if(mode==='live'&&poweredOn&&!holding&&!player.paused&&!player.seeking&&player.readyState>=3&&performance.now()-lastDriftCheck>12000){lastDriftCheck=performance.now();const target=seek();if(target>=player.duration-0.3&&!item()?.loop){if(gapMedia||NON_PROGRAMME.has(item()?.type))presentation('Next programme starts shortly');else fillGap();}else if(Math.abs(player.currentTime-target)>4&&Number.isFinite(player.duration))try{player.currentTime=Math.min(target,player.duration-0.1);}catch{}}
-  if(holding){if(item()?.type==='Filler')updateIntermission();else{const next=getCurrentChannelData()?.playlist?.find(p=>p.start>viewingTime()&&!NON_PROGRAMME.has(p.type)&&p.type!=='Filler'&&!p.presentation);if(next)$('broadcast-card-next').textContent='Next: '+next.title+' · '+time(next.start)+' UK';}}
+  if(holding)updateIntermission();
  }
  let lastDriftCheck=0;
  function remote(){const c=getCurrentChannelData(),p=item();$('broadcast-button').textContent=mode==='live'&&!previewDate?'LIVE · '+(clockSynced?'UK':'DEVICE CLOCK'):'RETURN TO BROADCAST';$('broadcast-button').setAttribute('aria-pressed',String(mode==='live'&&!previewDate));$('broadcast-mode').textContent=previewDate?'DATE PREVIEW':mode==='live'?(clockSynced?'SHARED UK BROADCAST':'BROADCAST · DEVICE CLOCK'):'WATCHING A SELECTION · RETURNS TO BROADCAST';document.body.dataset.season=currentMonth==='october'?'october':currentMonth==='december'?'december':'regular';}
