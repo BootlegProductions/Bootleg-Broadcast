@@ -34,6 +34,12 @@ function stationIdent(station,channel,year,month,day,atSeconds){
  return available[rotation];
 }
 
+// Match the authored classics block, including its named seasonal shorts.
+const classicMorningSeries=new Set(['jetsons','flintstones','tom-jerry','wacky','looney','popeye']);
+function classicMorningProgramme(programme){
+ return classicMorningSeries.has(programme.series_id)||programme.editorial_kind==='classic-short'||isClassic(programme);
+}
+
 /* Continuity scheduling — short measured programmes instead of huge ad loops.
    All originally authored programme start times remain fixed. */
 function improveContinuity(items,channel,year,month,day,breaks){
@@ -62,18 +68,26 @@ function improveContinuity(items,channel,year,month,day,breaks){
    &&(!(p.seasonal_tags||[]).includes('halloween')||month===10)
    &&(!(p.holiday_events||[]).includes('christmas')||month===12));
  let lastIdent=-Infinity,cursor=commercials.length?hash%commercials.length:0;
+ const classicMorning=channel==='Cartoons Cartoons';
+ const dayStart=classicMorning?wall(year,month,day):0;
+ const classicStart=classicMorning?(wall(year,month,day,8)-dayStart)/1000:0;
+ const classicEnd=classicMorning?(wall(year,month,day,12)-dayStart)/1000:0;
+ const classicBonus=classicMorning?bonus.filter(classicMorningProgramme):null;
  const out=[];
  for(const old of items){
   if(old.type!=='Break'){out.push(old);continue;}
   const stop=old.broadcast_end_seconds;
   let t=old.broadcast_start_seconds;
   if(stop<=t)continue;
+  // Protect the UK morning even on daylight-saving dates. Keep this entire
+  // authored break classic if it touches the window, without moving its end.
+  const programmes=classicMorning&&t<classicEnd&&stop>classicStart?classicBonus:bonus;
   // Fill with complete measured shows first. Avoid airing the same source twice
   // within a channel-day, including any programme already scheduled later.
   while(stop-t>=140){
    const capacity=stop-t;
    let best=null,bestScore=Infinity;
-   for(const p of bonus){
+   for(const p of programmes){
     if(alreadyUsed(p)||p.duration_seconds>capacity+.0001)continue;
     // New uploader seasons progress through distinct episode numbers by date,
     // instead of replaying the same starter episodes on consecutive days.
@@ -104,7 +118,7 @@ function improveContinuity(items,channel,year,month,day,breaks){
   // An excerpt leaves the authored programme after the break on its original clock.
   if(stop-t>LIMIT){
    const remaining=stop-t;
-   const preview=bonus.filter(p=>p.duration_seconds>remaining&&!alreadyUsed(p))
+   const preview=programmes.filter(p=>p.duration_seconds>remaining&&!alreadyUsed(p))
      .reduce((best,p)=>!best||p.duration_seconds<best.duration_seconds?p:best,null);
    if(preview){
     const end=round(stop-Math.min(60,remaining-LIMIT));
