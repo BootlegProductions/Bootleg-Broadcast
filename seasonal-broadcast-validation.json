@@ -8,49 +8,49 @@
       "day": 28,
       "airings": 0,
       "adverts": 0,
-      "hold_minutes": 1.2542499999996382
+      "hold_minutes": 1.20391666666654
     },
     {
       "month": "october",
       "day": 29,
       "airings": 0,
       "adverts": 0,
-      "hold_minutes": 1.6248333333336629
+      "hold_minutes": 1.521166666667098
     },
     {
       "month": "december",
       "day": 1,
       "airings": 10,
       "adverts": 1,
-      "hold_minutes": 2.218233333334335
+      "hold_minutes": 2.2466000000010813
     },
     {
       "month": "december",
       "day": 6,
       "airings": 8,
       "adverts": 6,
-      "hold_minutes": 2.1787000000000143
+      "hold_minutes": 2.2100333333333038
     },
     {
       "month": "december",
       "day": 12,
       "airings": 7,
       "adverts": 2,
-      "hold_minutes": 1.598600000001533
+      "hold_minutes": 1.721600000001489
     },
     {
       "month": "december",
       "day": 24,
       "airings": 19,
       "adverts": 4,
-      "hold_minutes": 1.7746500000002463
+      "hold_minutes": 1.8295333333334833
     },
     {
       "month": "december",
       "day": 25,
       "airings": 19,
       "adverts": 6,
-      "hold_minutes": 1.8310999999999917
+      "hold_minutes": 1.8267999999998432
     }
   ],
   "new_seasonal_airings": 63,
