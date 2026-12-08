@@ -209,9 +209,32 @@ function plan({year,month,day,channel,items=[],breaks={}}){
  if(items.some(p=>!Number.isFinite(p.broadcast_start_seconds)||!Number.isFinite(p.broadcast_end_seconds)))throw new Error('Written timetable missing. Rebuild the monthly schedules.');
  const additions=root.BOOTLEG_ARCHIVE_APPOINTMENTS?.[month]?.[day]?.[channel]||[];
  const scheduled=items.flatMap(item=>{
-  if(item.type!=='Break')return [item];
-  const start=item.broadcast_start_seconds, end=item.broadcast_end_seconds;
-  const contained=additions.filter(p=>p.broadcast_start_seconds>=start&&p.broadcast_end_seconds<=end);
+    const start = item.broadcast_start_seconds;
+    const end = item.broadcast_end_seconds;
+    if (item.type !== 'Break') {
+      // Only a deliberately identified film repeat may be replaced. A changed
+      // source timetable leaves the original booking intact.
+      const replacement = additions.find(p =>
+        p.replaces?.title === item.title &&
+        p.replaces.end_seconds === end &&
+        p.broadcast_start_seconds === start &&
+        p.broadcast_end_seconds <= end &&
+        p.broadcast_end_seconds > start
+      );
+      if (!replacement) return [item];
+      const { replaces, ...programme } = replacement;
+      const slot = { ...programme, block: item.block };
+      if (slot.broadcast_end_seconds === end) return [slot];
+      return [slot, {
+        type: 'Break',
+        block: item.block,
+        broadcast_start_seconds: slot.broadcast_end_seconds,
+        broadcast_end_seconds: end
+      }];
+    }
+    const contained = additions.filter(p =>
+      !p.replaces && p.broadcast_start_seconds >= start && p.broadcast_end_seconds <= end
+    );
   if(!contained.length)return [item];
   const segments=[];
   let cursor=start;

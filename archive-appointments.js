@@ -1,6 +1,42 @@
 /* Verified Internet Archive programmes fitted into authored channel breaks. */
 globalThis.BOOTLEG_ARCHIVE_APPOINTMENTS = {
   "10": {
+    "5": {
+      "Cartoons Cartoons": [
+        {
+          "broadcast_end_seconds": 61053.52,
+          "broadcast_start_seconds": 59700,
+          "content_id": "archive-img-3690:a3b700d2832b",
+          "duration_seconds": 1353.52,
+          "seasonal_tags": [
+            "halloween"
+          ],
+          "show": "Regular Show",
+          "source_page": "https://archive.org/details/img-3690",
+          "title": "Regular Show — Terror Tales of the Park",
+          "type": "Special",
+          "url": "https://archive.org/download/img-3690/Regular%20Show%20-%20Terror%20Tales%20of%20the%20Park.mp4"
+        }
+      ]
+    },
+    "9": {
+      "Cartoons Cartoons": [
+        {
+          "broadcast_end_seconds": 64649.21,
+          "broadcast_start_seconds": 63300,
+          "content_id": "archive-img-3690:5d2d96c256d2",
+          "duration_seconds": 1349.21,
+          "seasonal_tags": [
+            "halloween"
+          ],
+          "show": "Regular Show",
+          "source_page": "https://archive.org/details/img-3690",
+          "title": "Regular Show — Terror Tales of the Park II",
+          "type": "Special",
+          "url": "https://archive.org/download/img-3690/Regular%20Show%20-%20Terror%20Tales%20of%20the%20Park%20II.mp4"
+        }
+      ]
+    },
     "12": {
       "Dickleodeon": [
         {
@@ -248,42 +284,6 @@ globalThis.BOOTLEG_ARCHIVE_APPOINTMENTS = {
           "url": "https://archive.org/download/img-3690/The%20Proud%20Family%20-%20A%20Hero%20for%20Halloween.mp4"
         }
       ]
-    },
-    "5": {
-      "Cartoons Cartoons": [
-        {
-          "broadcast_end_seconds": 61053.52,
-          "broadcast_start_seconds": 59700,
-          "content_id": "archive-img-3690:a3b700d2832b",
-          "duration_seconds": 1353.52,
-          "seasonal_tags": [
-            "halloween"
-          ],
-          "show": "Regular Show",
-          "source_page": "https://archive.org/details/img-3690",
-          "title": "Regular Show — Terror Tales of the Park",
-          "type": "Special",
-          "url": "https://archive.org/download/img-3690/Regular%20Show%20-%20Terror%20Tales%20of%20the%20Park.mp4"
-        }
-      ]
-    },
-    "9": {
-      "Cartoons Cartoons": [
-        {
-          "broadcast_end_seconds": 64649.21,
-          "broadcast_start_seconds": 63300,
-          "content_id": "archive-img-3690:5d2d96c256d2",
-          "duration_seconds": 1349.21,
-          "seasonal_tags": [
-            "halloween"
-          ],
-          "show": "Regular Show",
-          "source_page": "https://archive.org/details/img-3690",
-          "title": "Regular Show — Terror Tales of the Park II",
-          "type": "Special",
-          "url": "https://archive.org/download/img-3690/Regular%20Show%20-%20Terror%20Tales%20of%20the%20Park%20II.mp4"
-        }
-      ]
     }
   },
   "11": {
@@ -360,6 +360,174 @@ globalThis.BOOTLEG_ARCHIVE_APPOINTMENTS = {
           "title": "The Joy of Painting — S01E02 — Mt. McKinley",
           "type": "Episode",
           "url": "https://archive.org/download/the-joy-painting-almost-hd/The%20Joy%20of%20Painting%20-%20S01E02%20-%20Mt.%20McKinley%20%28Season%201%20Episode%202%29.mp4"
+        }
+      ]
+    },
+    "2": {
+      "Star Spangled TV": [
+        {
+          "broadcast_end_seconds": 59102.47,
+          "broadcast_start_seconds": 57600,
+          "content_id": "joy-of-painting:s01e03",
+          "duration_seconds": 1502.47,
+          "show": "The Joy of Painting",
+          "source_page": "https://archive.org/details/the-joy-painting-almost-hd",
+          "title": "The Joy of Painting — S01E03 — Ebony Sunset",
+          "type": "Episode",
+          "url": "https://archive.org/download/the-joy-painting-almost-hd/The%20Joy%20of%20Painting%20-%20S01E03%20-%20Ebony%20Sunset%20%28Season%201%20Episode%203%29.mp4"
+        }
+      ]
+    },
+    "3": {
+      "Star Spangled TV": [
+        {
+          "broadcast_end_seconds": 59299.61,
+          "broadcast_start_seconds": 57600,
+          "content_id": "joy-of-painting:s01e04",
+          "duration_seconds": 1699.61,
+          "show": "The Joy of Painting",
+          "source_page": "https://archive.org/details/the-joy-painting-almost-hd",
+          "title": "The Joy of Painting — S01E04 — Winter Mist",
+          "type": "Episode",
+          "url": "https://archive.org/download/the-joy-painting-almost-hd/The%20Joy%20of%20Painting%20-%20S01E04%20-%20Winter%20Mist%20%28Season%201%20Episode%204%29.mp4"
+        }
+      ]
+    },
+    "4": {
+      "Star Spangled TV": [
+        {
+          "broadcast_end_seconds": 59296.82,
+          "broadcast_start_seconds": 57600,
+          "content_id": "joy-of-painting:s01e05",
+          "duration_seconds": 1696.82,
+          "show": "The Joy of Painting",
+          "source_page": "https://archive.org/details/the-joy-painting-almost-hd",
+          "title": "The Joy of Painting — S01E05 — Quiet Stream",
+          "type": "Episode",
+          "url": "https://archive.org/download/the-joy-painting-almost-hd/The%20Joy%20of%20Painting%20-%20S01E05%20-%20Quiet%20Stream%20%28Season%201%20Episode%205%29.mp4"
+        }
+      ]
+    },
+    "5": {
+      "Cartoons Cartoons": [
+        {
+          "broadcast_end_seconds": 58976.43,
+          "broadcast_start_seconds": 57600,
+          "content_id": "archive-img-3690:bcf51015a556",
+          "duration_seconds": 1376.43,
+          "seasonal_tags": [
+            "christmas"
+          ],
+          "show": "Ben 10",
+          "source_page": "https://archive.org/details/img-3690",
+          "title": "Ben 10 — Merry Christmas",
+          "type": "Special",
+          "url": "https://archive.org/download/img-3690/Ben%2010%20-%20Merry%20Christmas.mp4"
+        }
+      ],
+      "Star Spangled TV": [
+        {
+          "broadcast_end_seconds": 59324.87,
+          "broadcast_start_seconds": 57600,
+          "content_id": "joy-of-painting:s01e06",
+          "duration_seconds": 1724.87,
+          "show": "The Joy of Painting",
+          "source_page": "https://archive.org/details/the-joy-painting-almost-hd",
+          "title": "The Joy of Painting — S01E06 — Winter Moon",
+          "type": "Episode",
+          "url": "https://archive.org/download/the-joy-painting-almost-hd/The%20Joy%20of%20Painting%20-%20S01E06%20-%20Winter%20Moon%20%28Season%201%20Episode%206%29.mp4"
+        }
+      ]
+    },
+    "6": {
+      "Dickleodeon": [
+        {
+          "broadcast_end_seconds": 77621.64,
+          "broadcast_start_seconds": 76200,
+          "content_id": "archive-img-3690:3ec3c74b3ed4",
+          "duration_seconds": 1421.64,
+          "seasonal_tags": [
+            "christmas"
+          ],
+          "show": "CatDog",
+          "source_page": "https://archive.org/details/img-3690",
+          "title": "CatDog — A Very Catdog Christmas",
+          "type": "Special",
+          "url": "https://archive.org/download/img-3690/CatDog%20-%20A%20Very%20Catdog%20Christmas.mp4"
+        }
+      ],
+      "Dizzy": [
+        {
+          "broadcast_end_seconds": 50273.62,
+          "broadcast_start_seconds": 48900,
+          "content_id": "archive-img-3690:e13883e1e0a0",
+          "duration_seconds": 1373.62,
+          "seasonal_tags": [
+            "christmas"
+          ],
+          "show": "TaleSpin",
+          "source_page": "https://archive.org/details/img-3690",
+          "title": "TaleSpin — Jolly Molly Christmas",
+          "type": "Special",
+          "url": "https://archive.org/download/img-3690/TaleSpin%20-%20Jolly%20Molly%20Christmas.mp4"
+        }
+      ],
+      "Star Spangled TV": [
+        {
+          "broadcast_end_seconds": 59306.95,
+          "broadcast_start_seconds": 57600,
+          "content_id": "joy-of-painting:s01e07",
+          "duration_seconds": 1706.95,
+          "show": "The Joy of Painting",
+          "source_page": "https://archive.org/details/the-joy-painting-almost-hd",
+          "title": "The Joy of Painting — S01E07 — Autumn Mountain",
+          "type": "Episode",
+          "url": "https://archive.org/download/the-joy-painting-almost-hd/The%20Joy%20of%20Painting%20-%20S01E07%20-%20Autumn%20Mountain%20%28Season%201%20Episode%207%29.mp4"
+        }
+      ]
+    },
+    "7": {
+      "Star Spangled TV": [
+        {
+          "broadcast_end_seconds": 59360.12,
+          "broadcast_start_seconds": 57660,
+          "content_id": "joy-of-painting:s01e08",
+          "duration_seconds": 1700.12,
+          "show": "The Joy of Painting",
+          "source_page": "https://archive.org/details/the-joy-painting-almost-hd",
+          "title": "The Joy of Painting — S01E08 — Peaceful Valley",
+          "type": "Episode",
+          "url": "https://archive.org/download/the-joy-painting-almost-hd/The%20Joy%20of%20Painting%20-%20S01E08%20-%20Peaceful%20Valley%20%28Season%201%20Episode%208%29.mp4"
+        }
+      ]
+    },
+    "8": {
+      "Star Spangled TV": [
+        {
+          "broadcast_end_seconds": 59971.17,
+          "broadcast_start_seconds": 58260,
+          "content_id": "joy-of-painting:s01e09",
+          "duration_seconds": 1711.17,
+          "show": "The Joy of Painting",
+          "source_page": "https://archive.org/details/the-joy-painting-almost-hd",
+          "title": "The Joy of Painting — S01E09 — Seascape",
+          "type": "Episode",
+          "url": "https://archive.org/download/the-joy-painting-almost-hd/The%20Joy%20of%20Painting%20-%20S01E09%20-%20Seascape%20%28Season%201%20Episode%209%29.mp4"
+        }
+      ]
+    },
+    "9": {
+      "Star Spangled TV": [
+        {
+          "broadcast_end_seconds": 59302.58,
+          "broadcast_start_seconds": 57600,
+          "content_id": "joy-of-painting:s01e10",
+          "duration_seconds": 1702.58,
+          "show": "The Joy of Painting",
+          "source_page": "https://archive.org/details/the-joy-painting-almost-hd",
+          "title": "The Joy of Painting — S01E10 — Mountain Lake",
+          "type": "Episode",
+          "url": "https://archive.org/download/the-joy-painting-almost-hd/The%20Joy%20of%20Painting%20-%20S01E10%20-%20Mountain%20Lake%20%28Season%201%20Episode%2010%29.mp4"
         }
       ]
     },
@@ -548,6 +716,23 @@ globalThis.BOOTLEG_ARCHIVE_APPOINTMENTS = {
           "type": "Episode",
           "url": "https://archive.org/download/the-joy-painting-almost-hd/The%20Joy%20of%20Painting%20-%20S02E02%20-%20Winter%20Sun%20%28Season%202%20Episode%202%29.mp4"
         }
+      ],
+      "What": [
+        {
+          "broadcast_end_seconds": 46520.11,
+          "broadcast_start_seconds": 45900,
+          "content_id": "winter-open:play-in-the-snow",
+          "duration_seconds": 620.11,
+          "seasonal_tags": [
+            "christmas"
+          ],
+          "show": "Prelinger Archives",
+          "source_page": "https://archive.org/details/PlayInTheSno",
+          "title": "Play in the Snow (1945)",
+          "type": "Special",
+          "url": "https://archive.org/download/PlayInTheSno/PlayInTheSno.mp4",
+          "credit": "Prelinger Archives, public domain"
+        }
       ]
     },
     "15": {
@@ -583,6 +768,20 @@ globalThis.BOOTLEG_ARCHIVE_APPOINTMENTS = {
     },
     "16": {
       "AAA": [
+        {
+          "broadcast_end_seconds": 72177.37,
+          "broadcast_start_seconds": 70800,
+          "content_id": "https://archive.org/download/doh_20240725/The%20Simpsons%20S04%2C%20E09%20-%20Mr.%20Plow.mp4",
+          "duration_seconds": 1377.37,
+          "seasonal_tags": [
+            "christmas"
+          ],
+          "show": "The Simpsons",
+          "source_page": "https://archive.org/details/doh_20240725",
+          "title": "The Simpsons — Mr. Plow",
+          "type": "Episode",
+          "url": "https://archive.org/download/doh_20240725/The%20Simpsons%20S04%2C%20E09%20-%20Mr.%20Plow.mp4"
+        },
         {
           "broadcast_end_seconds": 75376.4,
           "broadcast_start_seconds": 74100,
@@ -625,6 +824,37 @@ globalThis.BOOTLEG_ARCHIVE_APPOINTMENTS = {
           "title": "The Joy of Painting — S02E04 — Shades of Grey",
           "type": "Episode",
           "url": "https://archive.org/download/the-joy-painting-almost-hd/The%20Joy%20of%20Painting%20-%20S02E04%20-%20Shades%20of%20Grey%20%28Season%202%20Episode%204%29.mp4"
+        }
+      ],
+      "Cartoons Cartoons": [
+        {
+          "broadcast_end_seconds": 46711.443,
+          "broadcast_start_seconds": 46200,
+          "content_id": "special:jackfrost1934",
+          "duration_seconds": 511.443,
+          "seasonal_tags": [
+            "christmas"
+          ],
+          "show": "Classic cartoon shorts",
+          "title": "Jack Frost (1934)",
+          "type": "Special",
+          "url": "https://archive.org/download/JackFrost1934/Jack%20Frost%20%281934%29.mp4"
+        }
+      ],
+      "GirlyPop": [
+        {
+          "broadcast_end_seconds": 49825.28,
+          "broadcast_start_seconds": 49500,
+          "content_id": "pingu:2:26:",
+          "duration_seconds": 325.28,
+          "seasonal_tags": [
+            "christmas"
+          ],
+          "show": "Pingu",
+          "source_page": "https://archive.org/details/Pingu_Season_1to6",
+          "title": "Pingu — Pingu Builds a Snowman",
+          "type": "Episode",
+          "url": "https://archive.org/download/Pingu_Season_1to6/aaf-pingu.s02e26.pingu.builds.a.snowman.dvdrip.xvid.mp4"
         }
       ]
     },
@@ -714,6 +944,38 @@ globalThis.BOOTLEG_ARCHIVE_APPOINTMENTS = {
           "title": "The Joy of Painting — S02E05 — Autumn Splendor",
           "type": "Episode",
           "url": "https://archive.org/download/the-joy-painting-almost-hd/The%20Joy%20of%20Painting%20-%20S02E05%20-%20Autumn%20Splendor%20%28Season%202%20Episode%205%29.mp4"
+        }
+      ],
+      "90s Toons": [
+        {
+          "broadcast_end_seconds": 56454.97,
+          "broadcast_start_seconds": 54900,
+          "content_id": "archive-holiday:the-magic-school-bus-holiday-special",
+          "duration_seconds": 1554.97,
+          "seasonal_tags": [
+            "christmas"
+          ],
+          "show": "The Magic School Bus",
+          "source_page": "https://archive.org/details/christmas-media-preservation-chamber_626",
+          "title": "The Magic School Bus — Holiday Special",
+          "type": "Special",
+          "url": "https://archive.org/download/christmas-media-preservation-chamber_626/The%20Magic%20School%20Bus%3B%20Holiday%20Special.mp4"
+        }
+      ],
+      "Dickleodeon": [
+        {
+          "broadcast_end_seconds": 56407.32,
+          "broadcast_start_seconds": 54900,
+          "content_id": "fairly:1:7:",
+          "duration_seconds": 1507.32,
+          "seasonal_tags": [
+            "christmas"
+          ],
+          "show": "The Fairly OddParents",
+          "source_page": "https://archive.org/details/0x-08-scouts-honor",
+          "title": "The Fairly OddParents — S01E07 — Christmas Every Day!",
+          "type": "Episode",
+          "url": "https://archive.org/download/0x-08-scouts-honor/1x07%20Christmas%20Every%20Day%21.mp4"
         }
       ]
     },
@@ -813,21 +1075,6 @@ globalThis.BOOTLEG_ARCHIVE_APPOINTMENTS = {
         }
       ]
     },
-    "2": {
-      "Star Spangled TV": [
-        {
-          "broadcast_end_seconds": 59102.47,
-          "broadcast_start_seconds": 57600,
-          "content_id": "joy-of-painting:s01e03",
-          "duration_seconds": 1502.47,
-          "show": "The Joy of Painting",
-          "source_page": "https://archive.org/details/the-joy-painting-almost-hd",
-          "title": "The Joy of Painting — S01E03 — Ebony Sunset",
-          "type": "Episode",
-          "url": "https://archive.org/download/the-joy-painting-almost-hd/The%20Joy%20of%20Painting%20-%20S01E03%20-%20Ebony%20Sunset%20%28Season%201%20Episode%203%29.mp4"
-        }
-      ]
-    },
     "20": {
       "GirlyPop": [
         {
@@ -922,10 +1169,10 @@ globalThis.BOOTLEG_ARCHIVE_APPOINTMENTS = {
       ],
       "Off-Licence TV": [
         {
-          "broadcast_end_seconds": 61092.0,
+          "broadcast_end_seconds": 61092,
           "broadcast_start_seconds": 58500,
           "content_id": "archive-british-christmas:c1378b93f997e7",
-          "duration_seconds": 2592.0,
+          "duration_seconds": 2592,
           "seasonal_tags": [
             "christmas"
           ],
@@ -1013,6 +1260,20 @@ globalThis.BOOTLEG_ARCHIVE_APPOINTMENTS = {
       ],
       "AAA": [
         {
+          "broadcast_end_seconds": 71220.57,
+          "broadcast_start_seconds": 69900,
+          "content_id": "katz:6:8:",
+          "duration_seconds": 1320.57,
+          "seasonal_tags": [
+            "christmas"
+          ],
+          "show": "Dr. Katz, Professional Therapist",
+          "source_page": "https://archive.org/details/dr-katz-professional-therapist-0205-bees-and-sids-dom-irerra-louis-ck",
+          "title": "Dr. Katz, Professional Therapist — Snow Day",
+          "type": "Episode",
+          "url": "https://archive.org/download/dr-katz-professional-therapist-0205-bees-and-sids-dom-irerra-louis-ck/Dr%20Katz%20Professional%20Therapist%20COMPLETE%20XviD-IPT/Dr%20Katz%2C%20Professional%20Therapist%200608%20Snow%20Day%20%28Todd%20Barry%2C%20Dana%20Gould%29.mp4"
+        },
+        {
           "broadcast_end_seconds": 75377.4,
           "broadcast_start_seconds": 74100,
           "content_id": "archive-christmas:fac1e0f46128b3",
@@ -1096,6 +1357,22 @@ globalThis.BOOTLEG_ARCHIVE_APPOINTMENTS = {
           "title": "The Joy of Painting — S02E08 — Reflections",
           "type": "Episode",
           "url": "https://archive.org/download/the-joy-painting-almost-hd/The%20Joy%20of%20Painting%20-%20S02E08%20-%20Reflections%20%28Season%202%20Episode%208%29.mp4"
+        }
+      ],
+      "Dizzy": [
+        {
+          "broadcast_end_seconds": 50273.62,
+          "broadcast_start_seconds": 48900,
+          "content_id": "archive-img-3690:e13883e1e0a0",
+          "duration_seconds": 1373.62,
+          "seasonal_tags": [
+            "christmas"
+          ],
+          "show": "TaleSpin",
+          "source_page": "https://archive.org/details/img-3690",
+          "title": "TaleSpin — Jolly Molly Christmas",
+          "type": "Special",
+          "url": "https://archive.org/download/img-3690/TaleSpin%20-%20Jolly%20Molly%20Christmas.mp4"
         }
       ]
     },
@@ -1230,6 +1507,23 @@ globalThis.BOOTLEG_ARCHIVE_APPOINTMENTS = {
           "type": "Special",
           "url": "https://archive.org/download/adventures-in--christmas/Santa%20Claus%20is%20Coming%20to%20town%20%281970%29.mp4"
         }
+      ],
+      "What": [
+        {
+          "broadcast_end_seconds": 50150.63,
+          "broadcast_start_seconds": 48600,
+          "content_id": "winter-open:santa-fairy",
+          "duration_seconds": 1550.63,
+          "seasonal_tags": [
+            "christmas"
+          ],
+          "show": "Sid Davis Productions",
+          "source_page": "https://archive.org/details/santa_and_the_fairy_snow_queen",
+          "title": "Santa and the Fairy Snow Queen (1951)",
+          "type": "Special",
+          "url": "https://archive.org/download/santa_and_the_fairy_snow_queen/santa_and_the_fairy_snow_queen_512kb.mp4",
+          "credit": "Sid Davis / Internet Archive, public-domain dedication"
+        }
       ]
     },
     "24": {
@@ -1263,6 +1557,20 @@ globalThis.BOOTLEG_ARCHIVE_APPOINTMENTS = {
           "title": "Hey Arnold! — Arnold's Christmas",
           "type": "Special",
           "url": "https://archive.org/download/img-3690/Hey%20Arnold%21%20-%20Arnold%27s%20Christmas.mp4"
+        },
+        {
+          "broadcast_end_seconds": 60521.64,
+          "broadcast_start_seconds": 59100,
+          "content_id": "archive-img-3690:3ec3c74b3ed4",
+          "duration_seconds": 1421.64,
+          "seasonal_tags": [
+            "christmas"
+          ],
+          "show": "CatDog",
+          "source_page": "https://archive.org/details/img-3690",
+          "title": "CatDog — A Very Catdog Christmas",
+          "type": "Special",
+          "url": "https://archive.org/download/img-3690/CatDog%20-%20A%20Very%20Catdog%20Christmas.mp4"
         }
       ],
       "Dizzy": [
@@ -1312,6 +1620,20 @@ globalThis.BOOTLEG_ARCHIVE_APPOINTMENTS = {
         }
       ],
       "Off-Licence TV": [
+        {
+          "broadcast_end_seconds": 55522,
+          "broadcast_start_seconds": 54000,
+          "content_id": "special:merrychristmasmrbean1992",
+          "duration_seconds": 1522,
+          "seasonal_tags": [
+            "christmas"
+          ],
+          "show": "Merry Christmas Mr Bean (1992)",
+          "source_page": "https://archive.org/details/adventures-in--christmas",
+          "title": "Merry Christmas Mr Bean (1992)",
+          "type": "Special",
+          "url": "https://archive.org/download/adventures-in--christmas/Merry%20Christmas%20Mr%20Bean%20(1992).ia.mp4"
+        },
         {
           "broadcast_end_seconds": 59331.04,
           "broadcast_start_seconds": 57600,
@@ -1483,6 +1805,39 @@ globalThis.BOOTLEG_ARCHIVE_APPOINTMENTS = {
       ],
       "Star Spangled TV": [
         {
+          "broadcast_end_seconds": 46481.32,
+          "broadcast_start_seconds": 46200,
+          "content_id": "winter-open:pathe-christmas1950",
+          "duration_seconds": 281.32,
+          "seasonal_tags": [
+            "christmas"
+          ],
+          "show": "Pathé News",
+          "source_page": "https://archive.org/details/PatheNew1950",
+          "title": "Pathé News — Christmas Around the World (1950)",
+          "type": "Special",
+          "url": "https://archive.org/download/PatheNew1950/PatheNew1950.mp4",
+          "credit": "RKO-Pathé / Prelinger Archives, public domain"
+        },
+        {
+          "broadcast_end_seconds": 56203.18,
+          "broadcast_start_seconds": 50400,
+          "show": "Elf",
+          "title": "Elf (2003)",
+          "duration_seconds": 5803.18,
+          "url": "https://archive.org/download/transformers-2007_202602/Elf%20%282003%29.mp4",
+          "source_page": "https://archive.org/details/transformers-2007_202602",
+          "content_id": "https://archive.org/download/transformers-2007_202602/Elf%20%282003%29.mp4",
+          "type": "Movie",
+          "seasonal_tags": [
+            "christmas"
+          ],
+          "replaces": {
+            "title": "The Polar Express (2004)",
+            "end_seconds": 56396.99
+          }
+        },
+        {
           "broadcast_end_seconds": 60832.1,
           "broadcast_start_seconds": 57600,
           "content_id": "archive-seasonal:ac2a7c673d33b63",
@@ -1607,6 +1962,20 @@ globalThis.BOOTLEG_ARCHIVE_APPOINTMENTS = {
           "title": "The Fast Show — Christmas Special",
           "type": "Special",
           "url": "https://archive.org/download/ChristmasSpecials/TheFastShow.s03e00.christmasSpecial.mp4"
+        },
+        {
+          "broadcast_end_seconds": 75574.05,
+          "broadcast_start_seconds": 73800,
+          "content_id": "special:kennyeverettchristmasshow1984",
+          "duration_seconds": 1774.05,
+          "seasonal_tags": [
+            "christmas"
+          ],
+          "show": "Kenny Everett",
+          "source_page": "https://archive.org/details/uk-tv-shows-christmas-specials",
+          "title": "Kenny Everett Christmas Show (1984)",
+          "type": "Special",
+          "url": "https://archive.org/download/uk-tv-shows-christmas-specials/TV%20SHOW%27S%20XMAS%20%28K-T%29/Kenny%20Everett%20Christmas%20Show%20%281984%29.mp4"
         }
       ],
       "Star Spangled TV": [
@@ -1636,6 +2005,39 @@ globalThis.BOOTLEG_ARCHIVE_APPOINTMENTS = {
           "title": "Psych — The Polarizing Express",
           "type": "Special",
           "url": "https://archive.org/download/christmas-episodes-and-specials/psych-_season_05_-_episode_14___christmas.mp4"
+        }
+      ],
+      "Cartoons Cartoons": [
+        {
+          "broadcast_end_seconds": 46364.17,
+          "broadcast_start_seconds": 45900,
+          "content_id": "winter-open:spring",
+          "duration_seconds": 464.17,
+          "seasonal_tags": [
+            "christmas"
+          ],
+          "show": "Blender Open Movies",
+          "source_page": "https://studio.blender.org/projects/spring/pages/about/",
+          "title": "Spring (2019)",
+          "type": "Special",
+          "url": "https://archive.org/download/springopenmovie/springopenmovie.ia.mp4",
+          "credit": "Blender Studio and the Spring team, CC BY 4.0"
+        }
+      ],
+      "Dizzy": [
+        {
+          "broadcast_end_seconds": 50251.34,
+          "broadcast_start_seconds": 48900,
+          "content_id": "phineas:1:3:",
+          "duration_seconds": 1351.34,
+          "seasonal_tags": [
+            "christmas"
+          ],
+          "show": "Phineas and Ferb",
+          "source_page": "https://archive.org/details/ferb-i-know-what-were-gonna-do-today.",
+          "title": "Phineas and Ferb — The Magnificent Few / S’Winter",
+          "type": "Episode",
+          "url": "https://archive.org/download/ferb-i-know-what-were-gonna-do-today./Phineas%20and%20Ferb%20Episode%2003%20%E2%80%93%20The%20Magnificent%20Few%20%E2%80%93%20S%E2%80%99Winter.mp4"
         }
       ]
     },
@@ -1695,6 +2097,37 @@ globalThis.BOOTLEG_ARCHIVE_APPOINTMENTS = {
           "title": "The Joy of Painting — S02E11 — Black Waterfall",
           "type": "Episode",
           "url": "https://archive.org/download/the-joy-painting-almost-hd/The%20Joy%20of%20Painting%20-%20S02E11%20-%20Black%20Waterfall%20%28Season%202%20Episode%2011%29.mp4"
+        },
+        {
+          "broadcast_end_seconds": 61064.63,
+          "broadcast_start_seconds": 59400,
+          "content_id": "winter-open:blue-jay",
+          "duration_seconds": 1664.63,
+          "seasonal_tags": [
+            "christmas"
+          ],
+          "show": "The Big Picture",
+          "source_page": "https://archive.org/details/gov.archives.arc.2569497",
+          "title": "Operation Blue Jay (1953)",
+          "type": "Special",
+          "url": "https://archive.org/download/gov.archives.arc.2569497/gov.archives.arc.2569497_512kb.mp4",
+          "credit": "U.S. Army / U.S. National Archives, CC0"
+        }
+      ],
+      "Dizzy": [
+        {
+          "broadcast_end_seconds": 60135.96,
+          "broadcast_start_seconds": 56400,
+          "content_id": "https://archive.org/download/recessfullseries/Recess/Movies/Miracle%20On%20Third%20Street.mp4",
+          "duration_seconds": 3735.96,
+          "seasonal_tags": [
+            "christmas"
+          ],
+          "show": "Recess",
+          "source_page": "https://archive.org/details/recessfullseries",
+          "title": "Recess: Miracle on Third Street",
+          "type": "Movie",
+          "url": "https://archive.org/download/recessfullseries/Recess/Movies/Miracle%20On%20Third%20Street.mp4"
         }
       ]
     },
@@ -1743,20 +2176,70 @@ globalThis.BOOTLEG_ARCHIVE_APPOINTMENTS = {
           "type": "Episode",
           "url": "https://archive.org/download/the-joy-painting-almost-hd/The%20Joy%20of%20Painting%20-%20S02E12%20-%20Mountain%20Waterfall%20%28Season%202%20Episode%2012%29.mp4"
         }
-      ]
-    },
-    "3": {
-      "Star Spangled TV": [
+      ],
+      "90s Toons": [
         {
-          "broadcast_end_seconds": 59299.61,
-          "broadcast_start_seconds": 57600,
-          "content_id": "joy-of-painting:s01e04",
-          "duration_seconds": 1699.61,
-          "show": "The Joy of Painting",
-          "source_page": "https://archive.org/details/the-joy-painting-almost-hd",
-          "title": "The Joy of Painting — S01E04 — Winter Mist",
+          "broadcast_end_seconds": 46050,
+          "broadcast_start_seconds": 45900,
+          "content_id": "winter-open:caminandes-3",
+          "duration_seconds": 150,
+          "seasonal_tags": [
+            "christmas"
+          ],
+          "show": "Caminandes",
+          "source_page": "https://archive.org/details/CaminandesLlamigos",
+          "title": "Caminandes 3: Llamigos",
+          "type": "Special",
+          "url": "https://archive.org/download/CaminandesLlamigos/Caminandes_%20Llamigos-1080p.mp4",
+          "credit": "Blender Foundation and the Caminandes team, CC BY 3.0"
+        }
+      ],
+      "AAA": [
+        {
+          "broadcast_end_seconds": 71263.51,
+          "broadcast_start_seconds": 69900,
+          "content_id": "https://archive.org/download/doh_20240725/The%20Simpsons%20S08%2C%20E12%20-%20Mountain%20of%20Madness.mp4",
+          "duration_seconds": 1363.51,
+          "seasonal_tags": [
+            "christmas"
+          ],
+          "show": "The Simpsons",
+          "source_page": "https://archive.org/details/doh_20240725",
+          "title": "The Simpsons — Mountain of Madness",
           "type": "Episode",
-          "url": "https://archive.org/download/the-joy-painting-almost-hd/The%20Joy%20of%20Painting%20-%20S01E04%20-%20Winter%20Mist%20%28Season%201%20Episode%204%29.mp4"
+          "url": "https://archive.org/download/doh_20240725/The%20Simpsons%20S08%2C%20E12%20-%20Mountain%20of%20Madness.mp4"
+        }
+      ],
+      "GirlyPop": [
+        {
+          "broadcast_end_seconds": 57843.54,
+          "broadcast_start_seconds": 56400,
+          "content_id": "mona:1:10:",
+          "duration_seconds": 1443.54,
+          "seasonal_tags": [
+            "christmas"
+          ],
+          "show": "Mona the Vampire",
+          "source_page": "https://archive.org/details/mona-the-vampire-full-series",
+          "title": "Mona the Vampire — Curse of the Mummy’s Tomb / Freaky the Snowman",
+          "type": "Episode",
+          "url": "https://archive.org/download/mona-the-vampire-full-series/Mona%20the%20Vampire%20-%20S01E10%20-%20Curse%20of%20the%20Mummy%27s%20Tomb%20Freaky%20the%20Snowman.mp4"
+        }
+      ],
+      "What": [
+        {
+          "broadcast_end_seconds": 58308.09,
+          "broadcast_start_seconds": 57000,
+          "content_id": "insearch:4:9:",
+          "duration_seconds": 1308.09,
+          "seasonal_tags": [
+            "christmas"
+          ],
+          "show": "In Search Of…",
+          "source_page": "https://archive.org/details/In-Search-Of-complete-series",
+          "title": "In Search Of… — S04E09 — The Abominable Snowman",
+          "type": "Episode",
+          "url": "https://archive.org/download/In-Search-Of-complete-series/In%20Search%20Of.../Season%204/In%20Search%20Of..%204x09%20-%20The%20Abominable%20Snowman.mp4"
         }
       ]
     },
@@ -1772,144 +2255,20 @@ globalThis.BOOTLEG_ARCHIVE_APPOINTMENTS = {
           "title": "The Joy of Painting — S02E13 — Final Grace",
           "type": "Episode",
           "url": "https://archive.org/download/the-joy-painting-almost-hd/The%20Joy%20of%20Painting%20-%20S02E13%20-%20Final%20Grace%20%28Season%202%20Episode%2013%29.mp4"
-        }
-      ]
-    },
-    "4": {
-      "Star Spangled TV": [
+        },
         {
-          "broadcast_end_seconds": 59296.82,
-          "broadcast_start_seconds": 57600,
-          "content_id": "joy-of-painting:s01e05",
-          "duration_seconds": 1696.82,
-          "show": "The Joy of Painting",
-          "source_page": "https://archive.org/details/the-joy-painting-almost-hd",
-          "title": "The Joy of Painting — S01E05 — Quiet Stream",
-          "type": "Episode",
-          "url": "https://archive.org/download/the-joy-painting-almost-hd/The%20Joy%20of%20Painting%20-%20S01E05%20-%20Quiet%20Stream%20%28Season%201%20Episode%205%29.mp4"
-        }
-      ]
-    },
-    "5": {
-      "Cartoons Cartoons": [
-        {
-          "broadcast_end_seconds": 58976.43,
-          "broadcast_start_seconds": 57600,
-          "content_id": "archive-img-3690:bcf51015a556",
-          "duration_seconds": 1376.43,
+          "broadcast_end_seconds": 61099.61,
+          "broadcast_start_seconds": 59400,
+          "content_id": "joy-of-painting:s01e04",
+          "duration_seconds": 1699.61,
           "seasonal_tags": [
             "christmas"
           ],
-          "show": "Ben 10",
-          "source_page": "https://archive.org/details/img-3690",
-          "title": "Ben 10 — Merry Christmas",
-          "type": "Special",
-          "url": "https://archive.org/download/img-3690/Ben%2010%20-%20Merry%20Christmas.mp4"
-        }
-      ],
-      "Star Spangled TV": [
-        {
-          "broadcast_end_seconds": 59324.87,
-          "broadcast_start_seconds": 57600,
-          "content_id": "joy-of-painting:s01e06",
-          "duration_seconds": 1724.87,
           "show": "The Joy of Painting",
           "source_page": "https://archive.org/details/the-joy-painting-almost-hd",
-          "title": "The Joy of Painting — S01E06 — Winter Moon",
+          "title": "The Joy of Painting — S01E04 — Winter Mist",
           "type": "Episode",
-          "url": "https://archive.org/download/the-joy-painting-almost-hd/The%20Joy%20of%20Painting%20-%20S01E06%20-%20Winter%20Moon%20%28Season%201%20Episode%206%29.mp4"
-        }
-      ]
-    },
-    "6": {
-      "Dickleodeon": [
-        {
-          "broadcast_end_seconds": 77621.64,
-          "broadcast_start_seconds": 76200,
-          "content_id": "archive-img-3690:3ec3c74b3ed4",
-          "duration_seconds": 1421.64,
-          "seasonal_tags": [
-            "christmas"
-          ],
-          "show": "CatDog",
-          "source_page": "https://archive.org/details/img-3690",
-          "title": "CatDog — A Very Catdog Christmas",
-          "type": "Special",
-          "url": "https://archive.org/download/img-3690/CatDog%20-%20A%20Very%20Catdog%20Christmas.mp4"
-        }
-      ],
-      "Dizzy": [
-        {
-          "broadcast_end_seconds": 50273.62,
-          "broadcast_start_seconds": 48900,
-          "content_id": "archive-img-3690:e13883e1e0a0",
-          "duration_seconds": 1373.62,
-          "seasonal_tags": [
-            "christmas"
-          ],
-          "show": "TaleSpin",
-          "source_page": "https://archive.org/details/img-3690",
-          "title": "TaleSpin — Jolly Molly Christmas",
-          "type": "Special",
-          "url": "https://archive.org/download/img-3690/TaleSpin%20-%20Jolly%20Molly%20Christmas.mp4"
-        }
-      ],
-      "Star Spangled TV": [
-        {
-          "broadcast_end_seconds": 59306.95,
-          "broadcast_start_seconds": 57600,
-          "content_id": "joy-of-painting:s01e07",
-          "duration_seconds": 1706.95,
-          "show": "The Joy of Painting",
-          "source_page": "https://archive.org/details/the-joy-painting-almost-hd",
-          "title": "The Joy of Painting — S01E07 — Autumn Mountain",
-          "type": "Episode",
-          "url": "https://archive.org/download/the-joy-painting-almost-hd/The%20Joy%20of%20Painting%20-%20S01E07%20-%20Autumn%20Mountain%20%28Season%201%20Episode%207%29.mp4"
-        }
-      ]
-    },
-    "7": {
-      "Star Spangled TV": [
-        {
-          "broadcast_end_seconds": 59360.12,
-          "broadcast_start_seconds": 57660,
-          "content_id": "joy-of-painting:s01e08",
-          "duration_seconds": 1700.12,
-          "show": "The Joy of Painting",
-          "source_page": "https://archive.org/details/the-joy-painting-almost-hd",
-          "title": "The Joy of Painting — S01E08 — Peaceful Valley",
-          "type": "Episode",
-          "url": "https://archive.org/download/the-joy-painting-almost-hd/The%20Joy%20of%20Painting%20-%20S01E08%20-%20Peaceful%20Valley%20%28Season%201%20Episode%208%29.mp4"
-        }
-      ]
-    },
-    "8": {
-      "Star Spangled TV": [
-        {
-          "broadcast_end_seconds": 59971.17,
-          "broadcast_start_seconds": 58260,
-          "content_id": "joy-of-painting:s01e09",
-          "duration_seconds": 1711.17,
-          "show": "The Joy of Painting",
-          "source_page": "https://archive.org/details/the-joy-painting-almost-hd",
-          "title": "The Joy of Painting — S01E09 — Seascape",
-          "type": "Episode",
-          "url": "https://archive.org/download/the-joy-painting-almost-hd/The%20Joy%20of%20Painting%20-%20S01E09%20-%20Seascape%20%28Season%201%20Episode%209%29.mp4"
-        }
-      ]
-    },
-    "9": {
-      "Star Spangled TV": [
-        {
-          "broadcast_end_seconds": 59302.58,
-          "broadcast_start_seconds": 57600,
-          "content_id": "joy-of-painting:s01e10",
-          "duration_seconds": 1702.58,
-          "show": "The Joy of Painting",
-          "source_page": "https://archive.org/details/the-joy-painting-almost-hd",
-          "title": "The Joy of Painting — S01E10 — Mountain Lake",
-          "type": "Episode",
-          "url": "https://archive.org/download/the-joy-painting-almost-hd/The%20Joy%20of%20Painting%20-%20S01E10%20-%20Mountain%20Lake%20%28Season%201%20Episode%2010%29.mp4"
+          "url": "https://archive.org/download/the-joy-painting-almost-hd/The%20Joy%20of%20Painting%20-%20S01E04%20-%20Winter%20Mist%20%28Season%201%20Episode%204%29.mp4"
         }
       ]
     }
