@@ -3,7 +3,6 @@
 All times are UK local time (GMT in December). Most additional full airings fit
 into existing break windows. On Christmas Day, Elf replaces one repeat of
 The Polar Express; the other airings, including Christmas Eve, stay in place.
-Japanime's existing festive schedule is unchanged.
 
 | December | UK time | Channel | Programme |
 | --- | --- | --- | --- |
@@ -18,6 +17,7 @@ Japanime's existing festive schedule is unchanged.
 | 23 | 13:30 | What | Santa and the Fairy Snow Queen (1951) |
 | 24 | 15:00 | Off-Licence TV | Merry Christmas Mr Bean (1992) |
 | 24 | 16:25 | Dickleodeon | CatDog — A Very Catdog Christmas |
+| 24 | 21:30 | Japanime | Love Hina Christmas Movie |
 | 25 | 12:50 | Star Spangled TV | Pathé News — Christmas Around the World (1950) |
 | 25 | 14:00 | Star Spangled TV | Elf (2003) |
 | 27 | 12:45 | Cartoons Cartoons | Spring (2019) |

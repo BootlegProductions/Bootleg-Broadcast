@@ -2,10 +2,10 @@
 
 ## 8 December 2026
 
-- Added 23 December airings across nine channels, 22 in existing breaks.
+- Added 24 December airings across all ten channels, 23 in existing breaks.
   The [December line-up](DECEMBER-LINEUP.md) lists UK air times and credits.
-- Brought Elf, Mr. Plow, Mountain of Madness and Recess: Miracle on Third
-  Street into December from the existing library. Christmas Day Elf takes one
+- Brought Elf, Mr. Plow, Mountain of Madness, Recess: Miracle on Third
+  Street and Love Hina Christmas Movie into December from the existing library. Christmas Day Elf takes one
   repeat of The Polar Express; the other airings, including Christmas Eve, stay.
 - Added six archival or openly licensed films and shorts, and gave 13 rarely
   scheduled titles another airing.

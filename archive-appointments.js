@@ -1708,6 +1708,22 @@ globalThis.BOOTLEG_ARCHIVE_APPOINTMENTS = {
           "type": "Special",
           "url": "https://archive.org/download/adventures-in--christmas/The%20Twilight%20Zone%20-%20The%20Night%20of%20the%20Meek%20%281960%29.mp4"
         }
+      ],
+      "Japanime": [
+        {
+          "broadcast_end_seconds": 80155.23,
+          "broadcast_start_seconds": 77400,
+          "content_id": "catalogue-8584d9aea25f",
+          "duration_seconds": 2755.23,
+          "seasonal_tags": [
+            "christmas"
+          ],
+          "show": "Love Hina",
+          "source_page": "https://archive.org/details/love-hina-christmas-movie",
+          "title": "Love Hina Christmas Movie",
+          "type": "Movie",
+          "url": "https://archive.org/download/love-hina-christmas-movie/love%20hina%20Christmas%20movie.mp4"
+        }
       ]
     },
     "25": {
