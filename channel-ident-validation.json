@@ -178,8 +178,8 @@
       "month": "january",
       "day": 15,
       "channel": "Cartoons Cartoons",
-      "idents": 19,
-      "new_idents": 18,
+      "idents": 18,
+      "new_idents": 17,
       "examples": [
         "Old Cartoon Network Jester Bumper",
         "Old Cartoon Network Soup Bumper",
@@ -187,8 +187,8 @@
       ]
     }
   ],
-  "sampled_ident_total": 228,
-  "rotated_new_idents": 212,
+  "sampled_ident_total": 227,
+  "rotated_new_idents": 211,
   "incorrect_seasonal": 0,
   "max_ident_per_channel_day": 20
 }
