@@ -1,5 +1,14 @@
 # Bootleg Broadcast changelog
 
+## 9 December 2026
+
+- Scheduled the 21 approved feature-film MP4s for December, including
+  Planes, Trains and Automobiles, Trading Places, and Jingle All the Way.
+  See the [December film times](DECEMBER-LINEUP.md#feature-films-added-9-december).
+- Used breaks first, with guarded film-window swaps for longer features.
+  The extended Hateful Eight is uncut; the preceding Ghost Hunters
+  episode moves earlier on the same channel and day.
+
 ## 8 December 2026
 
 - Added 24 December airings across all ten channels, 23 in existing breaks.

@@ -208,7 +208,8 @@ function plan({year,month,day,channel,items=[],breaks={}}){
  const start=wall(year,month,day),next=new Date(Date.UTC(year,month-1,day+1)),end=wall(next.getUTCFullYear(),next.getUTCMonth()+1,next.getUTCDate());
  if(items.some(p=>!Number.isFinite(p.broadcast_start_seconds)||!Number.isFinite(p.broadcast_end_seconds)))throw new Error('Written timetable missing. Rebuild the monthly schedules.');
  const additions=root.BOOTLEG_ARCHIVE_APPOINTMENTS?.[month]?.[day]?.[channel]||[];
- const scheduled=items.flatMap(item=>{
+ const selected = root.BootlegDecemberFilms?.apply(items, month, day, channel) ?? items;
+ const scheduled=selected.flatMap(item=>{
     const start = item.broadcast_start_seconds;
     const end = item.broadcast_end_seconds;
     if (item.type !== 'Break') {

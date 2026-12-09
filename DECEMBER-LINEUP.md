@@ -39,3 +39,34 @@ The Polar Express; the other airings, including Christmas Eve, stay in place.
 - [Spring (2019)](https://studio.blender.org/projects/spring/pages/about/): Blender Studio and the Spring team, CC BY 4.0.
 - [Operation Blue Jay (1953)](https://archive.org/details/gov.archives.arc.2569497): U.S. Army / U.S. National Archives, CC0.
 - [Caminandes 3: Llamigos](https://archive.org/details/CaminandesLlamigos): Blender Foundation and the Caminandes team, CC BY 3.0.
+
+## Feature films added 9 December
+
+These are the exact 21 MP4s from the approved review list. Most new films
+use breaks; the feature windows below take individual repeats where needed.
+Other Ernest and Muppet listings remain unchanged. On 28 December on What,
+Ghost Hunters moves to 20:00 to make room for the full extended cut.
+
+| December | UK time | Channel | Programme | This slot |
+| --- | --- | --- | --- | --- |
+| 10 | 15:00 | What | Planes, Trains and Automobiles (1987) | Uses a break |
+| 11 | 22:10 | What | Fargo (1996) | Uses a break |
+| 16 | 15:10 | GirlyPop | Edward Scissorhands (1990) | Uses a break |
+| 16 | 15:15 | Dizzy | Jack Frost (1998) | Uses a break |
+| 17 | 21:00 | Star Spangled TV | Ernest Saves Christmas (1988) | Uses the approved file in place of the previous source |
+| 19 | 14:50 | What | Meet John Doe (1941) | Uses a break |
+| 22 | 15:20 | Dizzy | Jingle All the Way (1996) | Uses a break |
+| 22 | 21:00 | Star Spangled TV | The Long Kiss Goodnight (1996) | Replaces one repeat of Miracle on 34th Street (1994) |
+| 24 | 22:00 | Off-Licence TV | Trading Places (1983) | Uses a break |
+| 25 | 15:30 | What | Scrooge / A Christmas Carol (1951) | Uses a break |
+| 25 | 20:00 | Dizzy | The Muppet Christmas Carol (1992) — extended cut | Uses the approved file in place of the previous source |
+| 26 | 14:00 | Off-Licence TV | The Holdovers (2023) | Replaces one repeat of Noel Edmonds Live Christmas Breakfast Show 1985 |
+| 27 | 19:00 | GirlyPop | Twilight (2008) | Replaces one repeat of Barbie Nutcracker |
+| 27 | 21:00 | What | The Day After Tomorrow (2004) | Replaces one repeat of The Thing (1982) |
+| 28 | 20:25 | What | The Hateful Eight (2015) — extended cut | Replaces one repeat of Misery (1990) |
+| 29 | 15:15 | Off-Licence TV | Scrooge (1935) | Uses a break |
+| 29 | 21:00 | Star Spangled TV | The Shining (1980) | Replaces one repeat of 12 Days Of Christmas Eve |
+| 30 | 15:05 | Dizzy | Klaus (2019) | Uses a break |
+| 30 | 21:00 | Star Spangled TV | The Grey (2011) | Replaces one repeat of A Hobo's Christmas (1987) |
+| 31 | 15:15 | Off-Licence TV | The Grand Budapest Hotel (2014) | Uses a break |
+| 31 | 20:10 | GirlyPop | Groundhog Day (1993) | Uses a break |
