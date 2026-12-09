@@ -6,7 +6,7 @@ episode, or special from a collection name or from a ZIP filename.
 
 | Submitted source | Proposed programming use | Current status |
 | --- | --- | --- |
-| [LAIKA Studios films](https://archive.org/details/laika-studios-films) | Cartoons Cartoons and Dizzy film nights; darker stop-motion titles for the Halloween rotation | Individual filenames, audio, codec, measured runtime and rights still need verification |
+| [LAIKA Studios films](https://archive.org/details/laika-studios-films) | Cartoons Cartoons and Dizzy film nights; darker stop-motion titles for the Halloween rotation | Individual filenames, audio, codec and measured runtime still need verification |
 | [Media Preservation Chamber](https://archive.org/details/media-preservation-chamber_626) | Mixed archive material, depending on the **actual contents** | Inspect all direct videos and folder/ZIP listings before assigning a channel |
 | [m3dia_l0aner_626 uploads](https://archive.org/details/@m3dia_l0aner_626/uploads) | Additional channel films, series and Christmas specials after per-file inspection | Uploader listing may have many generically named collections and needs per-item inspection |
 
@@ -31,9 +31,8 @@ If the actual LAIKA collection contains working copies of `Coraline` or
 rotation; `The Boxtrolls`, `Kubo and the Two Strings`, and `Missing Link`
 would be suitable candidates for general family film slots if present.
 **None of those titles is asserted to be in this collection yet.** Each must
-be verified as a distinct file with a playable, measured runtime and appropriate
-rebroadcast permissions before entering `source-library.json` and the compiled
-programmes. Existing scheduled films and episodes are not replaced automatically.
+be verified as a distinct, playable file with a measured runtime before
+entering `source-library.json` and the compiled programmes. Existing scheduled films and episodes are not replaced automatically.
 
 The new ad/ident continuity system only uses already-listed, measured items
 from the existing Bootleg Broadcast catalogue. These external collections are
