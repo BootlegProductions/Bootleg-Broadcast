@@ -1,5 +1,9 @@
 # Bootleg Broadcast changelog
 
+## 17 December 2026
+
+- Added cookie-free Cloudflare traffic analytics for the main TV, with a browser opt-out in Controls Help. Embedded TVs and the privacy settings page are not measured.
+
 ## 9 December 2026
 
 - Scheduled the 21 approved feature-film MP4s for December, including
