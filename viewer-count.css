@@ -1,0 +1,11 @@
+/* A quiet companion to the remote's channel and season readouts. */
+#viewer-count:not([hidden]) {
+  display: inline-block;
+  margin: 0.3rem 0;
+  padding: 0.2rem 0.45rem;
+  border: 1px solid currentColor;
+  border-radius: 0.25rem;
+  background: #161921;
+  color: #b6f2cb;
+  font: 600 0.7rem/1.2 ui-monospace, monospace;
+}

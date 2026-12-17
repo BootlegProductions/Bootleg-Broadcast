@@ -1,5 +1,11 @@
 # Bootleg Broadcast changelog
 
+## 17 December 2026
+
+- Prepared an optional “viewers now” badge for the remote. It counts active,
+  visible playback tabs and stays hidden if the presence service is unavailable.
+- The presence endpoint is off by default pending deployment and a live check.
+
 ## 9 December 2026
 
 - Scheduled the 21 approved feature-film MP4s for December, including

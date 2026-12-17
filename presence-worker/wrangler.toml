@@ -1,0 +1,24 @@
+name = "bootleg-broadcast-presence"
+main = "worker.mjs"
+compatibility_date = "2026-12-17"
+workers_dev = true
+preview_urls = false
+
+[vars]
+SITE_ORIGIN = "https://bootlegproductions.github.io"
+
+[observability]
+enabled = false
+
+[[durable_objects.bindings]]
+name = "PRESENCE"
+class_name = "BroadcastPresence"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["BroadcastPresence"]
+
+[[ratelimits]]
+name = "HEARTBEAT_LIMIT"
+namespace_id = "9201"
+simple = { limit = 20, period = 60 }
