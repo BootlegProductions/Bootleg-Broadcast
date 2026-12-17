@@ -2,9 +2,8 @@
 
 ## 17 December 2026
 
-- Prepared an optional “viewers now” badge for the remote. It counts active,
-  visible playback tabs and stays hidden if the presence service is unavailable.
-- The presence endpoint is off by default pending deployment and a live check.
+- Prepared the optional live viewer badge for the TV remote. It counts active, visible playback tabs and hides if the counter is unavailable.
+- Added cookie-free Cloudflare traffic analytics for the main TV, with a browser opt-out in Controls Help. Embedded TVs and the privacy settings page are not measured.
 
 ## 9 December 2026
 
