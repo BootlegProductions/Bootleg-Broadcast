@@ -1,5 +1,13 @@
 # Bootleg Broadcast changelog
 
+## 18 December 2026
+
+- Channel changes no longer reset and reload an empty player before selecting a
+  different stream. The player seeks once to the live slot before playing.
+- Normal tuning and buffering no longer use the signal-loss static. Stalled
+  media still uses the same recovery path, with a bounded timeout.
+- Reused the existing daily schedule cache before looking up the raw rotation.
+
 ## 17 December 2026
 
 - Added a live viewer badge to the TV remote. It counts visible, actively playing tabs, not unique people. It hides if the counter is unavailable.
