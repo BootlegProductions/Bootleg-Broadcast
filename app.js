@@ -27,7 +27,7 @@ function playSound(sound,volume=0.2){if(player.muted)return;sound.pause();sound.
 function showStatus(message,duration=1600,className=''){clearTimeout(statusTimer);$('statusOverlay').textContent=message;$('statusOverlay').className=`visible ${className}`;$('screen').classList.toggle('signal-interrupted',className==='signal');if(duration>0)statusTimer=setTimeout(hideStatus,duration);}
 function hideStatus(){clearTimeout(statusTimer);$('statusOverlay').className='';$('screen').classList.remove('signal-interrupted');}
 function flattenDays(data=schedule){return data?.weeks?data.weeks.flatMap(w=>w.week||[]):data?.week||[];}
-function getRotationDay(){const days=flattenDays();if(!days.length)return null;const day=previewDate||Number(ukParts().day);if(schedule?.weeks)return days.find(d=>Number(d.date)===day)||days[(day-1)%days.length];const weekday=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',weekday:'long'}).format(new Date());return days.find(d=>d.day===weekday)||days[(day-1)%days.length];}
+function getRotationDay(day = previewDate || Number(ukParts().day)){const days=flattenDays();if(!days.length)return null;if(schedule?.weeks)return days.find(d=>Number(d.date)===day)||days[(day-1)%days.length];const weekday=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',weekday:'long'}).format(new Date());return days.find(d=>d.day===weekday)||days[(day-1)%days.length];}
 function getTodaySchedule(){return Broadcast.day()||getRotationDay();}
 function getCurrentChannelData(){return getTodaySchedule()?.channels?.[currentChannel]||null;}
 function getCurrentItem(){return Broadcast.item();}
@@ -43,21 +43,118 @@ let channelNoiseTimer;
 function stopChannelNoise(){clearTimeout(channelNoiseTimer);sounds.channel.pause();sounds.channel.currentTime=0;}
 function playChannelNoise(){stopChannelNoise();if(player.muted||!poweredOn)return;sounds.channel.volume=0.045*player.volume;sounds.channel.play().catch(()=>{});channelNoiseTimer=setTimeout(stopChannelNoise,140);}
 function showStatic(){clearTimeout(staticTimer);$('static').style.opacity=1;staticTimer=setTimeout(()=>$('static').style.opacity=0,140);}
-function cancelRecovery(){clearTimeout(recoveryTimer);clearTimeout(sourceTimer);}
-function resetPlayer(){++tuningGeneration;cancelRecovery();player.onloadedmetadata=null;player.pause();player.removeAttribute('src');player.load();}
-function armSourceTimeout(delay=35000){clearTimeout(sourceTimer);if(!poweredOn||Broadcast.holding())return;const generation=tuningGeneration;sourceTimer=setTimeout(()=>{if(generation===tuningGeneration&&poweredOn&&!Broadcast.holding()&&!player.paused)recoverSource('SIGNAL TIMED OUT');else if(generation===tuningGeneration&&poweredOn&&!Broadcast.holding()&&player.readyState<2)recoverSource('SIGNAL TIMED OUT');},delay);}
-function safePlay(){if(!poweredOn||!player.getAttribute('src'))return;player.play().catch(err=>{if(err.name==='NotAllowedError')showStatus('PRESS PLAY TO START',0);else if(err.name==='NotSupportedError')recoverSource('SOURCE UNSUPPORTED');});}
-function loadItemSource(item,index=0,seek=0){cancelRecovery();const sources=getItemSources(item);if(!sources.length)return false;sourceIndex=index;pendingSeek=seek;const generation=++tuningGeneration;player.onloadedmetadata=()=>{if(generation!==tuningGeneration)return;player.playbackRate=Broadcast.playbackRate(item);if(Broadcast.mode()==='live')pendingSeek=Broadcast.seek();if(pendingSeek>0&&Number.isFinite(player.duration)){if(pendingSeek>=player.duration&&!item.loop&&player.duration>1){
-    // A valid file can be shorter than its authored broadcast slot; do not call it dead.
-    pendingSeek=pendingSeek%player.duration;
-    showStatus('REJOINING PROGRAMME · TIMING ADJUSTED',2000,'signal');
-   }player.currentTime=Math.min(pendingSeek,Math.max(0,player.duration-0.1));}pendingSeek=0;if(poweredOn)safePlay();};player.src=sources[index];player.load();if(poweredOn){showStatus(index?'RETUNING BACKUP SIGNAL…':'SEARCHING FOR SIGNAL…',0,'signal');armSourceTimeout();safePlay();}updateRemote();return true;}
+let hasPlayedSource = false;
+function clearSourceTimeout() {
+  clearTimeout(sourceTimer);
+  sourceTimer = undefined;
+}
+function cancelRecovery() {
+  clearTimeout(recoveryTimer);
+  clearSourceTimeout();
+}
+function resetPlayer(){++tuningGeneration;cancelRecovery();player.onloadedmetadata=null;player.onseeked=null;hasPlayedSource=false;player.pause();player.removeAttribute('src');player.load();}
+function armSourceTimeout(delay = 35000) {
+  if (sourceTimer !== undefined || !poweredOn || Broadcast.holding()) return;
+  const generation = tuningGeneration;
+  sourceTimer = setTimeout(() => {
+    sourceTimer = undefined;
+    if (generation === tuningGeneration && poweredOn && !Broadcast.holding() &&
+        (player.seeking || player.readyState < HTMLMediaElement.HAVE_FUTURE_DATA)) {
+      recoverSource('SIGNAL TIMED OUT');
+    }
+  }, delay);
+}
+
+function safePlay() {
+  if (!poweredOn || !player.getAttribute('src') ||
+      player.readyState < HTMLMediaElement.HAVE_METADATA || player.seeking) return;
+  const generation = tuningGeneration;
+  player.play().catch(error => {
+    if (generation !== tuningGeneration || !poweredOn) return;
+    if (error.name === 'NotAllowedError') {
+      clearSourceTimeout();
+      showStatus('PRESS PLAY TO START', 0);
+    } else if (error.name === 'NotSupportedError') {
+      recoverSource('SOURCE UNSUPPORTED');
+    }
+  });
+}
+
+function loadItemSource(item, index = 0, seek = 0) {
+  const source = getItemSources(item)[index];
+  if (!source) return false;
+  cancelRecovery();
+  sourceIndex = index;
+  pendingSeek = seek;
+  hasPlayedSource = false;
+  const generation = ++tuningGeneration;
+  const expectedSource = new URL(source, document.baseURI).href;
+  player.pause();
+  player.onseeked = null;
+  player.onloadedmetadata = () => {
+    if (generation !== tuningGeneration || player.currentSrc !== expectedSource ||
+        player.readyState < HTMLMediaElement.HAVE_METADATA) return;
+    player.onloadedmetadata = null;
+    player.playbackRate = Broadcast.playbackRate(item);
+    let target = Broadcast.mode() === 'live' ? Broadcast.seek() : pendingSeek;
+    pendingSeek = 0;
+    if (target > 0 && Number.isFinite(player.duration)) {
+      if (target >= player.duration && !item.loop && player.duration > 1) {
+        // A playable file can end before its authored television slot.
+        target %= player.duration;
+      }
+      target = Math.min(target, Math.max(0, player.duration - 0.1));
+      if (Math.abs(player.currentTime - target) > 0.05) {
+        player.onseeked = () => {
+          if (generation !== tuningGeneration || player.currentSrc !== expectedSource ||
+              player.seeking) return;
+          player.onseeked = null;
+          safePlay();
+        };
+        player.currentTime = target;
+        return;
+      }
+    }
+    safePlay();
+  };
+  // Setting a different src selects the resource. Only a same-URL retry
+  // explicitly reloads; neither path loads an intermediate empty source.
+  if (player.getAttribute('src') === source) player.load();
+  else player.src = source;
+  if (poweredOn) {
+    showStatus(index ? 'TUNING BACKUP SOURCE…' : 'TUNING CHANNEL…', 0);
+    armSourceTimeout();
+  }
+  updateRemote();
+  return true;
+}
 function tryNextAlternateSource(manual=false){return Broadcast.alternate(manual);}
-function recoverSource(reason){return Broadcast.recover(reason);}
+function recoverSource(reason) {
+  if (poweredOn && !Broadcast.holding()) showStatus(reason, 0, 'signal');
+  return Broadcast.recover(reason);
+}
 function nextProgrammeIndex(items,from,direction=1){for(let step=1;step<=items.length;step++){const n=(from+direction*step+items.length*2)%items.length;if(items[n]?.url&&!NON_PROGRAMME.has(items[n].type)&&items[n].type!=='Filler'&&!items[n].presentation)return n;}return -1;}
 function playCurrent(){return Broadcast.play();}
 function loadChannel(){return Broadcast.load();}
-function tuneChannel(index){const channels=getTodaySchedule()?.channels;if(!channels?.length)return;saveChannelState();lastChannel=currentChannel;currentChannel=((index%channels.length)+channels.length)%channels.length;consecutiveFailures=0;resetPlayer();if(poweredOn)playChannelNoise();showStatic();loadChannel();showChannelOverlay();persistSettings();}
+function tuneChannel(index) {
+  const channels = getTodaySchedule()?.channels;
+  if (!channels?.length) return;
+  const next = ((index % channels.length) + channels.length) % channels.length;
+  if (next === currentChannel && Broadcast.mode() === 'live') return;
+  if (player.readyState >= HTMLMediaElement.HAVE_METADATA && !player.seeking) {
+    saveChannelState();
+  }
+  lastChannel = currentChannel;
+  currentChannel = next;
+  consecutiveFailures = 0;
+  if (poweredOn) {
+    playChannelNoise();
+    showStatic();
+  }
+  if (!loadChannel() || Broadcast.holding()) resetPlayer();
+  showChannelOverlay();
+  persistSettings();
+}
 function nextChannel(){tuneChannel(currentChannel+1);}
 function prevChannel(){tuneChannel(currentChannel-1);}
 function skipProgramme(direction=1){return Broadcast.skip(direction);}
@@ -151,12 +248,18 @@ $('holiday-programmes-list').addEventListener('click',e=>{
 $('guide-today').addEventListener('click',async()=>{await selectSchedule(MONTHS[Number(ukParts().month)-1],null);renderGuideList();});
 $('source-button').addEventListener('click',()=>{if(!tryNextAlternateSource(true)){Broadcast.retry();showStatus('RETRYING CURRENT SOURCE…',1800);}});
 player.addEventListener('ended',()=>Broadcast.ended());
-player.addEventListener('error',()=>{if(player.getAttribute('src')&&!Broadcast.holding())recoverSource('PROGRAMME UNAVAILABLE');});
-player.addEventListener('playing',()=>{cancelRecovery();consecutiveFailures=0;stalledAttempts=0;hideStatus();updateRemote();});
+player.addEventListener('error',()=>{if(player.error&&player.getAttribute('src')&&!Broadcast.holding())recoverSource('PROGRAMME UNAVAILABLE');});
+player.addEventListener('playing',()=>{hasPlayedSource=true;cancelRecovery();consecutiveFailures=0;stalledAttempts=0;hideStatus();updateRemote();});
 player.addEventListener('pause',updateRemote);
-player.addEventListener('waiting',()=>{if(poweredOn&&!Broadcast.holding()){showStatus('SIGNAL INTERRUPTED · RETUNING…',0,'signal');armSourceTimeout(40000);}});
-player.addEventListener('stalled',()=>{if(poweredOn&&!Broadcast.holding()){showStatus('SIGNAL INTERRUPTED · RETUNING…',0,'signal');armSourceTimeout(35000);}});
-player.addEventListener('timeupdate',()=>{if(poweredOn&&!player.paused&&player.readyState>=3){clearTimeout(sourceTimer);const end=Broadcast.item()?.mediaEnd;if(Broadcast.mode()!=='live'&&end&&player.currentTime>=end)Broadcast.ended();}});
+function showBuffering() {
+  if (!poweredOn || Broadcast.holding() || !hasPlayedSource ||
+      player.paused || player.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA) return;
+  showStatus('BUFFERING PROGRAMME…', 0);
+  armSourceTimeout();
+}
+player.addEventListener('waiting', showBuffering);
+player.addEventListener('stalled', showBuffering);
+player.addEventListener('timeupdate',()=>{if(poweredOn&&!player.paused&&player.readyState>=3){if (hasPlayedSource) clearSourceTimeout();const end=Broadcast.item()?.mediaEnd;if(Broadcast.mode()!=='live'&&end&&player.currentTime>=end)Broadcast.ended();}});
 document.addEventListener('keydown',e=>{const tag=document.activeElement?.tagName;if(['INPUT','TEXTAREA','SELECT'].includes(tag)||e.ctrlKey||e.metaKey||e.altKey)return;if($('guidePanel').open)return;if($('helpOverlay').classList.contains('active')){if(e.key==='Escape')toggleHelp(false);else if(e.key==='Tab'){e.preventDefault();$('helpClose').focus();}return;}const key=e.key.toLowerCase();const actions={'arrowright':nextChannel,'arrowleft':prevChannel,'arrowup':volumeUp,'arrowdown':volumeDown,'m':toggleMute,'s':toggleScheduleOverlay,'g':openGuide,'f':toggleVideoFullscreen,'b':toggleBigPicture,'r':toggleRemote,'p':togglePower,' ':togglePause,'n':()=>skipProgramme(1),'a':()=> $('source-button').click(),'escape':()=>{$('scheduleOverlay').classList.remove('active');},'enter':commitDigits};if(/^\d$/.test(key)){e.preventDefault();enterDigit(key);}else if(actions[key]){if(key===' '&&tag==='BUTTON')return;e.preventDefault();if(!e.repeat||key.startsWith('arrow'))actions[key]();}});
 // Swipes retain the physical-TV feel on phones; buttons remain keyboard operable.
 let touchStart=null;
