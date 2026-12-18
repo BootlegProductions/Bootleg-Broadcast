@@ -1,7 +1,7 @@
 /* Bootleg Broadcast v0.37.1 — CRT television, seasonal rotation and source recovery. */
 'use strict';
 const $ = id => document.getElementById(id);
-const player = $('player');
+let player = $('player');
 const remoteControl = $('remote-control');
 const MONTHS = ['january','february','march','april','may','june','july','august','september','october','november','december'];
 const SETTINGS_KEY = 'bootlegBroadcast.v028';
@@ -43,6 +43,130 @@ let channelNoiseTimer;
 function stopChannelNoise(){clearTimeout(channelNoiseTimer);sounds.channel.pause();sounds.channel.currentTime=0;}
 function playChannelNoise(){stopChannelNoise();if(player.muted||!poweredOn)return;sounds.channel.volume=0.045*player.volume;sounds.channel.play().catch(()=>{});channelNoiseTimer=setTimeout(stopChannelNoise,140);}
 function showStatic(){clearTimeout(staticTimer);$('static').style.opacity=1;staticTimer=setTimeout(()=>$('static').style.opacity=0,140);}
+const WARM_RETURN_MS = 12_000;
+let warmReturn = null;
+let warmExpiry;
+let warmSeekTimer;
+let pendingWarmDeparture = null;
+let activeSourceSlot = null;
+
+function clearWarmReturn() {
+  clearTimeout(warmExpiry);
+  if (!warmReturn) return;
+  const spare = warmReturn.player;
+  warmReturn = null;
+  spare.pause();
+  spare.removeAttribute('src');
+  spare.load();
+  spare.remove();
+}
+
+function canUseWarmReturn() {
+  return poweredOn && window.top === window.self && document.visibilityState === 'visible' &&
+    window.matchMedia('(min-width: 900px) and (pointer: fine)').matches &&
+    Broadcast.mode() === 'live' && !document.fullscreenElement &&
+    !document.pictureInPictureElement && !player.webkitDisplayingFullscreen;
+}
+
+function matchingWarmTarget(item, source) {
+  if (!warmReturn || performance.now() >= warmReturn.expires || item.loop ||
+      item.presentation || !item.slot_id || item.slot_id !== warmReturn.slot ||
+      source !== warmReturn.source || warmReturn.player.error) return null;
+  const target = Broadcast.seek();
+  const spare = warmReturn.player;
+  if (!Number.isFinite(target) || target < 0 || target >= spare.duration) return null;
+  const buffered = spare.buffered;
+  for (let i = 0; i < buffered.length; i++) {
+    if (target >= buffered.start(i) && target + 0.35 <= buffered.end(i)) return target;
+  }
+  return null;
+}
+
+function swapPlayer(next) {
+  const old = player;
+  old.pause(); // Always stop the old audio before enabling the replacement.
+  old.onloadedmetadata = old.onseeked = null;
+  const wasFocused = document.activeElement === old;
+  old.removeAttribute('id');
+  old.hidden = true;
+  old.style.display = 'none';
+  old.preload = 'none';
+  next.volume = old.volume;
+  next.muted = old.muted;
+  next.id = 'player';
+  next.hidden = false;
+  next.style.display = '';
+  next.preload = 'metadata';
+  player = next;
+  if (wasFocused) next.focus({ preventScroll: true });
+  document.dispatchEvent(new Event('bootleg-active-player-change'));
+}
+
+function parkPlayer(node, departure) {
+  warmReturn = { ...departure, player: node, expires: performance.now() + WARM_RETURN_MS };
+  warmExpiry = setTimeout(clearWarmReturn, WARM_RETURN_MS);
+}
+
+function tryWarmSwitch(item, source) {
+  const departure = pendingWarmDeparture;
+  pendingWarmDeparture = null;
+  if (!canUseWarmReturn()) {
+    clearWarmReturn();
+    return false;
+  }
+  const target = matchingWarmTarget(item, source);
+  if (target === null && !departure) {
+    clearWarmReturn();
+    return false;
+  }
+  const old = player;
+  let next;
+  if (target !== null) {
+    next = warmReturn.player;
+    clearTimeout(warmExpiry);
+    warmReturn = null;
+  } else {
+    clearWarmReturn();
+    next = document.createElement('video');
+    for (const attribute of old.attributes) {
+      if (!['id', 'src', 'hidden', 'style'].includes(attribute.name)) {
+        next.setAttribute(attribute.name, attribute.value);
+      }
+    }
+    old.insertAdjacentElement('afterend', next);
+    bindPlayerEvents(next);
+  }
+  swapPlayer(next);
+  if (departure) parkPlayer(old, departure);
+  else {
+    old.removeAttribute('src');
+    old.load();
+    old.remove();
+  }
+  if (target === null) return false; // Continue the regular cold source setup.
+  const generation = ++tuningGeneration;
+  cancelRecovery();
+  hasPlayedSource = false;
+  activeSourceSlot = item.slot_id;
+  player.playbackRate = Broadcast.playbackRate(item);
+  showStatus('TUNING CHANNEL…', 0);
+  armSourceTimeout();
+  warmSeekTimer = setTimeout(() => {
+    if (generation !== tuningGeneration || !poweredOn || hasPlayedSource) return;
+    // A retained buffer was evicted or cannot be decoded; fall back cold.
+    loadItemSource(item, sourceIndex, Broadcast.seek());
+  }, 1500);
+  if (Math.abs(player.currentTime - target) > 0.15) {
+    player.onseeked = () => {
+      if (generation !== tuningGeneration || player.seeking) return;
+      player.onseeked = null;
+      safePlay();
+    };
+    player.currentTime = target;
+  } else safePlay();
+  updateRemote();
+  return true;
+}
 let hasPlayedSource = false;
 function clearSourceTimeout() {
   clearTimeout(sourceTimer);
@@ -50,9 +174,10 @@ function clearSourceTimeout() {
 }
 function cancelRecovery() {
   clearTimeout(recoveryTimer);
+  clearTimeout(warmSeekTimer);
   clearSourceTimeout();
 }
-function resetPlayer(){++tuningGeneration;cancelRecovery();player.onloadedmetadata=null;player.onseeked=null;hasPlayedSource=false;player.pause();player.removeAttribute('src');player.load();}
+function resetPlayer(){clearWarmReturn();pendingWarmDeparture=null;activeSourceSlot=null;++tuningGeneration;cancelRecovery();player.onloadedmetadata=null;player.onseeked=null;hasPlayedSource=false;player.pause();player.removeAttribute('src');player.load();}
 function armSourceTimeout(delay = 35000) {
   if (sourceTimer !== undefined || !poweredOn || Broadcast.holding()) return;
   const generation = tuningGeneration;
@@ -73,6 +198,7 @@ function safePlay() {
   player.play().catch(error => {
     if (generation !== tuningGeneration || !poweredOn) return;
     if (error.name === 'NotAllowedError') {
+      clearTimeout(warmSeekTimer);
       clearSourceTimeout();
       showStatus('PRESS PLAY TO START', 0);
     } else if (error.name === 'NotSupportedError') {
@@ -84,8 +210,11 @@ function safePlay() {
 function loadItemSource(item, index = 0, seek = 0) {
   const source = getItemSources(item)[index];
   if (!source) return false;
-  cancelRecovery();
   sourceIndex = index;
+  if (pendingWarmDeparture !== null && tryWarmSwitch(item, source)) return true;
+  if (!pendingWarmDeparture && !canUseWarmReturn()) clearWarmReturn();
+  cancelRecovery();
+  activeSourceSlot = item.slot_id || null;
   pendingSeek = seek;
   hasPlayedSource = false;
   const generation = ++tuningGeneration;
@@ -145,6 +274,14 @@ function tuneChannel(index) {
   if (player.readyState >= HTMLMediaElement.HAVE_METADATA && !player.seeking) {
     saveChannelState();
   }
+  if (canUseWarmReturn() && hasPlayedSource && activeSourceSlot &&
+      player.getAttribute('src') && !player.paused && !player.seeking &&
+      player.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA) {
+    pendingWarmDeparture = { slot: activeSourceSlot, source: player.getAttribute('src') };
+  } else if (canUseWarmReturn() && warmReturn) {
+    // A rapid return may reuse the warm source without keeping the unfinished tune.
+    pendingWarmDeparture = false;
+  }
   lastChannel = currentChannel;
   currentChannel = next;
   consecutiveFailures = 0;
@@ -153,6 +290,7 @@ function tuneChannel(index) {
     showStatic();
   }
   if (!loadChannel() || Broadcast.holding()) resetPlayer();
+  pendingWarmDeparture = null;
   showChannelOverlay();
   persistSettings();
 }
@@ -160,7 +298,7 @@ function nextChannel(){tuneChannel(currentChannel+1);}
 function prevChannel(){tuneChannel(currentChannel-1);}
 function skipProgramme(direction=1){return Broadcast.skip(direction);}
 function restartProgramme(){return Broadcast.restart();}
-function togglePower(){if(!schedule){showStatus('LOADING SCHEDULE…',1800);return;}poweredOn=!poweredOn;started=started||poweredOn;document.body.classList.toggle('tv-powered-on',poweredOn);$('power').hidden=poweredOn;cancelRecovery();if(poweredOn){playSound(sounds.on);if(Broadcast.mode()==='live')Broadcast.sync(true);if(!player.getAttribute('src')&&!Broadcast.holding())loadChannel();safePlay();armSourceTimeout();showChannelOverlay();}else{stopChannelNoise();saveChannelState();player.pause();hideStatus();$('channelOverlay').style.opacity=0;playSound(sounds.off);}updateChannelBug(getCurrentChannelData()?.name);updateRemote();}
+function togglePower(){if(!schedule){showStatus('LOADING SCHEDULE…',1800);return;}poweredOn=!poweredOn;started=started||poweredOn;document.body.classList.toggle('tv-powered-on',poweredOn);$('power').hidden=poweredOn;cancelRecovery();if(poweredOn){playSound(sounds.on);if(Broadcast.mode()==='live')Broadcast.sync(true);if(!player.getAttribute('src')&&!Broadcast.holding())loadChannel();safePlay();armSourceTimeout();showChannelOverlay();}else{clearWarmReturn();stopChannelNoise();saveChannelState();player.pause();hideStatus();$('channelOverlay').style.opacity=0;playSound(sounds.off);}updateChannelBug(getCurrentChannelData()?.name);updateRemote();}
 function togglePause(){return Broadcast.pause();}
 function toggleMute(){player.muted=!player.muted;if(player.muted)stopChannelNoise();showStatus(player.muted?'MUTED':`VOLUME ${Math.round(player.volume*100)}`);persistSettings();updateRemote();}
 function changeVolume(delta){player.volume=Math.max(0,Math.min(1,player.volume+delta));if(delta>0)player.muted=false;showStatus(`VOLUME ${Math.round(player.volume*100)}`);persistSettings();updateRemote();}
@@ -248,19 +386,31 @@ $('holiday-programmes-list').addEventListener('click',e=>{
 });
 $('guide-today').addEventListener('click',async()=>{await selectSchedule(MONTHS[Number(ukParts().month)-1],null);renderGuideList();});
 $('source-button').addEventListener('click',()=>{if(!tryNextAlternateSource(true)){Broadcast.retry();showStatus('RETRYING CURRENT SOURCE…',1800);}});
-player.addEventListener('ended',()=>Broadcast.ended());
-player.addEventListener('error',()=>{if(player.error&&player.getAttribute('src')&&!Broadcast.holding())recoverSource('PROGRAMME UNAVAILABLE');});
-player.addEventListener('playing',()=>{hasPlayedSource=true;cancelRecovery();consecutiveFailures=0;stalledAttempts=0;hideStatus();updateRemote();});
-player.addEventListener('pause',updateRemote);
 function showBuffering() {
   if (!poweredOn || Broadcast.holding() || !hasPlayedSource ||
       player.paused || player.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA) return;
   showStatus('BUFFERING PROGRAMME…', 0);
   armSourceTimeout();
 }
-player.addEventListener('waiting', showBuffering);
-player.addEventListener('stalled', showBuffering);
-player.addEventListener('timeupdate',()=>{if(poweredOn&&!player.paused&&player.readyState>=3){if (hasPlayedSource) clearSourceTimeout();const end=Broadcast.item()?.mediaEnd;if(Broadcast.mode()!=='live'&&end&&player.currentTime>=end)Broadcast.ended();}});
+function bindPlayerEvents(node) {
+  function activeEvent(name, callback) {
+    node.addEventListener(name, event => {
+      if (node === player) callback(event);
+    });
+  }
+  activeEvent('ended', ()=>Broadcast.ended());
+  activeEvent('error', ()=>{if(player.error&&player.getAttribute('src')&&!Broadcast.holding())recoverSource('PROGRAMME UNAVAILABLE');});
+  activeEvent('playing', ()=>{hasPlayedSource=true;cancelRecovery();consecutiveFailures=0;stalledAttempts=0;hideStatus();updateRemote();});
+  activeEvent('pause', updateRemote);
+  activeEvent('waiting',  showBuffering);
+  activeEvent('stalled',  showBuffering);
+  activeEvent('timeupdate', ()=>{if(poweredOn&&!player.paused&&player.readyState>=3){if (hasPlayedSource) clearSourceTimeout();const end=Broadcast.item()?.mediaEnd;if(Broadcast.mode()!=='live'&&end&&player.currentTime>=end)Broadcast.ended();}});
+}
+bindPlayerEvents(player);
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState !== 'visible') clearWarmReturn();
+});
+window.addEventListener('pagehide', clearWarmReturn);
 document.addEventListener('keydown',e=>{const tag=document.activeElement?.tagName;if(['INPUT','TEXTAREA','SELECT'].includes(tag)||e.ctrlKey||e.metaKey||e.altKey)return;if($('guidePanel').open)return;if($('helpOverlay').classList.contains('active')){if(e.key==='Escape')toggleHelp(false);else if(e.key==='Tab'){e.preventDefault();$('helpClose').focus();}return;}const key=e.key.toLowerCase();const actions={'arrowright':nextChannel,'arrowleft':prevChannel,'arrowup':volumeUp,'arrowdown':volumeDown,'m':toggleMute,'s':toggleScheduleOverlay,'g':openGuide,'f':toggleVideoFullscreen,'b':toggleBigPicture,'r':toggleRemote,'p':togglePower,' ':togglePause,'n':()=>skipProgramme(1),'a':()=> $('source-button').click(),'escape':()=>{$('scheduleOverlay').classList.remove('active');},'enter':commitDigits};if(/^\d$/.test(key)){e.preventDefault();enterDigit(key);}else if(actions[key]){if(key===' '&&tag==='BUTTON')return;e.preventDefault();if(!e.repeat||key.startsWith('arrow'))actions[key]();}});
 // Swipes retain the physical-TV feel on phones; buttons remain keyboard operable.
 let touchStart=null;
