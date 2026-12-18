@@ -18,6 +18,7 @@ const player = {
   pause() { this.paused = true; log.push('pause'); },
   play() { this.paused = false; log.push('play'); return Promise.resolve(); },
   addEventListener() {},
+  get src() { return src; },
   set src(v) { src = v; this.readyState = 0; this.currentSrc = ''; this.t = 0; seeking = false; log.push('src ' + v); },
   get currentTime() { return this.t || 0; },
   set currentTime(t) { this.t = t; seeking = true; log.push('seek ' + t); },
@@ -83,6 +84,7 @@ loadItemSource(getTodaySchedule().channels[0]);
 const watchdog = [...timers.values()][0];
 showBuffering();
 assert.equal([...timers.values()][0], watchdog);
+player.readyState = 3; // Enough bytes, but no first playback.
 watchdog();
 assert.equal(log.at(-1), 'SIGNAL TIMED OUT');
 `, { assert, URL });
