@@ -2,7 +2,7 @@
 (() => {
   const endpoint = globalThis.BOOTLEG_HOSTING?.presenceEndpoint;
   const badge = document.getElementById('viewer-count');
-  const player = document.getElementById('player');
+  let player = document.getElementById('player');
   if (!endpoint || !badge || !player || window.top !== window.self || !crypto.randomUUID) return;
 
   const session = crypto.randomUUID();
@@ -60,10 +60,29 @@
     void update();
   }
 
-  player.addEventListener('playing', () => { playing = true; if (badge.hidden) resume(); });
-  for (const event of ['pause', 'ended', 'emptied', 'error']) {
-    player.addEventListener(event, () => { playing = false; stop(); });
+  function bindPlayer(node) {
+    node.addEventListener('playing', () => {
+      if (node !== player) return;
+      playing = true;
+      if (badge.hidden) resume();
+    });
+    for (const event of ['pause', 'ended', 'emptied', 'error']) {
+      node.addEventListener(event, () => {
+        if (node === player) { playing = false; stop(); }
+      });
+    }
   }
+  const boundPlayers = new WeakSet([player]);
+  bindPlayer(player);
+  document.addEventListener('bootleg-active-player-change', () => {
+    player = document.getElementById('player');
+    playing = false;
+    stop();
+    if (!boundPlayers.has(player)) {
+      boundPlayers.add(player);
+      bindPlayer(player);
+    }
+  });
   document.addEventListener('visibilitychange', () => { if (active()) resume(); else stop(); });
   window.addEventListener('pagehide', stop);
   window.addEventListener('pageshow', resume);
