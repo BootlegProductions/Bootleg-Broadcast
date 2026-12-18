@@ -79,8 +79,15 @@ const Broadcast=(()=>{
    return {...item,url,alternates:[],mediaStart,mediaEnd};
  }
  function day(){
-  const raw=getRotationDay();if(!raw)return null;const p=BootlegClock.parts(now()),month=MONTHS.indexOf(currentMonth)+1,d=previewDate||p.day,y=p.year,key=`${y}:${month}:${d}`;
-  if(cache&&cacheSchedule===schedule&&cacheKey===key)return cache;
+  if (!schedule) return null;
+  const p = BootlegClock.parts(now());
+  const month = MONTHS.indexOf(currentMonth) + 1;
+  const d = previewDate || p.day;
+  const y = p.year;
+  const key = `${y}:${month}:${d}`;
+  if (cache && cacheSchedule === schedule && cacheKey === key) return cache;
+  const raw = getRotationDay(d);
+  if (!raw) return null;
   cache={...raw,channels:raw.channels.map(c=>{const plan=BootlegClock.plan({year:y,month,day:d,channel:c.name,items:c.playlist,pools,breaks});const playlist=plan.slots.map(publicEdSegment);return {...c,playlist,plan:{...plan,slots:playlist}};})};cacheSchedule=schedule;cacheKey=key;return cache;
  }
  function viewingTime(){if(!previewDate)return now();const p=BootlegClock.parts(now());return BootlegClock.wall(p.year,MONTHS.indexOf(currentMonth)+1,previewDate,p.hour)+p.minute*60000+p.second*1000;}
@@ -135,7 +142,7 @@ const Broadcast=(()=>{
  function clearCard(){holding=false;$('broadcast-card').hidden=true;$('broadcast-card').classList.remove('intermission');}
  function load(){
   gapMedia=null;triedGapSources.clear();
-  const c=getCurrentChannelData();if(!c?.playlist?.length)return;selected=null;mode='live';const pos=livePosition();if(!pos)return;currentIndex=pos.index;slotKey=pos.item.slot_id;play();
+  const c=getCurrentChannelData();if(!c?.playlist?.length)return;selected=null;mode='live';const pos=livePosition();if(!pos)return;currentIndex=pos.index;slotKey=pos.item.slot_id;play();return true;
  }
  function play(){
   const p=item();if(!p)return;sourceRetry=0;stalledAttempts=0;clearCard();updateChannelOverlay();
@@ -171,7 +178,7 @@ const Broadcast=(()=>{
  }
  function recover(reason){if(!poweredOn||holding)return;cancelRecovery();const p=item();if(!p)return;
   if(gapMedia){report(activeUrl(sources(p)),reason);fillGap('RETUNING TO BACKUP PROGRAMMING');return;}
-  if(sourceRetry<1){sourceRetry++;const gen=tuningGeneration;showStatus('RE-TUNING SIGNAL…',0);const offset=seek();recoveryTimer=setTimeout(()=>{if(gen===tuningGeneration&&poweredOn)loadItemSource(p,sourceIndex,mode==='live'?seek():offset);},700);return;}
+  if(sourceRetry<1){sourceRetry++;const gen=tuningGeneration;showStatus('RE-TUNING SIGNAL…',0,'signal');const offset=seek();recoveryTimer=setTimeout(()=>{if(gen===tuningGeneration&&poweredOn)loadItemSource(p,sourceIndex,mode==='live'?seek():offset);},700);return;}
   // Log the URL in the video element, never a different source shifted by late metadata.
   report(activeUrl(sources(p)),reason+(player.error?.code?' · media code '+player.error.code:''));
   if(alternate())return;
