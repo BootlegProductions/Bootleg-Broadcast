@@ -10,6 +10,7 @@ let sourceIndex, sourceTimer, recoveryTimer, currentChannel = 0, lastChannel, co
 let offset = 31, src = '', seeking = false;
 const HTMLMediaElement = { HAVE_METADATA: 1, HAVE_FUTURE_DATA: 3 };
 const document = { baseURI: 'https://example.test/' };
+const window = { top: {}, self: {} }; // Embedded/cold path.
 const player = {
   readyState: 0, duration: 200, currentSrc: '', paused: true,
   get seeking() { return seeking; },
@@ -42,9 +43,9 @@ function metadata() { player.currentSrc = src; player.readyState = 1; player.onl
 function settle() { seeking = false; player.onseeked(); }
 `;
 vm.runInNewContext(fixture +
-  slice('let hasPlayedSource', 'function tryNextAlternateSource') +
+  slice('const WARM_RETURN_MS', 'function tryNextAlternateSource') +
   slice('function tuneChannel', 'function nextChannel') +
-  slice('function showBuffering', "player.addEventListener('timeupdate'") + `
+  slice('function showBuffering', 'function bindPlayerEvents') + `
 loadChannel();
 const abandoned = player.onloadedmetadata;
 offset = 73;
