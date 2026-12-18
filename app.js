@@ -59,7 +59,8 @@ function armSourceTimeout(delay = 35000) {
   sourceTimer = setTimeout(() => {
     sourceTimer = undefined;
     if (generation === tuningGeneration && poweredOn && !Broadcast.holding() &&
-        (player.seeking || player.readyState < HTMLMediaElement.HAVE_FUTURE_DATA)) {
+        (!hasPlayedSource || player.seeking ||
+         player.readyState < HTMLMediaElement.HAVE_FUTURE_DATA)) {
       recoverSource('SIGNAL TIMED OUT');
     }
   }, delay);
@@ -92,7 +93,7 @@ function loadItemSource(item, index = 0, seek = 0) {
   player.pause();
   player.onseeked = null;
   player.onloadedmetadata = () => {
-    if (generation !== tuningGeneration || player.currentSrc !== expectedSource ||
+    if (generation !== tuningGeneration || player.src !== expectedSource ||
         player.readyState < HTMLMediaElement.HAVE_METADATA) return;
     player.onloadedmetadata = null;
     player.playbackRate = Broadcast.playbackRate(item);
@@ -106,7 +107,7 @@ function loadItemSource(item, index = 0, seek = 0) {
       target = Math.min(target, Math.max(0, player.duration - 0.1));
       if (Math.abs(player.currentTime - target) > 0.05) {
         player.onseeked = () => {
-          if (generation !== tuningGeneration || player.currentSrc !== expectedSource ||
+          if (generation !== tuningGeneration || player.src !== expectedSource ||
               player.seeking) return;
           player.onseeked = null;
           safePlay();
