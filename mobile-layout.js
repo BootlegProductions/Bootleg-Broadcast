@@ -11,9 +11,14 @@
     if (!mobile) {
       document.body.classList.remove('scene-portrait', 'scene-landscape');
       const ratio = 1154 / 1258;
-      const width = Math.max(0, Math.min(w * .62, (h - 28) / ratio, 920));
+      const right = Math.min(96, Math.max(12, w * .05));
+      // Keep the new wall shelf clear of the CRT even in tall laptop windows.
+      const hasFloatingShelf = document.body.dataset.season !== 'october';
+      const shelfRight = Math.max(w, h * 16 / 9) * (692 / 1920);
+      const roomWidth = hasFloatingShelf ? w - right - shelfRight - 12 : w;
+      const width = Math.max(0, Math.min(w * .62, (h - 28) / ratio, 920, roomWidth));
       root.style.setProperty('--desktop-tv-width', width + 'px');
-      root.style.setProperty('--desktop-tv-right', Math.min(96, Math.max(12, w * .05)) + 'px');
+      root.style.setProperty('--desktop-tv-right', right + 'px');
       root.style.setProperty('--desktop-tv-bottom', '14px');
       wasMobile = false;
       return;
@@ -50,5 +55,6 @@
   window.addEventListener('orientationchange',schedule);
   window.visualViewport?.addEventListener('resize',schedule);
   new ResizeObserver(schedule).observe(stage);
+  new MutationObserver(schedule).observe(document.body, { attributes: true, attributeFilter: ["data-season"] });
   measure();
 })();

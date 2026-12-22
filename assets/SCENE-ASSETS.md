@@ -26,4 +26,9 @@ The conversion uses WebP quality 82, method 6; transparent frame images preserve
 
 Neither candidate is used in the current theme. Do not add film cover images without checking the cover artwork permissions separately from the video's status.
 
-- background/video-shelf-detail.webp is a crop of the existing seasonal tablet cabinet's left cabinet bay (490 × 505); the original image is unchanged. Used as a upright shelf in the Christmas desktop scene. No generated artwork.
+## Updated desktop rooms
+
+- `background/desktop-room.webp` and `background/december-desktop-room.webp` are Oliver's supplied 1920 × 1080 room artwork, converted to WebP at quality 87 without resizing.
+- Both contain the floating shelf and VCR in the same positions. Their clickable targets follow source pixels in `movie-shelf.js`. Existing portrait and October images remain unchanged.
+- The previous desktop PNG masters and their optimised copies remain available as historical sources; the temporary tablet-cabinet crop is no longer used.
+- `december-room-lights.mp4` and `desktop-room-flicker.mp4` are silent, reduced-frame-rate loops of the original animations (the regular flicker uses a 30-second excerpt) from the supplied asset pack. They play behind the TV on desktop only when eligible; the still artwork remains the fallback. The original ZIP is preserved privately.

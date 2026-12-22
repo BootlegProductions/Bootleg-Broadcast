@@ -74,6 +74,31 @@ body[data-season="december"] .christmas-bulbs { display: block; }
 @media (orientation: portrait) and (max-width: 700px) {
   body[data-season="october"] #room-bg { background-image: url('assets/background/october-mobile.png') !important; }
 }
+/* Oliver's new Christmas landscape already contains its own decorations. */
+body[data-season="december"]:not(.scene-portrait) #room-bg::before,
+body[data-season="december"]:not(.scene-portrait) #room-bg::after,
+body[data-season="december"]:not(.scene-portrait) .christmas-bulbs {
+  display: none;
+}
+
+/* Silent animated versions use exactly the same placement as the still art. */
+.room-motion {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: max(100%, calc(var(--stage-height) * 16 / 9));
+  height: 100%;
+  object-fit: fill;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 220ms ease;
+}
+
+.room-motion-active { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .room-motion { display: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   body[data-season="october"] #room-bg::after,
   .christmas-bulbs .bulb-glow { animation: none; }

@@ -93,11 +93,14 @@
     const art = portrait
       ? (phone ? (seasonal ? [941, 1672] : [1080, 1920]) : (seasonal ? [1086, 1448] : [1536, 2048]))
       : [1920, 1080];
+    // The new landscape art keeps the entire left-hand shelf and VCR in view.
+    // Match the exact CSS sizing; other seasons and portrait retain cover.
+    const hasFloatingShelf = !portrait && document.body.dataset.season !== 'october';
     const scale = Math.max(width / art[0], height / art[1]);
-    const drawnWidth = art[0] * scale;
-    const drawnHeight = art[1] * scale;
-    const startX = (width - drawnWidth) / 2;
-    const startY = (height - drawnHeight) / 2;
+    const drawnWidth = hasFloatingShelf ? Math.max(width, height * 16 / 9) : art[0] * scale;
+    const drawnHeight = hasFloatingShelf ? height : art[1] * scale;
+    const startX = hasFloatingShelf ? 0 : (width - drawnWidth) / 2;
+    const startY = hasFloatingShelf ? 0 : (height - drawnHeight) / 2;
     const bounds = (name, box) => {
       const [x, y, w, h] = box;
       const left = Math.max(0, startX + x * drawnWidth);
@@ -110,30 +113,18 @@
       cabinet.style.setProperty('--' + name + '-width', Math.max(0, right - left) + 'px');
       cabinet.style.setProperty('--' + name + '-height', Math.max(0, bottom - top) + 'px');
     };
-    // The Christmas desktop has no upright shelf. Reuse the original
-    // tablet cabinet's wood-and-DVD crop, mounted beside the TV.
-    const hasPhotoShelf = !portrait && seasonal;
-    open.classList.toggle('photo-shelf', hasPhotoShelf);
-    if (hasPhotoShelf) {
-      const tvLeft = frame.getBoundingClientRect().left - stage.getBoundingClientRect().left;
-      // The foreground tape pile occupies the left edge. Keep the new
-      // upright cabinet between that pile and the TV, with its right edge
-      // disappearing behind the CRT and its base on the room's tabletop.
-      const tapePileRight = Math.max(0, startX + drawnWidth * .285);
-      const shelfWidth = Math.min(244, width * .19, Math.max(100, tvLeft - tapePileRight + 18));
-      const shelfLeft = Math.max(10, tvLeft - shelfWidth + 18);
-      const shelfHeight = shelfWidth * 505 / 490;
-      const tableTop = Math.min(height - 42, Math.max(height * .62, startY + drawnHeight * .805));
-      const shelfTop = Math.max(12, tableTop - shelfHeight);
-      cabinet.style.setProperty('--shelf-left', shelfLeft + 'px');
-      cabinet.style.setProperty('--shelf-top', shelfTop + 'px');
-      cabinet.style.setProperty('--shelf-width', shelfWidth + 'px');
-      cabinet.style.setProperty('--shelf-height', shelfHeight + 'px');
+    cabinet.classList.toggle('floating-shelf-room', hasFloatingShelf);
+    if (hasFloatingShelf) {
+      // Source pixels in both of Oliver's 1920 × 1080 room images.
+      const artworkBox = (x, y, w, h) => [x / 1920, y / 1080, w / 1920, h / 1080];
+      bounds('shelf', artworkBox(54, 36, 638, 358));
+      bounds('deck', artworkBox(180, 800, 302, 130));
+      bounds('eject', artworkBox(140, 875, 36, 32));
     } else {
       bounds('shelf', portrait ? [0.07, 0.51, 0.86, 0.22] : [0.015, 0.22, 0.48, 0.57]);
+      bounds('deck', portrait ? [0.53, 0.67, 0.29, 0.05] : [0.18, 0.81, 0.16, 0.045]);
+      bounds('eject', portrait ? [0.72, 0.73, 0.20, 0.05] : [0.23, 0.88, 0.11, 0.05]);
     }
-    bounds('deck', portrait ? [0.53, 0.67, 0.29, 0.05] : [0.18, 0.81, 0.16, 0.045]);
-    bounds('eject', portrait ? [0.72, 0.73, 0.20, 0.05] : [0.23, 0.88, 0.11, 0.05]);
   }
   if (typeof ResizeObserver !== 'undefined') {
     new ResizeObserver(positionCabinet).observe(stage);

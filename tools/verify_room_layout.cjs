@@ -27,9 +27,13 @@ for(const [w,h] of [[390,844],[844,390],[768,1024],[1024,768],[1363,936],[1366,6
    const left=w-right-width;
    const top=h-bottom-width*(1154/1258);
    assert(width>0 && left>=0 && right>=12, `${w}x${h}: desktop sides must fit`);
+   if (season !== 'october') {
+    const shelfRight = Math.max(w, h * 16 / 9) * 692 / 1920;
+    assert(left >= shelfRight + 11.9, `${w}x${h}: CRT covers floating wall shelf`);
+   }
    assert(top>=0 && bottom>=14, `${w}x${h}: keep the whole TV and power button inside viewport`);
   }
   checked++;
  }
 }
-console.log(JSON.stringify({status:'passed',room_layout_scenarios:checked,scope:'Geometry checks; desktop seasonal rooms also visually reviewed in browser.'}));
+console.log(JSON.stringify({status:'passed',room_layout_scenarios:checked,scope:'Geometry and floating shelf clearance checks.'}));

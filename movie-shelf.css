@@ -76,12 +76,6 @@ body.mobile-scene.scene-portrait .bezel-volume-up { left: 89%; top: 62%; width: 
   color: transparent;
 }
 
-.vcr-open.photo-shelf {
-  background: url('assets/background/video-shelf-detail.webp?v=2') center / 100% 100% no-repeat;
-  box-shadow: 1px 5px 8px #140d0999;
-  border-radius: 1px;
-}
-
 .vcr-open::after {
   content: 'VIDEO SHELF';
   position: absolute;
@@ -95,6 +89,17 @@ body.mobile-scene.scene-portrait .bezel-volume-up { left: 89%; top: 62%; width: 
   padding: 3px 7px;
   font: bold clamp(9px, 0.85vw, 12px) "Courier New", monospace;
   white-space: nowrap;
+}
+
+/* The new room art includes its own floating shelf and printed tape spines. */
+.floating-shelf-room .vcr-open::after {
+  content: none;
+}
+
+.floating-shelf-room .vcr-open:hover,
+.floating-shelf-room .vcr-open:focus-visible {
+  outline: 2px solid #e7bc7680;
+  outline-offset: 2px;
 }
 
 .vcr-open:hover,
@@ -158,6 +163,26 @@ body.mobile-scene.scene-portrait .bezel-volume-up { left: 89%; top: 62%; width: 
   pointer-events: auto;
   cursor: pointer;
   box-shadow: 0 1px 3px #0009;
+}
+
+/* The physical eject button and angled tape slot in the new VCR artwork. */
+.floating-shelf-room .vcr-eject {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+
+.floating-shelf-room .vcr-eject:enabled:hover,
+.floating-shelf-room .vcr-eject:focus-visible {
+  outline: 1px solid #e7bc76;
+  background: #e7bc7622;
+}
+
+.floating-shelf-room .vcr-slot {
+  clip-path: polygon(0 42%, 100% 0, 100% 49%, 0 100%);
 }
 
 .vcr-screen-info {

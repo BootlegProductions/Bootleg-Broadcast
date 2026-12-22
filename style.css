@@ -68,7 +68,7 @@ body {
   inset: 0;
   z-index: 0;
 
-  background-image: url("assets/background/Background-Desktop.png");
+  background-image: url("assets/background/desktop-room.webp");
   background-repeat: no-repeat;
   background-position: center center;
   background-size: cover;
@@ -1184,7 +1184,7 @@ body.tv-powered-on #tv-container::before {
 
   #room-bg {
     background-image:
-      url("assets/background/Background-Desktop.png");
+      url("assets/background/desktop-room.webp");
   }
 
   #tv-frame {
@@ -1301,7 +1301,7 @@ body.tv-powered-on #tv-container::before {
 
   #room-bg {
     background-image:
-      url("assets/background/Background-Desktop.png");
+      url("assets/background/desktop-room.webp");
   }
 
   #tv-frame {
@@ -1763,7 +1763,7 @@ body.mobile-scene #tv-container {
 }
 body.mobile-scene.scene-portrait #room-bg { background-position: center; background-size: cover; background-image: url('assets/background/Background-Tablet.png'); }
 @media (max-width:700px) { body.mobile-scene.scene-portrait #room-bg { background-image: url('assets/background/Background-Mobile.png'); } }
-body.mobile-scene.scene-landscape #room-bg { background-image: url('assets/background/Background-Desktop.png'); background-position: center; background-size: cover; }
+body.mobile-scene.scene-landscape #room-bg { background-image: url('assets/background/desktop-room.webp'); background-position: center; background-size: cover; }
 body.mobile-scene.scene-portrait #tv-frame { content: url('assets/crt/crt-front.webp'); }
 body.mobile-scene.scene-landscape #tv-frame { content: url('assets/crt angle/crt angle.webp'); }
 /* Screen geometry is tied to each frame, independent of viewport size. */
@@ -1811,13 +1811,21 @@ body.mobile-scene #guidePanel { max-height: calc(100dvh - 24px - env(safe-area-i
 .guide-summary a:focus-visible {outline:2px solid #b3ef9b;outline-offset:4px;}
 
 /* Seasonal photographs retain the same room/table composition at each breakpoint. */
-body[data-season="december"] #room-bg {background-image:url('assets/background/december-desktop.webp') !important;}
+body[data-season="december"] #room-bg {background-image:url('assets/background/december-desktop-room.webp') !important;}
 @media(max-width:1400px) and (orientation:portrait) {
   body[data-season="december"] #room-bg {background-image:url('assets/background/december-tablet.webp') !important;}
 }
 @media(max-width:700px) and (orientation:portrait) {
   body[data-season="december"] #room-bg {background-image:url('assets/background/december-mobile.webp') !important;}
 }
+/* Both new landscape rooms use the same left-aligned artwork geometry.
+   Show the whole shelf and VCR vertically, cropping only the far right when
+   the browser is taller than 16:9. Portrait and October keep their own art. */
+body:not(.scene-portrait):not([data-season="october"]) #room-bg {
+  background-position: left top;
+  background-size: max(100%, calc(var(--stage-height) * 16 / 9)) 100%;
+}
+
 #broadcast-button {width:100%;min-height:34px;margin:6px 0;color:#b9ffcd;font-size:.875rem;}
 #broadcast-mode,#feedback-state {font-size:.875rem;color:#a7c9ac;}
 #broadcast-card {position:absolute;inset:0;z-index:1;background:#030b06;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1em;padding:8%;color:#b5ffbe;text-align:center;font-family:monospace;}
