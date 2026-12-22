@@ -182,7 +182,7 @@ body.tv-powered-on #ambient-glow {
   /* Fit the whole photographed cabinet inside the available browser viewport. */
   width: var(--desktop-tv-width, min(62vw, calc((100dvh - 28px) * 1.09012), 920px));
   left: auto;
-  right: var(--desktop-tv-right, clamp(12px, 5vw, 96px));
+  right: var(--desktop-tv-right, clamp(12px, 1.2vw, 24px));
   bottom: var(--desktop-tv-bottom, 14px);
   transform: none;
 }
@@ -1946,7 +1946,7 @@ body:not(.mobile-scene) #tv-container {
   position: fixed;
   width: var(--desktop-tv-width, min(62vw, calc((100dvh - 28px) * 1.09012), 920px));
   left: auto;
-  right: var(--desktop-tv-right, clamp(12px, 5vw, 96px));
+  right: var(--desktop-tv-right, clamp(12px, 1.2vw, 24px));
   top: auto;
   bottom: var(--desktop-tv-bottom, 14px);
   transform: none;

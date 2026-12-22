@@ -11,11 +11,12 @@
     if (!mobile) {
       document.body.classList.remove('scene-portrait', 'scene-landscape');
       const ratio = 1154 / 1258;
-      const right = Math.min(96, Math.max(12, w * .05));
+      const previousRight = Math.min(96, Math.max(12, w * .05));
+      const right = Math.min(24, Math.max(12, w * .012));
       // Keep the new wall shelf clear of the CRT even in tall laptop windows.
       const hasFloatingShelf = document.body.dataset.season !== 'october';
       const shelfRight = Math.max(w, h * 16 / 9) * (692 / 1920);
-      const roomWidth = hasFloatingShelf ? w - right - shelfRight - 12 : w;
+      const roomWidth = hasFloatingShelf ? w - previousRight - shelfRight - 12 : w;
       const width = Math.max(0, Math.min(w * .62, (h - 28) / ratio, 920, roomWidth));
       root.style.setProperty('--desktop-tv-width', width + 'px');
       root.style.setProperty('--desktop-tv-right', right + 'px');

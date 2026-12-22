@@ -26,7 +26,7 @@ for(const [w,h] of [[390,844],[844,390],[768,1024],[1024,768],[1363,936],[1366,6
    const bottom=values['--desktop-tv-bottom'];
    const left=w-right-width;
    const top=h-bottom-width*(1154/1258);
-   assert(width>0 && left>=0 && right>=12, `${w}x${h}: desktop sides must fit`);
+   assert(width>0 && left>=0 && right>=12 && right<=24, `${w}x${h}: desktop sides must fit`);
    if (season !== 'october') {
     const shelfRight = Math.max(w, h * 16 / 9) * 692 / 1920;
     assert(left >= shelfRight + 11.9, `${w}x${h}: CRT covers floating wall shelf`);
