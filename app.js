@@ -97,6 +97,12 @@ function loadItemSource(item, index = 0, seek = 0) {
         player.readyState < HTMLMediaElement.HAVE_METADATA) return;
     player.onloadedmetadata = null;
     player.playbackRate = Broadcast.playbackRate(item);
+    // An audio-only decode of an overnight slot is not a usable TV picture.
+    // Switch to the compatible alternate rather than leaving crackle on a black screen.
+    if (item.loop && item.type === 'Filler' && !player.videoWidth) {
+      recoverSource('PICTURE UNAVAILABLE');
+      return;
+    }
     let target = Broadcast.mode() === 'live' ? Broadcast.seek() : pendingSeek;
     pendingSeek = 0;
     if (target > 0 && Number.isFinite(player.duration)) {

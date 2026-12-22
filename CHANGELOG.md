@@ -1,5 +1,12 @@
 # Bootleg Broadcast changelog
 
+## 22 December 2026
+
+- Restored station idents and short adverts before bonus programming in existing breaks, keeping authored programme times unchanged.
+- Repaired Christmas overnight footage with two measured audiovisual hearth streams, and tightened the CRT scanline overlay.
+- Applied the calendar room theme before loading the timetable and switched to lighter versions of the existing Christmas artwork and transparent CRT frames; the original artwork remains available.
+- Added on-TV power, mute, channel and volume buttons and a separate VHS cabinet for cleared starter films and private local files. Inserting a tape pauses live viewing, and ejecting returns to the current live slot.
+
 ## 18 December 2026
 
 - Channel changes no longer reset and reload an empty player before selecting a

@@ -25,13 +25,11 @@ function contentKey(p){
    No playlists contain compilations; seasonal clips stay in their months.
    This changes which ident plays, not how often an ident is scheduled. */
 function stationIdent(station,channel,year,month,day,atSeconds){
+ // Prefer the station's own authored ident instead of rotating third-party substitutes.
+ const own=station.ident;
+ if(own?.url&&own.duration_seconds>=3&&own.duration_seconds<=35)return own;
  const pool=root.BOOTLEG_IDENT_POOLS?.channels?.[channel]||[];
- const available=[station.ident,...pool.filter(p=>!Array.isArray(p.months)||p.months.includes(month))]
-   .filter(p=>p&&p.duration_seconds>=3&&p.duration_seconds<=35&&p.url);
- if(!available.length)return station.ident;
- const hour=Math.floor(atSeconds/3600);
- const rotation=(year*17+month*13+day*7+hour)%available.length;
- return available[rotation];
+ return pool.filter(p=>p?.url&&p.duration_seconds>=3&&p.duration_seconds<=35&&(!Array.isArray(p.months)||p.months.includes(month)))[0]||own;
 }
 
 // Match the authored classics block, including its named seasonal shorts.
@@ -45,7 +43,7 @@ function classicMorningProgramme(programme){
 function improveContinuity(items,channel,year,month,day,breaks){
  const station=breaks.channels?.[channel],library=root.BOOTLEG_CONTINUITY?.channels?.[channel];
  if(!station)return items;
- const LIMIT=125,IDENT_GAP=3600,identity=p=>p.content_id||p.url,round=v=>Math.round(v*1000)/1000;
+ const LIMIT=125,IDENT_GAP=1800,identity=p=>p.content_id||p.url,round=v=>Math.round(v*1000)/1000;
  const titleKey=p=>p.title?.toLowerCase().replace(/[^a-z0-9]+/g,'');
  const programmeKeys=p=>[identity(p),p.url,titleKey(p)].filter(Boolean);
  const used=new Set(items.filter(p=>p.type!=='Break'&&p.type!=='Filler').flatMap(programmeKeys));
@@ -82,7 +80,37 @@ function improveContinuity(items,channel,year,month,day,breaks){
   // Protect the UK morning even on daylight-saving dates. Keep this entire
   // authored break classic if it touches the window, without moving its end.
   const programmes=classicMorning&&t<classicEnd&&stop>classicStart?classicBonus:bonus;
-  // Fill with complete measured shows first. Avoid airing the same source twice
+  // Give the original station ident and short adverts a chance before bonus programmes.
+  const limit=Math.min(stop-t,stop-t>LIMIT?75:LIMIT);
+  const indices=[],seen=new Set();
+  let filled=0;
+  const identDuration=Number(stationIdent(station,channel,year,month,day,t)?.duration_seconds)||0;
+  if(identDuration>0&&identDuration<=limit+.001&&(old.break_sequence?.includes(-1)||t-lastIdent>=IDENT_GAP)){
+   indices.push(-1);filled=identDuration;lastIdent=t;
+  }
+  while(commercials.length&&limit-filled>=3){
+   let selected=null;
+   for(let pass=0;pass<2&&!selected;pass++){
+    for(let k=0;k<commercials.length;k++){
+     const p=commercials[(cursor+k)%commercials.length];
+     if(seen.has(p.url)||p.duration_seconds>limit-filled+.0001)continue;
+     if(pass===0&&t+filled-(adLast.get(p.index)??-Infinity)<1800)continue;
+     selected={p,advance:k+1};break;
+    }
+   }
+   if(!selected)break;
+   indices.push(selected.p.index);
+   filled=Math.min(limit,round(filled+selected.p.duration_seconds));
+   seen.add(selected.p.url);
+   adLast.set(selected.p.index,t+filled);
+   cursor=(cursor+selected.advance)%commercials.length;
+  }
+  if(indices.length){
+   const end=round(Math.min(stop,t+filled));
+   out.push({...old,break_sequence:indices,broadcast_start_seconds:round(t),broadcast_end_seconds:end});
+   t=end;
+  }
+  // Fill the remaining gap with complete measured shows. Avoid airing the same source twice
   // within a channel-day, including any programme already scheduled later.
   while(stop-t>=140){
    const capacity=stop-t;
@@ -128,41 +156,6 @@ function improveContinuity(items,channel,year,month,day,breaks){
     t=end;
    }
   }
-  const limit=Math.min(LIMIT,stop-t);
-  const indices=[],seen=new Set();
-  let filled=0;
-  const identDuration=Number(stationIdent(station,channel,year,month,day,t)?.duration_seconds)||0;
-  if(identDuration>0&&identDuration<=limit&&t-lastIdent>=IDENT_GAP){
-   indices.push(-1);filled=identDuration;lastIdent=t;
-  }
-  while(commercials.length&&limit-filled>=3){
-   let selected=null;
-   for(let pass=0;pass<2&&!selected;pass++){
-    for(let k=0;k<commercials.length;k++){
-     const p=commercials[(cursor+k)%commercials.length];
-     if(seen.has(p.url)||p.duration_seconds>limit-filled+.0001)continue;
-     if(pass===0&&t+filled-(adLast.get(p.index)??-Infinity)<1800)continue;
-     selected={p,advance:k+1};break;
-    }
-   }
-   if(!selected&&limit===stop-t){
-    // The next programme takes over on time, even if the final clip runs longer.
-    const p=commercials.filter(p=>!seen.has(p.url)&&p.duration_seconds>limit-filled)
-      .reduce((best,p)=>!best||p.duration_seconds<best.duration_seconds?p:best,null);
-    if(p)selected={p,advance:commercials.indexOf(p)-cursor+1+commercials.length};
-   }
-   if(!selected)break;
-   indices.push(selected.p.index);
-   filled=Math.min(limit,round(filled+selected.p.duration_seconds));
-   seen.add(selected.p.url);
-   adLast.set(selected.p.index,t+filled);
-   cursor=(cursor+selected.advance)%commercials.length;
-  }
-  if(indices.length){
-   const end=round(Math.min(stop,t+filled));
-   out.push({...old,break_sequence:indices,broadcast_start_seconds:round(t),broadcast_end_seconds:end});
-   t=end;
-  }
   if(stop-t>.0001){
    out.push({type:'Filler',show:channel,title:channel+' — Next programme shortly',
      presentation:true,block:old.block,broadcast_start_seconds:round(t),broadcast_end_seconds:stop});
@@ -204,6 +197,30 @@ function southParkBlock(items, month, day, channel) {
  if(cursor<last.broadcast_end_seconds)replacement.push(makeBreak(cursor,last.broadcast_end_seconds));
  return [...items.slice(0,items.indexOf(first)),...replacement,...items.slice(items.indexOf(last)+1)];
 }
+/* Christmas closes down with compatible, contrasting fireplaces rather than
+   relying on one problematic archive encode across every station. The timed
+   slot itself is unchanged; the player loops these verified A/V sources. */
+const christmasHearths=[
+ {
+  title:'Valley Forge Yule Log — NPS / Gregory Purifoy',
+  url:'https://www.nps.gov/nps-audiovideo/audiovideo/fef1b01c-3943-466e-b2c9-65708a91eb17720p.mp4',
+  duration_seconds:1689.588,
+  source_page:'https://www.nps.gov/media/video/view.htm?id=90196f2b-725b-4e94-b09b-d1210b0127ab'
+ },
+ {
+  title:'Mount Rainier Holiday Hearth — Mount Rainier National Park (CC BY 3.0)',
+  url:'https://upload.wikimedia.org/wikipedia/commons/transcoded/d/d4/Mount_Rainier_Holiday_Hearth.webm/Mount_Rainier_Holiday_Hearth.webm.480p.vp9.webm',
+  duration_seconds:1982.267,
+  source_page:'https://commons.wikimedia.org/wiki/File:Mount_Rainier_Holiday_Hearth.webm'
+ }
+];
+function christmasNight(item,month,channel){
+ if(month!==12||item.type!=='Filler'||!item.loop||!/After hours.*Christmas fireplace/i.test(item.block||''))return item;
+ const valley=['90s Toons','Japanime','Off-Licence TV','AAA','What'].includes(channel);
+ const primary=christmasHearths[valley?0:1],fallback=christmasHearths[valley?1:0];
+ return {...item,...primary,alternates:[fallback.url],duration_evidence:'Verified playable video and audio streams'};
+}
+
 function plan({year,month,day,channel,items=[],breaks={}}){
  const start=wall(year,month,day),next=new Date(Date.UTC(year,month-1,day+1)),end=wall(next.getUTCFullYear(),next.getUTCMonth()+1,next.getUTCDate());
  if(items.some(p=>!Number.isFinite(p.broadcast_start_seconds)||!Number.isFinite(p.broadcast_end_seconds)))throw new Error('Written timetable missing. Rebuild the monthly schedules.');
@@ -261,7 +278,7 @@ function plan({year,month,day,channel,items=[],breaks={}}){
    expanded.push({...clip,block:p.block,broadcast_start_seconds:t,broadcast_end_seconds:finish});t=finish;
   }
  }
- const slots=expanded.map(p=>({...p,start:start+p.broadcast_start_seconds*1000,end:start+p.broadcast_end_seconds*1000,slot_id:seed+':'+p.broadcast_start_seconds}));
+ const slots=expanded.map(p=>christmasNight(p,month,channel)).map(p=>({...p,start:start+p.broadcast_start_seconds*1000,end:start+p.broadcast_end_seconds*1000,slot_id:seed+':'+p.broadcast_start_seconds}));
  const active=eventsOn(year,month,day);
  return {start,end,slots,version:'written-tv-v1',holiday_events:active,holiday_labels:active.map(e=>holidayNames[e]),date:`${year}-${String(month).padStart(2,'0')}-${String(day).padStart(2,'0')}`};
 }

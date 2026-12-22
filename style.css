@@ -233,7 +233,7 @@ body.tv-powered-on #tv-container::before {
   z-index: 3;
   pointer-events: none;
 
-  content: url("assets/crt angle/crt angle.png");
+  content: url("assets/crt angle/crt angle.webp");
 }
 
 #screen {
@@ -285,14 +285,14 @@ body.tv-powered-on #tv-container::before {
   z-index: 4;
   pointer-events: none;
 
-  opacity: 0.6;
+  opacity: 0.45;
 
   background:
     repeating-linear-gradient(
       to bottom,
       rgba(0, 0, 0, 0) 0,
-      rgba(0, 0, 0, 0) 2px,
-      rgba(0, 0, 0, 0.25) 3px
+      rgba(0, 0, 0, 0) 1px,
+      rgba(0, 0, 0, 0.18) 2px
     ),
     repeating-linear-gradient(
       to right,
@@ -306,8 +306,8 @@ body.tv-powered-on #tv-container::before {
 }
 
 @keyframes crtFlicker {
-  0%, 100% { opacity: 0.6; }
-  50% { opacity: 0.65; }
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 0.48; }
 }
 
 #static {
@@ -873,7 +873,7 @@ body.tv-powered-on #tv-container::before {
 
   #tv-frame {
     content:
-      url("assets/crt/crt-front.png");
+      url("assets/crt/crt-front.webp");
   }
 
   #tv-container {
@@ -1002,7 +1002,7 @@ body.tv-powered-on #tv-container::before {
 
   #tv-frame {
     content:
-      url("assets/crt/crt-front.png");
+      url("assets/crt/crt-front.webp");
   }
 
   #tv-container {
@@ -1189,7 +1189,7 @@ body.tv-powered-on #tv-container::before {
 
   #tv-frame {
     content:
-      url("assets/crt angle/crt angle.png");
+      url("assets/crt angle/crt angle.webp");
   }
 
   #tv-container {
@@ -1306,7 +1306,7 @@ body.tv-powered-on #tv-container::before {
 
   #tv-frame {
     content:
-      url("assets/crt angle/crt angle.png");
+      url("assets/crt angle/crt angle.webp");
   }
 
   #tv-container {
@@ -1764,8 +1764,8 @@ body.mobile-scene #tv-container {
 body.mobile-scene.scene-portrait #room-bg { background-position: center; background-size: cover; background-image: url('assets/background/Background-Tablet.png'); }
 @media (max-width:700px) { body.mobile-scene.scene-portrait #room-bg { background-image: url('assets/background/Background-Mobile.png'); } }
 body.mobile-scene.scene-landscape #room-bg { background-image: url('assets/background/Background-Desktop.png'); background-position: center; background-size: cover; }
-body.mobile-scene.scene-portrait #tv-frame { content: url('assets/crt/crt-front.png'); }
-body.mobile-scene.scene-landscape #tv-frame { content: url('assets/crt angle/crt angle.png'); }
+body.mobile-scene.scene-portrait #tv-frame { content: url('assets/crt/crt-front.webp'); }
+body.mobile-scene.scene-landscape #tv-frame { content: url('assets/crt angle/crt angle.webp'); }
 /* Screen geometry is tied to each frame, independent of viewport size. */
 body.mobile-scene.scene-portrait #screen { top: 14%; left: 11%; width: 61.5%; height: 62%; border-radius: 7%; transform: none; touch-action: pan-y; }
 body.mobile-scene.scene-landscape #screen { top: 13%; left: 9.1%; width: 53.9%; height: 67.5%; border-radius: 1.2%; transform: none; touch-action: pan-y; }
@@ -1811,12 +1811,12 @@ body.mobile-scene #guidePanel { max-height: calc(100dvh - 24px - env(safe-area-i
 .guide-summary a:focus-visible {outline:2px solid #b3ef9b;outline-offset:4px;}
 
 /* Seasonal photographs retain the same room/table composition at each breakpoint. */
-body[data-season="december"] #room-bg {background-image:url('assets/background/december-desktop.png') !important;}
+body[data-season="december"] #room-bg {background-image:url('assets/background/december-desktop.webp') !important;}
 @media(max-width:1400px) and (orientation:portrait) {
-  body[data-season="december"] #room-bg {background-image:url('assets/background/december-tablet.png') !important;}
+  body[data-season="december"] #room-bg {background-image:url('assets/background/december-tablet.webp') !important;}
 }
 @media(max-width:700px) and (orientation:portrait) {
-  body[data-season="december"] #room-bg {background-image:url('assets/background/december-mobile.png') !important;}
+  body[data-season="december"] #room-bg {background-image:url('assets/background/december-mobile.webp') !important;}
 }
 #broadcast-button {width:100%;min-height:34px;margin:6px 0;color:#b9ffcd;font-size:.875rem;}
 #broadcast-mode,#feedback-state {font-size:.875rem;color:#a7c9ac;}

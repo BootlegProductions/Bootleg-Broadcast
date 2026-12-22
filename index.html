@@ -13,13 +13,19 @@
 <meta property="og:url" content="https://bootlegproductions.github.io/Bootleg-Broadcast/">
 <meta property="og:image" content="https://bootlegproductions.github.io/Bootleg-Broadcast/assets/branding/bootleg-broadcast-logo.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=0400">
+<link rel="stylesheet" href="style.css?v=0423">
 <link rel="stylesheet" href="seasonal-room.css?v=0413">
 <link rel="stylesheet" href="viewer-count.css?v=1">
+<link rel="stylesheet" href="movie-shelf.css?v=2">
 <script defer src="traffic-analytics.js?v=1"></script>
 <link rel="icon" type="image/png" href="assets/crt angle/crt angle.png">
 </head>
 <body>
+<script>
+  // Resolve the initial UK room before its first paint; schedule boot updates it later.
+  const initialMonth = new Intl.DateTimeFormat('en-GB', {timeZone:'Europe/London', month:'long'}).format(new Date()).toLowerCase();
+  document.body.dataset.season = ['october','december'].includes(initialMonth) ? initialMonth : 'regular';
+</script>
   <div id="site-brand" aria-label="Bootleg Broadcast">
     <img src="assets/branding/bootleg-broadcast-logo.png" alt="" id="site-brand-logo">
     <span id="site-brand-text">BOOTLEG BROADCAST</span>
@@ -67,7 +73,7 @@
 
     <img class="tv-halloween-candle candle-tv-one" src="assets/halloween/candle.png" alt="" aria-hidden="true">
     <img class="tv-halloween-candle candle-tv-two" src="assets/halloween/candle.png" alt="" aria-hidden="true">
-    <img src="assets/crt angle/crt angle.png" id="tv-frame" alt="CRT television frame">
+    <img src="assets/crt angle/crt angle.webp" id="tv-frame" alt="CRT television frame">
 
     <button id="power" type="button">CLICK TO TURN ON TV</button>
   </div>
@@ -151,10 +157,12 @@
     </div>
     <p>Search, skip, restart and pause leave the shared broadcast temporarily. Use RETURN TO BROADCAST to rejoin immediately; a selection returns automatically when it ends.</p><p><a href="sources.html">Full source library</a> · <a href="schedule-audit.html">Schedule audit</a> · <a href="VERSION-HISTORY.txt">Version history · v0.37.0</a></p><p><a href="traffic-privacy.html">Traffic privacy and opt-out</a></p><p>On touch screens, swipe across the TV to change channel and swipe the remote handle upward to open it.</p>
     <p>When enabled, the “viewers now” counter uses a temporary random ID while this TV plays in a visible tab. Cloudflare hosts the counter; no sign-in or tracking cookie is used. Sessions expire after about two minutes.</p>
-    <p>Bootleg Broadcast is Oliver Lewis’s interactive web television project, with ten channels, a shared UK schedule, archived programmes and seasonal broadcasts. Read about its design and development on <a href="https://bootlegproductions.github.io/Bootleg-OS/project-pages/bootleg-broadcast.html">Bootleg OS</a>.</p>
+    <p>Christmas overnight footage: <a href="https://www.nps.gov/media/video/view.htm?id=90196f2b-725b-4e94-b09b-d1210b0127ab" target="_blank" rel="noopener noreferrer">Valley Forge Yule Log</a> (NPS Video / Gregory Purifoy) and <a href="https://commons.wikimedia.org/wiki/File:Mount_Rainier_Holiday_Hearth.webm" target="_blank" rel="noopener noreferrer">Mount Rainier Holiday Hearth</a> (Mount Rainier National Park, <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener noreferrer">CC BY 3.0</a>; 480p transcode, played on loop).</p>
+     <p>Bootleg Broadcast is Oliver Lewis’s interactive web television project, with ten channels, a shared UK schedule, archived programmes and seasonal broadcasts. Read about its design and development on <a href="https://bootlegproductions.github.io/Bootleg-OS/project-pages/bootleg-broadcast.html">Bootleg OS</a>.</p>
   </div>
 </div>
 
+<script src="mobile-layout.js?v=0375"></script>
 <script src="hosting-config.js?v=presence1"></script>
 <script src="viewer-count.js?v=1" defer></script>
 <script src="continuity-pools.js?v=0385"></script>
@@ -168,11 +176,12 @@
 <script src="archive-appointments.js?v=9"></script>
 <script src="south-park-schedule.js?v=1"></script>
 <script src="december-feature-films.js?v=1"></script>
-<script src="broadcast-clock.js?v=0413"></script>
+<script src="broadcast-clock.js?v=0422"></script>
 <script src="public-ed-segments.js?v=1"></script>
-<script src="broadcast-ui.js?v=0411"></script>
-<script src="app.js?v=0407"></script>
+<script src="broadcast-ui.js?v=0422"></script>
+<script src="app.js?v=0422"></script>
 <script src="webmcp.js"></script>
-<script src="mobile-layout.js?v=0375"></script>
+<script src="movie-shelf-catalogue.js?v=2"></script>
+<script src="movie-shelf.js?v=1"></script>
 </body>
 </html>
