@@ -116,13 +116,19 @@
     open.classList.toggle('photo-shelf', hasPhotoShelf);
     if (hasPhotoShelf) {
       const tvLeft = frame.getBoundingClientRect().left - stage.getBoundingClientRect().left;
-      const shelfWidth = Math.min(365, width * .28, Math.max(110, tvLeft - 14));
+      // The foreground tape pile occupies the left edge. Keep the new
+      // upright cabinet between that pile and the TV, with its right edge
+      // disappearing behind the CRT and its base on the room's tabletop.
+      const tapePileRight = Math.max(0, startX + drawnWidth * .285);
+      const shelfWidth = Math.min(244, width * .19, Math.max(100, tvLeft - tapePileRight + 18));
       const shelfLeft = Math.max(10, tvLeft - shelfWidth + 18);
-      const shelfTop = Math.min(height * .71, Math.max(height * .48, startY + drawnHeight * .59));
+      const shelfHeight = shelfWidth * 505 / 490;
+      const tableTop = Math.min(height - 42, Math.max(height * .62, startY + drawnHeight * .805));
+      const shelfTop = Math.max(12, tableTop - shelfHeight);
       cabinet.style.setProperty('--shelf-left', shelfLeft + 'px');
       cabinet.style.setProperty('--shelf-top', shelfTop + 'px');
       cabinet.style.setProperty('--shelf-width', shelfWidth + 'px');
-      cabinet.style.setProperty('--shelf-height', shelfWidth * 224 / 959 + 'px');
+      cabinet.style.setProperty('--shelf-height', shelfHeight + 'px');
     } else {
       bounds('shelf', portrait ? [0.07, 0.51, 0.86, 0.22] : [0.015, 0.22, 0.48, 0.57]);
     }

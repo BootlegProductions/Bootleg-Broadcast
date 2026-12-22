@@ -26,4 +26,4 @@ The conversion uses WebP quality 82, method 6; transparent frame images preserve
 
 Neither candidate is used in the current theme. Do not add film cover images without checking the cover artwork permissions separately from the video's status.
 
-- background/video-shelf-detail.webp is a crop of the existing seasonal tablet cabinet's upper shelf (959 × 224); the original image is unchanged. Used as a wall shelf in the Christmas desktop scene. No generated artwork.
+- background/video-shelf-detail.webp is a crop of the existing seasonal tablet cabinet's left cabinet bay (490 × 505); the original image is unchanged. Used as a upright shelf in the Christmas desktop scene. No generated artwork.

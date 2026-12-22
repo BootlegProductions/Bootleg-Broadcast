@@ -77,7 +77,7 @@ body.mobile-scene.scene-portrait .bezel-volume-up { left: 89%; top: 62%; width: 
 }
 
 .vcr-open.photo-shelf {
-  background: url('assets/background/video-shelf-detail.webp') center / 100% 100% no-repeat;
+  background: url('assets/background/video-shelf-detail.webp?v=2') center / 100% 100% no-repeat;
   box-shadow: 1px 5px 8px #140d0999;
   border-radius: 1px;
 }
