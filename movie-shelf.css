@@ -137,7 +137,7 @@ body.mobile-scene.scene-portrait .bezel-controls {
 .vcr-screen-info {
   position: absolute;
   z-index: 20;
-  inset: auto 6% 7% 6%;
+  inset: auto 11% 12% 11%;
   display: flex;
   justify-content: space-between;
   pointer-events: none;

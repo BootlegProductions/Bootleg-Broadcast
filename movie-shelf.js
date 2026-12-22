@@ -259,9 +259,10 @@
       return;
     }
     const time = clock(player.currentTime);
+    const loading = poweredOn && player.readyState === 0;
     const duration = clock(Number.isFinite(player.duration) ? player.duration : activeMovie.duration_seconds);
-    display.textContent = (player.paused ? 'Ⅱ ' : '▶ ') + time + ' / ' + duration;
-    screenTime.textContent = time;
+    display.textContent = loading ? 'LOADING TAPE… / ' + duration : (player.paused ? 'Ⅱ ' : '▶ ') + time + ' / ' + duration;
+    screenTime.textContent = loading ? 'LOADING…' : time;
   }
 
   search.addEventListener('input', render);
