@@ -8,63 +8,64 @@
       "day": 28,
       "airings": 0,
       "adverts": 0,
-      "hold_minutes": 167.21050000000045
+      "hold_minutes": 181.81131666666738
     },
     {
       "month": "october",
       "day": 29,
       "airings": 0,
       "adverts": 0,
-      "hold_minutes": 164.15456666666623
+      "hold_minutes": 178.61566666666747
     },
     {
       "month": "december",
       "day": 1,
       "airings": 10,
-      "adverts": 14,
-      "hold_minutes": 154.5193000000009
+      "adverts": 17,
+      "hold_minutes": 174.55938333333378
     },
     {
       "month": "december",
       "day": 6,
       "airings": 7,
-      "adverts": 13,
-      "hold_minutes": 161.22746666666674
+      "adverts": 18,
+      "hold_minutes": 181.93688333333392
     },
     {
       "month": "december",
       "day": 12,
       "airings": 6,
-      "adverts": 16,
-      "hold_minutes": 161.44673333333287
+      "adverts": 22,
+      "hold_minutes": 186.0345833333328
     },
     {
       "month": "december",
       "day": 24,
-      "airings": 15,
-      "adverts": 15,
-      "hold_minutes": 156.97641666666584
+      "airings": 16,
+      "adverts": 22,
+      "hold_minutes": 172.39898333333394
     },
     {
       "month": "december",
       "day": 25,
       "airings": 18,
-      "adverts": 16,
-      "hold_minutes": 169.77621666666698
+      "adverts": 24,
+      "hold_minutes": 177.42866666666637
     }
   ],
-  "new_seasonal_airings": 56,
+  "new_seasonal_airings": 57,
   "non_december_airings": 0,
-  "christmas_ads_in_december": 74,
+  "christmas_ads_in_december": 103,
   "christmas_ads_in_october": 0,
-  "max_intermission_seconds": 124.88999999999942,
+  "max_intermission_seconds": 124.30800000000454,
   "longest_holds": [],
   "airings_by_channel": {
     "Off-Licence TV": 22,
     "Star Spangled TV": 11,
     "AAA": 14,
     "GirlyPop": 7,
-    "Dizzy": 2
+    "Dizzy": 2,
+    "What": 1
   },
   "sample_airings": [
     {
@@ -179,7 +180,7 @@
       "day": 12,
       "channel": "Off-Licence TV",
       "title": "Carry on Christmas Carry on Stuffing (1972)",
-      "at": 920
+      "at": 921
     },
     {
       "day": 12,
