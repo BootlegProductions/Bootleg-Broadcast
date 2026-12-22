@@ -22,7 +22,19 @@ const lastHolidayDay=new Map();
 const dec=JSON.parse(fs.readFileSync(path.join(root,'schedules/december.json'),'utf8'));
 for(const d of dec.weeks[0].week)for(const ch of d.channels){
  const plan=BootlegClock.plan({year:2026,month:12,day:Number(d.date),channel:ch.name,items:ch.playlist,breaks});
- const holiday=plan.slots.filter(p=>p.content_id?.startsWith('archive-holiday:'));
+ // Archive holiday IDs also belong to deliberately booked film matinees.
+ // Those full-length features must keep their written slot; the shorter
+ // continuity rule applies only to material inserted into authored gaps.
+ const authored=ch.playlist.filter(p=>p.content_id?.startsWith('archive-holiday:')&&p.type!=='Break');
+ for(const p of authored){
+   const scheduled=plan.slots.find(q=>q.content_id===p.content_id&&q.broadcast_start_seconds===p.broadcast_start_seconds);
+   assert(scheduled,'Authored holiday programme moved or removed: '+p.title);
+   assert.equal(scheduled.broadcast_end_seconds,p.broadcast_end_seconds,'Authored holiday programme shortened: '+p.title);
+ }
+ const holiday=plan.slots.filter(p=>p.content_id?.startsWith('archive-holiday:')&&
+   !authored.some(a=>a.content_id===p.content_id&&a.broadcast_start_seconds===p.broadcast_start_seconds));
+ for(const p of holiday)assert(['continuity-short','continuity-preview'].includes(p.editorial_kind),
+   'Unexpected extra holiday insertion: '+p.title);
  const summary=report.channels[ch.name]||={library:media.filter(p=>p.channel===ch.name).length,december_airings:0,examples:[]};
  summary.december_airings+=holiday.length;
  for(const p of holiday){
