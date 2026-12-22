@@ -5,23 +5,25 @@
   "channels": {
     "90s Toons": {
       "library": 9,
-      "december_airings": 13,
+      "december_airings": 15,
       "examples": [
         "Tom and Jerry — The Night Before Christmas",
-        "Charlie Brown's Christmas Tales"
+        "A Charlie Brown Christmas"
       ]
     },
     "Cartoons Cartoons": {
       "library": 11,
-      "december_airings": 15,
+      "december_airings": 28,
       "examples": [
+        "A Garfield Christmas",
         "Bah, Humduck! - A Looney Tunes Christmas",
-        "The Garfield Show — Home for the Holidays"
+        "The Garfield Show — Home for the Holidays",
+        "The Looney Tunes Show — A Christmas Carol"
       ]
     },
     "Japanime": {
       "library": 2,
-      "december_airings": 10,
+      "december_airings": 11,
       "examples": [
         "Pokemon — Pikachu's Winter Vacation"
       ]
@@ -33,17 +35,17 @@
     },
     "Star Spangled TV": {
       "library": 6,
-      "december_airings": 2,
+      "december_airings": 10,
       "examples": [
         "Jack Frost"
       ]
     },
     "AAA": {
       "library": 3,
-      "december_airings": 12,
+      "december_airings": 19,
       "examples": [
-        "Moral Orel — The Best Christmas Ever",
-        "Helluva Boss — Sinsmas"
+        "Helluva Boss — Sinsmas",
+        "Moral Orel — The Best Christmas Ever"
       ]
     },
     "Dickleodeon": {
@@ -53,38 +55,69 @@
     },
     "GirlyPop": {
       "library": 4,
-      "december_airings": 0,
-      "examples": []
+      "december_airings": 21,
+      "examples": [
+        "My Little Pony Friendship Is Magic — The Best Gift Ever",
+        "My Little Pony — A Very Minty Christmas",
+        "WordGirl — Oh Holiday Cheese + Change Day",
+        "Equstria Girls — Holidays Unwrapped"
+      ]
     },
     "Dizzy": {
       "library": 11,
-      "december_airings": 30,
+      "december_airings": 38,
       "examples": [
-        "Donald's Snow Fight",
+        "Donald's Snow Fight — Preview",
         "A Phineas and Ferb Family Christmas",
-        "Pluto's Christmas Tree",
-        "Phineas and Ferb Christmas Vacation!"
+        "Phineas and Ferb Christmas Vacation!",
+        "Pluto's Christmas Tree — Preview"
       ]
     },
     "What": {
       "library": 3,
-      "december_airings": 10,
+      "december_airings": 17,
       "examples": [
-        "Santa's Surprise"
+        "Santa's Surprise",
+        "Noel — The Happy Christmas Ornament — Preview"
       ]
     }
   },
-  "december_short_airings": 92,
+  "december_short_airings": 159,
   "holiday_airings": [
     {
       "date": "2026-12-01",
+      "channel": "Cartoons Cartoons",
+      "title": "A Garfield Christmas"
+    },
+    {
+      "date": "2026-12-01",
+      "channel": "GirlyPop",
+      "title": "My Little Pony Friendship Is Magic — The Best Gift Ever"
+    },
+    {
+      "date": "2026-12-01",
       "channel": "Dizzy",
-      "title": "Donald's Snow Fight"
+      "title": "Donald's Snow Fight — Preview"
     },
     {
       "date": "2026-12-01",
       "channel": "What",
       "title": "Santa's Surprise"
+    },
+    {
+      "date": "2026-12-02",
+      "channel": "Star Spangled TV",
+      "title": "Jack Frost"
+    },
+    {
+      "date": "2026-12-02",
+      "channel": "AAA",
+      "title": "Helluva Boss — Sinsmas"
+    },
+    {
+      "date": "2026-12-02",
+      "channel": "GirlyPop",
+      "title": "My Little Pony — A Very Minty Christmas"
     },
     {
       "date": "2026-12-02",
@@ -112,6 +145,11 @@
       "title": "Moral Orel — The Best Christmas Ever"
     },
     {
+      "date": "2026-12-03",
+      "channel": "Dizzy",
+      "title": "Phineas and Ferb Christmas Vacation!"
+    },
+    {
       "date": "2026-12-04",
       "channel": "Cartoons Cartoons",
       "title": "The Garfield Show — Home for the Holidays"
@@ -119,52 +157,22 @@
     {
       "date": "2026-12-04",
       "channel": "Dizzy",
-      "title": "Pluto's Christmas Tree"
+      "title": "Pluto's Christmas Tree — Preview"
     },
     {
       "date": "2026-12-05",
-      "channel": "Dizzy",
-      "title": "Donald's Snow Fight"
-    },
-    {
-      "date": "2026-12-05",
-      "channel": "What",
-      "title": "Santa's Surprise"
-    },
-    {
-      "date": "2026-12-06",
-      "channel": "90s Toons",
-      "title": "Charlie Brown's Christmas Tales"
-    },
-    {
-      "date": "2026-12-06",
-      "channel": "Dizzy",
-      "title": "A Phineas and Ferb Family Christmas"
-    },
-    {
-      "date": "2026-12-07",
-      "channel": "90s Toons",
-      "title": "Tom and Jerry — The Night Before Christmas"
-    },
-    {
-      "date": "2026-12-07",
       "channel": "Cartoons Cartoons",
-      "title": "Bah, Humduck! - A Looney Tunes Christmas"
+      "title": "The Looney Tunes Show — A Christmas Carol"
     },
     {
-      "date": "2026-12-07",
-      "channel": "Japanime",
-      "title": "Pokemon — Pikachu's Winter Vacation"
+      "date": "2026-12-05",
+      "channel": "Cartoons Cartoons",
+      "title": "A Garfield Christmas"
     },
     {
-      "date": "2026-12-07",
-      "channel": "AAA",
-      "title": "Moral Orel — The Best Christmas Ever"
-    },
-    {
-      "date": "2026-12-08",
-      "channel": "Dizzy",
-      "title": "Pluto's Christmas Tree"
+      "date": "2026-12-05",
+      "channel": "GirlyPop",
+      "title": "WordGirl — Oh Holiday Cheese + Change Day"
     }
   ],
   "non_december_christmas_slots": 0
