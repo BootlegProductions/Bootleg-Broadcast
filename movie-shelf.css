@@ -75,6 +75,11 @@ body.mobile-scene.scene-portrait .bezel-controls {
   font-family: monospace;
 }
 
+/* The mobile drawer handle occupies the bottom 46px in portrait mode. */
+body.mobile-scene.scene-portrait .video-cabinet {
+  bottom: calc(58px + env(safe-area-inset-bottom));
+}
+
 .vcr-display {
   overflow: hidden;
   text-overflow: ellipsis;
