@@ -2,7 +2,7 @@
 const fs=require('fs'),vm=require('vm'),assert=require('assert');
 const code=fs.readFileSync(require('path').join(__dirname,'../mobile-layout.js'),'utf8');
 let checked=0;
-for(const [w,h] of [[390,844],[844,390],[768,1024],[1024,768],[1363,936],[1920,1080],[2560,1080]]){
+for(const [w,h] of [[390,844],[844,390],[768,1024],[1024,768],[1363,936],[1366,620],[1536,640],[1440,600],[1920,1080],[2560,1080]]){
  for(const season of ['regular','october','december']){
   const values={},classes=new Set(),list={toggle:(s,v)=>v?classes.add(s):classes.delete(s),remove:s=>classes.delete(s)};
   const nodes={stage:{getBoundingClientRect:()=>({width:w,height:h})},'remote-control':{classList:list},'remote-handle':{setAttribute:()=>{}}};
@@ -20,9 +20,14 @@ for(const [w,h] of [[390,844],[844,390],[768,1024],[1024,768],[1363,936],[1920,1
     // Both angled feet should reach the tabletop, rather than float above its back edge.
     assert(top+width*ratio-width*.09>=horizon-2,`${w}x${h}: feet float above table`);
    }
-  }else if(season!=='regular'){
-   assert(values['--season-tv-top']>=0);
-   assert(values['--season-tv-top']+values['--season-tv-width']*(1154/1258)<=h);
+  } else {
+   const width=values['--desktop-tv-width'];
+   const right=values['--desktop-tv-right'];
+   const bottom=values['--desktop-tv-bottom'];
+   const left=w-right-width;
+   const top=h-bottom-width*(1154/1258);
+   assert(width>0 && left>=0 && right>=12, `${w}x${h}: desktop sides must fit`);
+   assert(top>=0 && bottom>=14, `${w}x${h}: keep the whole TV and power button inside viewport`);
   }
   checked++;
  }

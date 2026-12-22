@@ -25,3 +25,5 @@ The conversion uses WebP quality 82, method 6; transparent frame images preserve
 - [Old television set.png](https://commons.wikimedia.org/wiki/File:Old_television_set.png), uploaded by Rfc1394 and dedicated to the public domain. Only 287 × 339, so preferable as a thumbnail/reference; avoid stretching to desktop resolution.
 
 Neither candidate is used in the current theme. Do not add film cover images without checking the cover artwork permissions separately from the video's status.
+
+- background/video-shelf-detail.webp is a crop of the existing seasonal tablet cabinet's upper shelf (959 × 224); the original image is unchanged. Used as a wall shelf in the Christmas desktop scene. No generated artwork.

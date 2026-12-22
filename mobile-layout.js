@@ -6,9 +6,18 @@
   function measure(){
     frame=0;
     const {width:w,height:h}=stage.getBoundingClientRect();
-    const mobile=w<=1400&&(w<=1180||h<=1100||matchMedia('(pointer: coarse)').matches);
+    const mobile = w <= 850 || h >= w || matchMedia('(pointer: coarse)').matches;
     document.body.classList.toggle('mobile-scene',mobile);
-    if(!mobile){document.body.classList.remove('scene-portrait','scene-landscape');wasMobile=false;return;}
+    if (!mobile) {
+      document.body.classList.remove('scene-portrait', 'scene-landscape');
+      const ratio = 1154 / 1258;
+      const width = Math.max(0, Math.min(w * .62, (h - 28) / ratio, 920));
+      root.style.setProperty('--desktop-tv-width', width + 'px');
+      root.style.setProperty('--desktop-tv-right', Math.min(96, Math.max(12, w * .05)) + 'px');
+      root.style.setProperty('--desktop-tv-bottom', '14px');
+      wasMobile = false;
+      return;
+    }
     const portrait=h>=w;
     document.body.classList.toggle('scene-portrait',portrait);
     document.body.classList.toggle('scene-landscape',!portrait);

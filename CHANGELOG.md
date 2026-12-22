@@ -2,6 +2,8 @@
 
 ## 22 December 2026
 
+- Reworked the VHS library into the existing photographed furniture with a zoom-in spine view, and placed invisible working controls directly over the existing CRT buttons. The entire television now fits short laptop browser windows, including its bottom power button.
+
 - Restored station idents and short adverts before bonus programming in existing breaks, keeping authored programme times unchanged.
 - Repaired Christmas overnight footage with two measured audiovisual hearth streams, and tightened the CRT scanline overlay.
 - Applied the calendar room theme before loading the timetable and switched to lighter versions of the existing Christmas artwork and transparent CRT frames; the original artwork remains available.

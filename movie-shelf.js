@@ -38,51 +38,110 @@
   let activeMovie = null;
   let lastOpener = null;
 
+  // Invisible click targets follow the controls already visible on each TV photo.
   const controls = element('div', 'bezel-controls');
   controls.setAttribute('role', 'group');
   controls.setAttribute('aria-label', 'Controls on the television');
-  const bezelPower = button('bezel-power', '⏻', () => togglePower());
+  const bezelPower = button('bezel-power', '', () => togglePower());
   bezelPower.setAttribute('aria-label', 'TV power');
-  const bezelMute = button('bezel-mute', 'M', () => toggleMute());
-  bezelMute.setAttribute('aria-label', 'Mute television');
-  controls.append(bezelPower, bezelMute);
-  const makePair = (label, minus, plus) => {
-    const pair = element('div', 'bezel-pair');
-    pair.append(element('span', 'bezel-label', label));
-    const buttons = element('div', 'bezel-pair-buttons');
-    const decrement = button('', '−', minus);
-    decrement.setAttribute('aria-label', label + ' down');
-    const increment = button('', '+', plus);
-    increment.setAttribute('aria-label', label + ' up');
-    buttons.append(decrement, increment);
-    pair.append(buttons);
-    return pair;
-  };
-  controls.append(
-    makePair('CH', () => prevChannel(), () => nextChannel()),
-    makePair('VOL', () => volumeDown(), () => volumeUp())
-  );
+  bezelPower.title = 'Power';
+  const inputButton = button('bezel-input', '', () => activeMovie ? ejectMovie() : openShelf());
+  inputButton.setAttribute('aria-label', 'TV / video input');
+  inputButton.title = 'TV / video';
+  const controlButtons = [
+    ['bezel-volume-down', 'Volume down', () => volumeDown()],
+    ['bezel-volume-up', 'Volume up', () => volumeUp()],
+    ['bezel-channel-down', 'Channel down', () => prevChannel()],
+    ['bezel-channel-up', 'Channel up', () => nextChannel()]
+  ];
+  controls.append(bezelPower, inputButton);
+  for (const [className, label, action] of controlButtons) {
+    const key = button(className, '', action);
+    key.setAttribute('aria-label', label);
+    key.title = label;
+    controls.append(key);
+  }
   frame.append(controls);
 
+  // These hotspots sit on the shelf and VCR already photographed in the room.
   const cabinet = element('section', 'video-cabinet');
-  cabinet.setAttribute('aria-label', 'VHS and DVD player');
+  cabinet.setAttribute('aria-label', 'Video collection');
   const display = element('div', 'vcr-display', 'TV · LIVE');
+  display.setAttribute('role', 'status');
   const slot = element('div', 'vcr-slot');
   slot.setAttribute('aria-hidden', 'true');
   const tape = element('span', 'vcr-tape', 'VHS');
   slot.append(tape);
   const cabinetButtons = element('div', 'vcr-buttons');
-  const eject = button('vcr-eject', '⏏ EJECT', ejectMovie);
+  const eject = button('vcr-eject', 'EJECT', ejectMovie);
   eject.disabled = true;
-  const open = button('vcr-open', 'OPEN VIDEO SHELF', openShelf);
+  eject.setAttribute('aria-label', 'Eject tape and return to broadcast');
+  const open = button('vcr-open', 'VIDEO LIBRARY', openShelf);
+  open.setAttribute('aria-label', 'Browse the video shelf');
+  open.title = 'Browse the video shelf';
   cabinetButtons.append(open, eject);
   cabinet.append(display, slot, cabinetButtons);
   stage.append(cabinet);
 
+  // Match normalized coordinates to the cover-cropped original room photograph.
+  function positionCabinet() {
+    const {width, height} = stage.getBoundingClientRect();
+    if (!width || !height) return;
+    const portrait = document.body.classList.contains('scene-portrait');
+    const seasonal = document.body.dataset.season === 'december';
+    const phone = portrait && width <= 700;
+    const art = portrait
+      ? (phone ? (seasonal ? [941, 1672] : [1080, 1920]) : (seasonal ? [1086, 1448] : [1536, 2048]))
+      : [1920, 1080];
+    const scale = Math.max(width / art[0], height / art[1]);
+    const drawnWidth = art[0] * scale;
+    const drawnHeight = art[1] * scale;
+    const startX = (width - drawnWidth) / 2;
+    const startY = (height - drawnHeight) / 2;
+    const bounds = (name, box) => {
+      const [x, y, w, h] = box;
+      const left = Math.max(0, startX + x * drawnWidth);
+      const rawTop = Math.max(0, startY + y * drawnHeight);
+      const top = name === 'shelf' ? rawTop : Math.min(rawTop, height - 32);
+      const right = Math.min(width, startX + (x + w) * drawnWidth);
+      const bottom = Math.min(height, Math.max(name === 'shelf' ? top : top + 24, startY + (y + h) * drawnHeight));
+      cabinet.style.setProperty('--' + name + '-left', left + 'px');
+      cabinet.style.setProperty('--' + name + '-top', top + 'px');
+      cabinet.style.setProperty('--' + name + '-width', Math.max(0, right - left) + 'px');
+      cabinet.style.setProperty('--' + name + '-height', Math.max(0, bottom - top) + 'px');
+    };
+    // The Christmas desktop has no upright shelf. Reuse the original
+    // tablet cabinet's wood-and-DVD crop, mounted beside the TV.
+    const hasPhotoShelf = !portrait && seasonal;
+    open.classList.toggle('photo-shelf', hasPhotoShelf);
+    if (hasPhotoShelf) {
+      const tvLeft = frame.getBoundingClientRect().left - stage.getBoundingClientRect().left;
+      const shelfWidth = Math.min(365, width * .28, Math.max(110, tvLeft - 14));
+      const shelfLeft = Math.max(10, tvLeft - shelfWidth + 18);
+      const shelfTop = Math.min(height * .71, Math.max(height * .48, startY + drawnHeight * .59));
+      cabinet.style.setProperty('--shelf-left', shelfLeft + 'px');
+      cabinet.style.setProperty('--shelf-top', shelfTop + 'px');
+      cabinet.style.setProperty('--shelf-width', shelfWidth + 'px');
+      cabinet.style.setProperty('--shelf-height', shelfWidth * 224 / 959 + 'px');
+    } else {
+      bounds('shelf', portrait ? [0.07, 0.51, 0.86, 0.22] : [0.015, 0.22, 0.48, 0.57]);
+    }
+    bounds('deck', portrait ? [0.53, 0.67, 0.29, 0.05] : [0.18, 0.81, 0.16, 0.045]);
+    bounds('eject', portrait ? [0.72, 0.73, 0.20, 0.05] : [0.23, 0.88, 0.11, 0.05]);
+  }
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(positionCabinet).observe(stage);
+    new MutationObserver(positionCabinet).observe(document.body, {
+      attributes: true, attributeFilter: ['class', 'data-season']
+    });
+    positionCabinet();
+  }
+
   const info = element('div', 'vcr-screen-info');
   info.hidden = true;
   const screenTime = element('span', 'vcr-screen-time');
-  info.append(element('span', '', '▶ TAPE'), screenTime);
+  const tapeLabel = element('span', 'vcr-label', 'VHS');
+  info.append(tapeLabel, screenTime);
   document.getElementById('screen').append(info);
 
   const dialog = element('dialog', 'movie-shelf');
@@ -93,7 +152,7 @@
   const close = button('shelf-close', '×', () => dialog.close());
   close.setAttribute('aria-label', 'Close video shelf');
   header.append(heading, close);
-  const subheading = element('p', 'shelf-subheading', 'Pick a case · Insert a tape · Eject back to live TV');
+  const subheading = element('p', 'shelf-subheading', 'Slide along the spines · Select a film to play');
   const toolbar = element('div', 'shelf-toolbar');
   const search = element('input', 'shelf-search');
   search.type = 'search';
@@ -106,7 +165,7 @@
   localInput.hidden = true;
   const addLocal = button('shelf-local', '+ MY OWN FILMS', () => localInput.click());
   toolbar.append(search, addLocal, localInput);
-  const privacy = element('p', 'shelf-caption', 'Personal files stay on this device and are never uploaded. Starter films are sourced from documented releases.');
+  const privacy = element('p', 'shelf-caption', 'Your own tapes remain on this device.');
   const rail = element('div', 'shelf-rail');
   rail.setAttribute('aria-label', 'Movie cases');
   const previous = button('shelf-step', '‹', () => rail.scrollBy({left: -rail.clientWidth * .8, behavior: motion()}));
@@ -119,7 +178,11 @@
   nav.append(previous, count, next);
   const message = element('p', 'shelf-message');
   message.setAttribute('role', 'status');
-  dialog.append(header, subheading, toolbar, privacy, rail, nav, message);
+  const credits = element('details', 'shelf-credits');
+  credits.append(element('summary', '', 'Film and artwork credits'));
+  const creditList = element('div', 'shelf-credit-list');
+  credits.append(creditList);
+  dialog.append(header, subheading, toolbar, privacy, rail, nav, message, credits);
   document.body.append(dialog);
 
   function motion() {
@@ -129,8 +192,15 @@
     lastOpener = document.activeElement;
     message.textContent = '';
     render();
-    if (!dialog.open) dialog.showModal();
-    search.focus();
+    if (!dialog.open) {
+      const area = open.getBoundingClientRect?.();
+      if (area) {
+        dialog.style.setProperty('--zoom-x', (area.left + area.width / 2) + 'px');
+        dialog.style.setProperty('--zoom-y', (area.top + area.height / 2) + 'px');
+      }
+      dialog.showModal();
+    }
+    close.focus?.();
   }
   function ejectMovie() {
     if (!activeMovie) return;
@@ -178,6 +248,7 @@
     const rows = [...catalogue, ...localMovies]
       .filter(movie => movie.title.toLowerCase().includes(query));
     rail.replaceChildren();
+    creditList.replaceChildren();
     for (const movie of rows) {
       const item = element('article', 'shelf-item');
       const cover = button('shelf-case ' + (movie.case_style || 'copy'), '', () => insertMovie(movie));
@@ -201,21 +272,36 @@
         element('span', 'case-duration', movie.duration_seconds ? Math.round(movie.duration_seconds / 60) + ' MIN' : 'LOCAL VIDEO')
       );
       item.append(cover);
+      const creditRow = element('p', 'credit-row');
       if (movie.source_page) {
         const credit = element('a', 'case-credit', movie.rights + ' · film source');
         credit.href = movie.source_page;
         credit.target = '_blank';
         credit.rel = 'noopener noreferrer';
-        item.append(credit);
+        creditRow.append(credit);
       }
       if (movie.cover_source) {
         const credit = element('a', 'case-credit', 'Artwork: archive still · public domain');
         credit.href = movie.cover_source;
         credit.target = '_blank';
         credit.rel = 'noopener noreferrer';
-        item.append(credit);
+        creditRow.append(credit);
       }
       rail.append(item);
+      if (movie.source_page) creditList.append(creditRow);
+    }
+    // Keep five spine positions visible; an empty slot is not a fake movie.
+    if (!query && rows.length < 5) {
+      for (let i = rows.length; i < 5; i++) {
+        const empty = element('article', 'shelf-item empty-slot');
+        if (i === rows.length) {
+          const add = button('shelf-case copy shelf-add-tape', '', () => localInput.click());
+          add.setAttribute('aria-label', 'Add your own film');
+          add.append(element('span', 'case-top', 'VHS'), element('strong', 'case-title', '+ Your own tape'), element('span', 'case-sticker', 'ADD FILM'));
+          empty.append(add);
+        }
+        rail.append(empty);
+      }
     }
     count.textContent = rows.length + (rows.length === 1 ? ' film' : ' films');
     if (!rows.length) rail.append(element('p', 'shelf-empty', 'No matching films. Try another title or add your own video.'));
@@ -251,8 +337,8 @@
     const active = Boolean(activeMovie);
     document.body.classList.toggle('movie-tape-loaded', active);
     bezelPower.setAttribute('aria-pressed', String(poweredOn));
-    bezelMute.setAttribute('aria-pressed', String(player.muted));
     eject.disabled = !active;
+    eject.hidden = !active;
     info.hidden = !active || !poweredOn;
     if (!active) {
       display.textContent = 'TV · LIVE';
@@ -262,7 +348,7 @@
     const loading = poweredOn && player.readyState === 0;
     const duration = clock(Number.isFinite(player.duration) ? player.duration : activeMovie.duration_seconds);
     display.textContent = loading ? 'LOADING TAPE… / ' + duration : (player.paused ? 'Ⅱ ' : '▶ ') + time + ' / ' + duration;
-    screenTime.textContent = loading ? 'LOADING…' : time;
+    screenTime.textContent = loading ? 'LOADING…' : time + ' / ' + duration;
   }
 
   search.addEventListener('input', render);

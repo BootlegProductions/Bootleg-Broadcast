@@ -179,11 +179,11 @@ body.tv-powered-on #ambient-glow {
   position: fixed;
   z-index: 2;
 
-  width: 920px;
-
-  left: 50%;
-  bottom: -125px;
-
+  /* Fit the whole photographed cabinet inside the available browser viewport. */
+  width: var(--desktop-tv-width, min(62vw, calc((100dvh - 28px) * 1.09012), 920px));
+  left: auto;
+  right: var(--desktop-tv-right, clamp(12px, 5vw, 96px));
+  bottom: var(--desktop-tv-bottom, 14px);
   transform: none;
 }
 
@@ -1930,6 +1930,18 @@ body.mobile-scene .tv-halloween-candle {display:none!important;}
 .remote-extras summary:focus-visible {
   outline: 2px solid #b7ff9a;
   outline-offset: 2px;
+}
+
+/* Desktop and short laptop windows use the same fit-to-screen geometry.
+   Keep the CRT's original proportions and the actual button strip visible. */
+body:not(.mobile-scene) #tv-container {
+  position: fixed;
+  width: var(--desktop-tv-width, min(62vw, calc((100dvh - 28px) * 1.09012), 920px));
+  left: auto;
+  right: var(--desktop-tv-right, clamp(12px, 5vw, 96px));
+  top: auto;
+  bottom: var(--desktop-tv-bottom, 14px);
+  transform: none;
 }
 
 /* Preserve the smaller desktop remote. */
