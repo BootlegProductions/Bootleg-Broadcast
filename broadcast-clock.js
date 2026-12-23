@@ -61,6 +61,19 @@ function improveContinuity(items,channel,year,month,day,breaks){
    &&(!(p.seasonal_tags||[]).includes('christmas')||month===12)
    &&(p.holiday_events||[]).every(event=>event==='christmas'?month===12:eventsOn(year,month,day).includes(event))
    &&(!(p.seasonal_tags||[]).includes('thanksgiving')||eventsOn(year,month,day).includes('thanksgiving')));
+ // Keep the seasonal/day rotation for previews as well as full bonus shows.
+ // Programme-first filling still takes priority over all continuity clips.
+ const dailyEligible=p=>{
+  if(p.content_id?.startsWith('nick-uploader:')&&Number.isInteger(p.episode_number)){
+   const slot=(day-1+(month-1)*31)%26;
+   if((p.episode_number-1)%26!==slot)return false;
+  }
+  if(month===12&&(p.content_id?.startsWith('archive-holiday:')||p.content_id?.startsWith('archive-seasonal:'))&&![24,25,26].includes(day)){
+   const phase=Array.from(identity(p)).reduce((v,ch)=>(v*31+ch.charCodeAt(0))>>>0,7)%4;
+   if((day+phase)%4!==0)return false;
+  }
+  return true;
+ };
  const commercials=(station.adverts||[]).map((p,i)=>({...p,index:i})).filter(p=>
    p.duration_seconds>=3&&p.duration_seconds<=60&&!p.station_brand
    &&p.url&&!/\bident\b|\bbumper\b|back to the show|we.ll be back/i.test(p.title||'')
@@ -89,19 +102,7 @@ function improveContinuity(items,channel,year,month,day,breaks){
    let best=null,bestScore=Infinity;
    for(const p of programmes){
     if(alreadyUsed(p)||p.duration_seconds>capacity+.0001)continue;
-    // New uploader seasons progress through distinct episode numbers by date,
-    // instead of replaying the same starter episodes on consecutive days.
-    if(p.content_id?.startsWith('nick-uploader:')&&Number.isInteger(p.episode_number)){
-     const slot=(day-1+(month-1)*31)%26;
-     if((p.episode_number-1)%26!==slot)continue;
-    }
-    // Rotate newly discovered Christmas programmes instead of broadcasting the
-    // same one on consecutive December days. Let Christmas Eve-Day-Boxing Day
-    // offer the complete festive selection, but still only once per day.
-    if(month===12&&(p.content_id?.startsWith('archive-holiday:')||p.content_id?.startsWith('archive-seasonal:'))&&![24,25,26].includes(day)){
-     const phase=Array.from(identity(p)).reduce((v,c)=>(v*31+c.charCodeAt(0))>>>0,7)%4;
-     if((day+phase)%4!==0)continue;
-    }
+    if(!dailyEligible(p))continue;
     const score=capacity-p.duration_seconds+(showCounts.get(p.series_id||p.show)||0)*95;
     if(score<bestScore){best=p;bestScore=score;}
    }
@@ -118,7 +119,7 @@ function improveContinuity(items,channel,year,month,day,breaks){
   // An excerpt leaves the authored programme after the break on its original clock.
   if(stop-t>LIMIT){
    const remaining=stop-t;
-   const preview=programmes.filter(p=>p.duration_seconds>remaining&&!alreadyUsed(p))
+   const preview=programmes.filter(p=>dailyEligible(p)&&p.duration_seconds>remaining&&!alreadyUsed(p))
      .reduce((best,p)=>!best||p.duration_seconds<best.duration_seconds?p:best,null);
    if(preview){
     const end=round(stop-Math.min(60,remaining-LIMIT));

@@ -2,7 +2,7 @@
 
 ## 23 December 2026
 
-- Restored the previous programme-first continuity ordering and regular station-ident rotation after ident-first scheduling displaced full programmes in gaps; kept the verified Christmas hearth sources. Every December slot matches the previous programme-first clock.
+- Restored the previous programme-first continuity ordering and regular station-ident rotation after ident-first scheduling displaced full programmes in gaps; kept the verified Christmas hearth sources. Kept all 11,663 authored December programmes at their original times, with the seasonal preview rotation retained to avoid repeating the same short on consecutive days.
 - Replaced the failed-source ident-and-wait sequence with bounded, same-channel backup replays of already-aired programmes. The next scheduled show still starts at its original time; no backup repeats during the same failed slot.
 
 - Shifted the desktop CRT and aligned player a further 90px right at laptop resolution, without resizing; the outer rear can crop while the interactive front remains visible. Portrait and mobile layouts are unchanged.
