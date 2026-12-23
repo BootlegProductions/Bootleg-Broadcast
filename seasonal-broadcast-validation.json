@@ -8,167 +8,173 @@
       "day": 28,
       "airings": 0,
       "adverts": 0,
-      "hold_minutes": 181.81131666666738
+      "hold_minutes": 1.20391666666654
     },
     {
       "month": "october",
       "day": 29,
       "airings": 0,
       "adverts": 0,
-      "hold_minutes": 178.61566666666747
+      "hold_minutes": 1.521166666667098
     },
     {
       "month": "december",
       "day": 1,
       "airings": 10,
-      "adverts": 17,
-      "hold_minutes": 174.55938333333378
+      "adverts": 1,
+      "hold_minutes": 2.2466000000010813
     },
     {
       "month": "december",
       "day": 6,
-      "airings": 7,
-      "adverts": 18,
-      "hold_minutes": 181.93688333333392
+      "airings": 8,
+      "adverts": 6,
+      "hold_minutes": 2.2100333333333038
     },
     {
       "month": "december",
       "day": 12,
-      "airings": 6,
-      "adverts": 22,
-      "hold_minutes": 186.0345833333328
+      "airings": 7,
+      "adverts": 2,
+      "hold_minutes": 1.721600000001489
     },
     {
       "month": "december",
       "day": 24,
-      "airings": 16,
-      "adverts": 22,
-      "hold_minutes": 172.39898333333394
+      "airings": 19,
+      "adverts": 4,
+      "hold_minutes": 1.8295333333334833
     },
     {
       "month": "december",
       "day": 25,
-      "airings": 18,
-      "adverts": 24,
-      "hold_minutes": 177.42866666666637
+      "airings": 19,
+      "adverts": 6,
+      "hold_minutes": 1.8267999999998432
     }
   ],
-  "new_seasonal_airings": 57,
+  "new_seasonal_airings": 63,
   "non_december_airings": 0,
-  "christmas_ads_in_december": 103,
+  "christmas_ads_in_december": 19,
   "christmas_ads_in_october": 0,
-  "max_intermission_seconds": 124.30800000000454,
+  "max_intermission_seconds": 24.9800000000032,
   "longest_holds": [],
   "airings_by_channel": {
-    "Off-Licence TV": 22,
-    "Star Spangled TV": 11,
+    "Off-Licence TV": 25,
+    "Star Spangled TV": 12,
     "AAA": 14,
     "GirlyPop": 7,
-    "Dizzy": 2,
-    "What": 1
+    "Dizzy": 3,
+    "What": 2
   },
   "sample_airings": [
     {
       "day": 1,
       "channel": "Off-Licence TV",
-      "title": "Killinaskully Christmas Special 2 A Killinaskully Christmas Carol",
-      "at": 214
+      "title": "Killinaskully Christmas Special 4 the last round",
+      "at": 213
     },
     {
       "day": 1,
       "channel": "Off-Licence TV",
       "title": "Dave Allen Live On New Years Eve 1986",
-      "at": 942
+      "at": 941
+    },
+    {
+      "day": 1,
+      "channel": "Off-Licence TV",
+      "title": "Sorry! Winter's Tales (1988) — S07E05 — Sorry! Winter's Tales (1988) S07E05",
+      "at": 991
     },
     {
       "day": 1,
       "channel": "Off-Licence TV",
       "title": "Family — S05E14 — Family S05E14 Glad Tidings We Bring",
-      "at": 1331
+      "at": 1330
     },
     {
       "day": 1,
       "channel": "Off-Licence TV",
       "title": "Dave Allen Christmas 1979",
-      "at": 1380
+      "at": 1379
     },
     {
       "day": 1,
       "channel": "Star Spangled TV",
       "title": "St Elsewhere — S06E11 — St Elsewhere S6e011 A Coupla White Dummies Sitting Around Talking (santa christmas)",
-      "at": 926
+      "at": 925
     },
     {
       "day": 1,
       "channel": "Star Spangled TV",
       "title": "MelPl season 03x15 Holiday On Ice Christmas",
-      "at": 974
-    },
-    {
-      "day": 1,
-      "channel": "Star Spangled TV",
-      "title": "The Bernie Mac Show — S01E07 — The Bernie Mac Show Season 1 Episode 7 A Christmas Story",
-      "at": 1403
-    },
-    {
-      "day": 1,
-      "channel": "AAA",
-      "title": "Rab C Nesbitt More",
-      "at": 937
+      "at": 973
     },
     {
       "day": 1,
       "channel": "AAA",
       "title": "Smack The Pony Christmas Special 1",
-      "at": 986
+      "at": 626
+    },
+    {
+      "day": 1,
+      "channel": "AAA",
+      "title": "Rab C Nesbitt More",
+      "at": 936
     },
     {
       "day": 1,
       "channel": "AAA",
       "title": "Rab C Nesbitt Christmas Special 2008",
-      "at": 1157
+      "at": 1156
     },
     {
       "day": 6,
       "channel": "Off-Licence TV",
       "title": "DesmondsChristmasSpecial1994",
-      "at": 896
+      "at": 895
     },
     {
       "day": 6,
       "channel": "Off-Licence TV",
       "title": "Hale And Pace Christmas Extravaganda (1986) S1Ep0 — S01E00 — Hale And Pace Christmas Extravaganda (1986) S1Ep0",
-      "at": 946
+      "at": 945
     },
     {
       "day": 6,
       "channel": "Off-Licence TV",
       "title": "Happy Ever After Christmas (1978) — S03E10 — Happy Ever After Christmas (1978) S3E10",
-      "at": 1229
+      "at": 1228
     },
     {
       "day": 6,
       "channel": "Off-Licence TV",
       "title": "Family — S05E15 — Family S05E15 And ill Cry If I Want To",
-      "at": 1320
+      "at": 1319
     },
     {
       "day": 6,
       "channel": "Star Spangled TV",
       "title": "Phoenix (ABC, 1992) — S01E02 — Phoenix (ABC, 1992) S01E02 Christmas in July",
-      "at": 944
+      "at": 943
     },
     {
       "day": 6,
       "channel": "AAA",
       "title": "Men Behaving Badly — S06E07 — Men Behaving Badly S06E07 Jingle Balls",
-      "at": 918
+      "at": 917
     },
     {
       "day": 6,
       "channel": "AAA",
       "title": "Till Death Us Do Part — S04E07 — Till Death Us Do Part S4E07 Christmas Special 1972",
-      "at": 963
+      "at": 961
+    },
+    {
+      "day": 6,
+      "channel": "GirlyPop",
+      "title": "sweet valley high — S02E15 — sweet valley high season 02 episode 15 christmas",
+      "at": 1301
     },
     {
       "day": 12,
@@ -180,37 +186,31 @@
       "day": 12,
       "channel": "Off-Licence TV",
       "title": "Carry on Christmas Carry on Stuffing (1972)",
-      "at": 921
+      "at": 919
     },
     {
       "day": 12,
       "channel": "Off-Licence TV",
-      "title": "BallykissangelAsHappyAsATurkeyOn1997S03e01 — S03E01 — BallykissangelAsHappyAsATurkeyOn1997S03e01",
-      "at": 970
+      "title": "Carry On Christmas (1969)",
+      "at": 969
     },
     {
       "day": 12,
       "channel": "Star Spangled TV",
       "title": "m@gnum p ! — S01E04 — m@gnum p ! season 01 episode 04 christmas ep",
-      "at": 941
+      "at": 940
     },
     {
       "day": 12,
       "channel": "AAA",
       "title": "Rab C Nesbitt home",
-      "at": 947
+      "at": 946
     },
     {
       "day": 12,
       "channel": "GirlyPop",
       "title": "French Fields — S02E07 — French Fields 2x07 Noel Noel",
-      "at": 1257
-    },
-    {
-      "day": 24,
-      "channel": "Off-Licence TV",
-      "title": "DesmondsChristmasSpecial1994",
-      "at": 896
+      "at": 1256
     }
   ]
 }
