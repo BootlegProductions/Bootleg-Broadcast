@@ -33,6 +33,9 @@ globalThis.BOOTLEG_SHELF_MOVIES = [
     "url": "https://archive.org/download/Sita_Sings_the_Blues/Sita_Sings_the_Blues_480p_2150kbps.mp4",
     "source_page": "https://www.sitasingstheblues.com/watch.html",
     "rights": "CC0 dedication by Nina Paley · creator-authorized download",
+    "cover": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Sita_STB_Poster.jpg",
+    "cover_source": "https://commons.wikimedia.org/wiki/File:Sita_STB_Poster.jpg",
+    "cover_credit": "Artwork: Nina Paley · CC BY-SA 3.0 (poster, 2008)",
     "case_style": "rental"
   }
 ];

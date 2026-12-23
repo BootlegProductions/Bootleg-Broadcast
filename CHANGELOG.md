@@ -1,8 +1,13 @@
 # Bootleg Broadcast changelog
 
-## 22 December 2026
+## 23 December 2026
 
 - Shifted the desktop CRT and aligned player a further 90px right at laptop resolution, without resizing; the outer rear can crop while the interactive front remains visible. Portrait and mobile layouts are unchanged.
+- Added a separate TV/AV remote control, corrected keyboard Enter activation for the photographed controls, and kept return-to-live from both tape completion and channel selection.
+- Indexed 328 existing film titles and editions from the source library and seasonal overrides in the searchable five-spine shelf, alongside the three reviewed playable films. No additional video URLs were introduced by the index.
+- Added a local DVD-file menu with chapter and extra selection, unavailable feature states, and a local sleeve crop tool for full-wrap scans.
+
+## 22 December 2026
 
 - Shifted the desktop CRT and its video player closer to the right edge, keeping the complete television visible and leaving its proportions and physical controls unchanged.
 

@@ -5,6 +5,7 @@ const html = new Map();
 class FakeElement {
     constructor(tag) { this.tagName=tag; this.children=[]; this.className=''; this.textContent=''; this.attrs={}; this.events={}; this.value=''; this.hidden=false; this.classList={add:()=>{},remove:()=>{},toggle:()=>{}}; }
     append(...nodes){ this.children.push(...nodes); }
+    after(...nodes){ this.afterNodes=nodes; }
     replaceChildren(){ this.children=[]; }
     setAttribute(k,v){ this.attrs[k]=v; }
     addEventListener(k,v){ this.events[k]=v; }
@@ -40,7 +41,9 @@ const context = {
 };
 vm.createContext(context);
 vm.runInContext(readFileSync(new URL('../movie-shelf-catalogue.js',import.meta.url),'utf8'),context);
-vm.runInContext(readFileSync(new URL('../movie-shelf.js',import.meta.url),'utf8'),context);
+for (const script of ['movie-disc-menu.js','movie-sleeve-editor.js','movie-shelf.js']) {
+  vm.runInContext(readFileSync(new URL('../'+script,import.meta.url),'utf8'),context);
+}
 const cabinet=el('stage').children[0], dialog=body.children[0];
 assert.equal(context.BOOTLEG_SHELF_MOVIES.length, 3);
 cabinet.children[2].children[0].click();

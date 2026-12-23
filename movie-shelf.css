@@ -429,3 +429,142 @@ body.movie-tape-loaded #player { object-fit: contain; margin: 0; }
   .movie-shelf[open], .vcr-slot.inserting .vcr-tape { animation: none; }
   .shelf-case, .shelf-case::after { transition: none; }
 }
+
+/* The extra AV control lives on the remote, never over the TV artwork. */
+#video-input-button {
+  width: 100%;
+  margin: 0 0 6px;
+  color: #f0ddb8;
+}
+
+/* DVD cases and the interactive disc-file menu. */
+.shelf-case.dvd {
+  background: linear-gradient(90deg, #171718, #414145 22%, #1d1d20);
+  border-left-color: #09090a;
+  color: #f4e9d2;
+}
+.shelf-toolbar { flex-wrap: wrap; }
+.shelf-search { flex-basis: 108px; }
+.movie-shelf.show-disc-menu .shelf-toolbar,
+.movie-shelf.show-disc-menu .shelf-subheading,
+.movie-shelf.show-disc-menu .shelf-caption,
+.movie-shelf.show-disc-menu .shelf-rail,
+.movie-shelf.show-disc-menu .shelf-nav,
+.movie-shelf.show-disc-menu .shelf-credits {
+  display: none;
+}
+.disc-menu[hidden] { display: none; }
+.disc-menu {
+  position: relative;
+  isolation: isolate;
+  min-height: 240px;
+  padding: 18px 14px;
+  overflow: hidden;
+  background: #181512;
+  border: 2px solid #0c0a09;
+  box-shadow: inset 0 0 32px #000a;
+}
+.disc-menu-art {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: .62;
+}
+.disc-menu-content {
+  max-width: 100%;
+  width: max-content;
+  color: #f4e6cf;
+  background: #171319cc;
+  padding: 13px;
+}
+.disc-title {
+  margin: 0 0 4px;
+  font: bold 24px/1.05 Georgia, serif;
+  overflow-wrap: anywhere;
+}
+.disc-menu-note { margin: 8px 0 12px; font-size: 10px; }
+.disc-menu-options { display: grid; gap: 6px; }
+.disc-menu-button, .disc-menu-details summary {
+  display: block;
+  text-align: left;
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #c8ab77;
+  background: #3d2c18;
+  color: #fff4cf;
+  cursor: pointer;
+  font: bold 11px/1.35 "Courier New", monospace;
+}
+.disc-menu-button:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+.disc-menu-details[open] summary { margin-bottom: 5px; }
+.disc-menu-details .disc-menu-button { margin: 3px 0; }
+.disc-menu-button:focus-visible, .disc-menu-details summary:focus-visible {
+  outline: 2px solid #fff19f;
+  outline-offset: 2px;
+}
+
+/* Optional local scan crops and unobtrusive editor, below the five-case rail. */
+.shelf-case .custom-spine-image {
+  position: absolute;
+  inset: 2px;
+  width: calc(100% - 4px);
+  height: calc(100% - 4px);
+  object-fit: fill;
+  border-radius: 1px;
+}
+.shelf-case.custom-spine .case-photo { visibility: hidden; }
+.shelf-case.rental .case-photo { object-fit: contain; filter: none; }
+.shelf-sleeve-editor {
+  margin-top: 10px;
+  color: #ead1ac;
+  font: 11px/1.4 "Courier New", monospace;
+}
+.shelf-sleeve-editor summary { cursor: pointer; }
+.shelf-sleeve-editor select, .shelf-sleeve-editor input[type="file"] {
+  display: block;
+  width: 100%;
+  margin: 7px 0;
+}
+.sleeve-preview {
+  display: block;
+  width: 42px;
+  height: 225px;
+  margin: 12px auto;
+  background: #25170e;
+  border: 2px solid #d7b784;
+}
+.sleeve-crop-controls { display: grid; gap: 6px; }
+.sleeve-crop-controls label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.sleeve-crop-controls input { width: 54%; }
+.sleeve-actions { display: flex; gap: 8px; margin: 9px 0; }
+.movie-shelf.show-disc-menu .shelf-sleeve-editor { display: none; }
+
+/* Varied plain-paper rental spines when no matching cover is available. */
+.shelf-case.copy.kraft {
+  background: repeating-linear-gradient(-4deg, #cfb68a 0 3px, #c3a477 3px 5px);
+}
+.shelf-case.copy.grey {
+  background: repeating-linear-gradient(2deg, #c1c0b5 0 2px, #a9aaa3 2px 3px, #d4d1c4 3px 8px);
+}
+.shelf-case.copy.white {
+  background: repeating-linear-gradient(0deg, #e3dfd0 0 4px, #d1cec2 4px 5px);
+}
+.shelf-case.copy.black {
+  background: repeating-linear-gradient(90deg, #3d3933 0 4px, #24221e 4px 6px);
+  color: #f5ecd4;
+}
+.catalogue-detail, .shelf-message .case-credit {
+  display: block;
+  margin: 4px 0;
+}
+.shelf-message .shelf-local { margin-top: 5px; }
