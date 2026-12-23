@@ -2,6 +2,9 @@
 
 ## 23 December 2026
 
+- Restored the previous programme-first continuity ordering and regular station-ident rotation after ident-first scheduling displaced full programmes in gaps; kept the verified Christmas hearth sources. Every December slot matches the previous programme-first clock.
+- Replaced the failed-source ident-and-wait sequence with bounded, same-channel backup replays of already-aired programmes. The next scheduled show still starts at its original time; no backup repeats during the same failed slot.
+
 - Shifted the desktop CRT and aligned player a further 90px right at laptop resolution, without resizing; the outer rear can crop while the interactive front remains visible. Portrait and mobile layouts are unchanged.
 - Added a separate TV/AV remote control, corrected keyboard Enter activation for the photographed controls, and kept return-to-live from both tape completion and channel selection.
 - Linked the searchable five-spine film shelf directly to 327 existing film titles/editions plus three existing reviewed films. Selections use existing sources and recorded alternates, not an upload form; held commentary remains excluded.

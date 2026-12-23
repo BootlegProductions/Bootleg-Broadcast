@@ -25,14 +25,13 @@ function contentKey(p){
    No playlists contain compilations; seasonal clips stay in their months.
    This changes which ident plays, not how often an ident is scheduled. */
 function stationIdent(station,channel,year,month,day,atSeconds){
- // Keep the creator's own ident in regular rotation while allowing the
- // curated, season-appropriate short pool to appear on alternate hours.
- const own=station.ident;
- const pool=(root.BOOTLEG_IDENT_POOLS?.channels?.[channel]||[])
-   .filter(p=>p?.url&&p.duration_seconds>=3&&p.duration_seconds<=35&&(!Array.isArray(p.months)||p.months.includes(month)));
+ const pool=root.BOOTLEG_IDENT_POOLS?.channels?.[channel]||[];
+ const available=[station.ident,...pool.filter(p=>!Array.isArray(p.months)||p.months.includes(month))]
+   .filter(p=>p&&p.duration_seconds>=3&&p.duration_seconds<=35&&p.url);
+ if(!available.length)return station.ident;
  const hour=Math.floor(atSeconds/3600);
- if(own?.url&&own.duration_seconds>=3&&own.duration_seconds<=35&&(!pool.length||(hour+day)%3!==0))return own;
- return pool[(year*17+month*13+day*7+hour)%pool.length]||own;
+ const rotation=(year*17+month*13+day*7+hour)%available.length;
+ return available[rotation];
 }
 
 // Match the authored classics block, including its named seasonal shorts.
@@ -62,23 +61,6 @@ function improveContinuity(items,channel,year,month,day,breaks){
    &&(!(p.seasonal_tags||[]).includes('christmas')||month===12)
    &&(p.holiday_events||[]).every(event=>event==='christmas'?month===12:eventsOn(year,month,day).includes(event))
    &&(!(p.seasonal_tags||[]).includes('thanksgiving')||eventsOn(year,month,day).includes('thanksgiving')));
- // Apply daily rotation before both full bonus programmes and previews.
- const dailyBonus=bonus.filter(p=>{
-  // New uploader seasons progress through distinct episode numbers by date,
-  // instead of replaying the same starter episodes on consecutive days.
-  if(p.content_id?.startsWith('nick-uploader:')&&Number.isInteger(p.episode_number)){
-   const slot=(day-1+(month-1)*31)%26;
-   if((p.episode_number-1)%26!==slot)return false;
-  }
-  // Rotate newly discovered Christmas programmes instead of broadcasting the
-  // same one on consecutive December days. Let Christmas Eve-Day-Boxing Day
-  // offer the complete festive selection, but still only once per day.
-  if(month===12&&(p.content_id?.startsWith('archive-holiday:')||p.content_id?.startsWith('archive-seasonal:'))&&![24,25,26].includes(day)){
-   const phase=Array.from(identity(p)).reduce((v,c)=>(v*31+c.charCodeAt(0))>>>0,7)%4;
-   if((day+phase)%4!==0)return false;
-  }
-  return true;
- });
  const commercials=(station.adverts||[]).map((p,i)=>({...p,index:i})).filter(p=>
    p.duration_seconds>=3&&p.duration_seconds<=60&&!p.station_brand
    &&p.url&&!/\bident\b|\bbumper\b|back to the show|we.ll be back/i.test(p.title||'')
@@ -90,7 +72,7 @@ function improveContinuity(items,channel,year,month,day,breaks){
  const dayStart=classicMorning?wall(year,month,day):0;
  const classicStart=classicMorning?(wall(year,month,day,8)-dayStart)/1000:0;
  const classicEnd=classicMorning?(wall(year,month,day,12)-dayStart)/1000:0;
- const classicBonus=classicMorning?dailyBonus.filter(classicMorningProgramme):null;
+ const classicBonus=classicMorning?bonus.filter(classicMorningProgramme):null;
  const out=[];
  for(const old of items){
   if(old.type!=='Break'){out.push(old);continue;}
@@ -99,44 +81,27 @@ function improveContinuity(items,channel,year,month,day,breaks){
   if(stop<=t)continue;
   // Protect the UK morning even on daylight-saving dates. Keep this entire
   // authored break classic if it touches the window, without moving its end.
-  const programmes=classicMorning&&t<classicEnd&&stop>classicStart?classicBonus:dailyBonus;
-  // Give the original station ident and short adverts a chance before bonus programmes.
-  const limit=Math.min(stop-t,stop-t>LIMIT?75:LIMIT);
-  const indices=[],seen=new Set();
-  let filled=0;
-  const identDuration=Number(stationIdent(station,channel,year,month,day,t)?.duration_seconds)||0;
-  if(identDuration>0&&identDuration<=limit+.001&&t-lastIdent>=IDENT_GAP){
-   indices.push(-1);filled=identDuration;lastIdent=t;
-  }
-  while(commercials.length&&limit-filled>=3){
-   let selected=null;
-   for(let pass=0;pass<2&&!selected;pass++){
-    for(let k=0;k<commercials.length;k++){
-     const p=commercials[(cursor+k)%commercials.length];
-     if(seen.has(p.url)||p.duration_seconds>limit-filled+.0001)continue;
-     if(pass===0&&t+filled-(adLast.get(p.index)??-Infinity)<1800)continue;
-     selected={p,advance:k+1};break;
-    }
-   }
-   if(!selected)break;
-   indices.push(selected.p.index);
-   filled=Math.min(limit,round(filled+selected.p.duration_seconds));
-   seen.add(selected.p.url);
-   adLast.set(selected.p.index,t+filled);
-   cursor=(cursor+selected.advance)%commercials.length;
-  }
-  if(indices.length){
-   const end=round(Math.min(stop,t+filled));
-   out.push({...old,break_sequence:indices,broadcast_start_seconds:round(t),broadcast_end_seconds:end});
-   t=end;
-  }
-  // Fill the remaining gap with complete measured shows. Avoid airing the same source twice
+  const programmes=classicMorning&&t<classicEnd&&stop>classicStart?classicBonus:bonus;
+  // Fill with complete measured shows first. Avoid airing the same source twice
   // within a channel-day, including any programme already scheduled later.
   while(stop-t>=140){
    const capacity=stop-t;
    let best=null,bestScore=Infinity;
    for(const p of programmes){
     if(alreadyUsed(p)||p.duration_seconds>capacity+.0001)continue;
+    // New uploader seasons progress through distinct episode numbers by date,
+    // instead of replaying the same starter episodes on consecutive days.
+    if(p.content_id?.startsWith('nick-uploader:')&&Number.isInteger(p.episode_number)){
+     const slot=(day-1+(month-1)*31)%26;
+     if((p.episode_number-1)%26!==slot)continue;
+    }
+    // Rotate newly discovered Christmas programmes instead of broadcasting the
+    // same one on consecutive December days. Let Christmas Eve-Day-Boxing Day
+    // offer the complete festive selection, but still only once per day.
+    if(month===12&&(p.content_id?.startsWith('archive-holiday:')||p.content_id?.startsWith('archive-seasonal:'))&&![24,25,26].includes(day)){
+     const phase=Array.from(identity(p)).reduce((v,c)=>(v*31+c.charCodeAt(0))>>>0,7)%4;
+     if((day+phase)%4!==0)continue;
+    }
     const score=capacity-p.duration_seconds+(showCounts.get(p.series_id||p.show)||0)*95;
     if(score<bestScore){best=p;bestScore=score;}
    }
@@ -162,6 +127,41 @@ function improveContinuity(items,channel,year,month,day,breaks){
     recordUsed(preview);
     t=end;
    }
+  }
+  const limit=Math.min(LIMIT,stop-t);
+  const indices=[],seen=new Set();
+  let filled=0;
+  const identDuration=Number(stationIdent(station,channel,year,month,day,t)?.duration_seconds)||0;
+  if(identDuration>0&&identDuration<=limit&&t-lastIdent>=IDENT_GAP){
+   indices.push(-1);filled=identDuration;lastIdent=t;
+  }
+  while(commercials.length&&limit-filled>=3){
+   let selected=null;
+   for(let pass=0;pass<2&&!selected;pass++){
+    for(let k=0;k<commercials.length;k++){
+     const p=commercials[(cursor+k)%commercials.length];
+     if(seen.has(p.url)||p.duration_seconds>limit-filled+.0001)continue;
+     if(pass===0&&t+filled-(adLast.get(p.index)??-Infinity)<1800)continue;
+     selected={p,advance:k+1};break;
+    }
+   }
+   if(!selected&&limit===stop-t){
+    // The next programme takes over on time, even if the final clip runs longer.
+    const p=commercials.filter(p=>!seen.has(p.url)&&p.duration_seconds>limit-filled)
+      .reduce((best,p)=>!best||p.duration_seconds<best.duration_seconds?p:best,null);
+    if(p)selected={p,advance:commercials.indexOf(p)-cursor+1+commercials.length};
+   }
+   if(!selected)break;
+   indices.push(selected.p.index);
+   filled=Math.min(limit,round(filled+selected.p.duration_seconds));
+   seen.add(selected.p.url);
+   adLast.set(selected.p.index,t+filled);
+   cursor=(cursor+selected.advance)%commercials.length;
+  }
+  if(indices.length){
+   const end=round(Math.min(stop,t+filled));
+   out.push({...old,break_sequence:indices,broadcast_start_seconds:round(t),broadcast_end_seconds:end});
+   t=end;
   }
   if(stop-t>.0001){
    out.push({type:'Filler',show:channel,title:channel+' — Next programme shortly',

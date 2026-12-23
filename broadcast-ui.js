@@ -5,7 +5,7 @@ const Broadcast=(()=>{
  // Playback interruptions are temporary, not proof that an Archive file is dead.
  // Keep diagnostic reports, but never preload historical reports as a blacklist.
  const failed=new Map(),repairs=new Map(),queued=new Map();
- const triedGapSources=new Set();
+ const triedGapSources=new Set(),recentGood=new Map();
  const FAILURE_COOLDOWN_MS=45000;
  // Local HTTP previews and older browsers may not expose randomUUID.
  const clientId=()=>globalThis.crypto?.randomUUID?.()||'device-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
@@ -100,26 +100,60 @@ const Broadcast=(()=>{
   return slotSeconds>0?(p.mediaEnd-p.mediaStart)/slotSeconds:1;
  }
  function seek(){if(mode==='live'){const pos=livePosition();let offset=gapMedia ? Math.max(0,(viewingTime()-gapMedia.start)/1000) : pos?.offset||0;if(item()?.loop&&Number.isFinite(player.duration)&&player.duration>0)offset%=player.duration;return offset*playbackRate(item())+(item()?.mediaStart||0);}return player.currentTime||pendingSeek||item()?.mediaStart||0;}
- function fillGap(message){
-  if(mode!=='live'){returnLive();return;}
+ // A backup replay must never occupy or move the next scheduled slot.
+ function canReplay(programme) {
+  return programme && ['Episode','Special','Movie'].includes(programme.type) &&
+   programme.url && !programme.presentation && !programme.broadcast_held &&
+   !programme.loop && !programme.mediaEnd &&
+   programme.editorial_kind !== 'continuity-preview' &&
+   Number(programme.duration_seconds) > 0;
+ }
+ function notePlaying() {
+  if(mode!=='live'||holding||gapMedia)return;
+  const p=item(),channel=getCurrentChannelData()?.name;
+  if(!channel||!canReplay(p))return;
+  const url=activeUrl(sources(p));
+  if(url)recentGood.set(channel,{...p,url,alternates:[]});
+ }
+ function fillGap(message) {
+  if(mode!=='live'){
+   const title=item()?.title;
+   returnLive();
+   showStatus('TAPE UNAVAILABLE · '+(title||'RETURNING TO LIVE'),2800);
+   return;
+  }
   const c=getCurrentChannelData(),original=c?.playlist?.[currentIndex],now=viewingTime();
   if(!original||now>=original.end){sync();return;}
-  // A failed feed must not start another scheduled show early and then cut
-  // it off at the boundary. Play this station's ident once, then wait.
-  const ident=breaks.channels?.[c.name]?.ident;
-  if(ident){
-   const urls=sources(ident);
-   const index=urls.findIndex(url=>!blocked(url)&&!triedGapSources.has(url)&&url!==original.url);
-   if(index>=0){
+  const remaining=(original.end-now)/1000;
+  if(remaining<12){presentation('NEXT PROGRAMME STARTS SHORTLY');return;}
+  // Prefer a known good source from this visit, then a complete already-aired
+  // programme from this same channel. Never pull the following show forward.
+  const known=recentGood.get(c.name);
+  const previous=c.playlist.slice(0,currentIndex).filter(p=>canReplay(p)&&p.end<=original.start).reverse();
+  const fits=previous.filter(p=>p.duration_seconds<=remaining);
+  const candidates=[
+   ...(known&&known.end<=original.start?[known]:[]),
+   ...fits,
+   ...previous
+  ];
+  const reserved=new Set(sources(original));
+  if(triedGapSources.size<4){
+   for(const backup of candidates){
+    const urls=sources(backup);
+    const index=urls.findIndex(url=>!reserved.has(url)&&!blocked(url)&&!triedGapSources.has(url));
+    if(index<0)continue;
     triedGapSources.add(urls[index]);
-    gapMedia={...ident,start:now,end:original.end,slot_id:original.slot_id,loop:false};
+    gapMedia={...backup,title:backup.title+' · Backup',start:now,
+      end:original.end,slot_id:original.slot_id,loop:false,mediaStart:0};
     resetPlayer();clearCard();sourceRetry=0;stalledAttempts=0;
     loadItemSource(gapMedia,index,0);
-    if(message)showStatus(message,2000);
+    showStatus('BACKUP PROGRAMME · LIVE SCHEDULE UNCHANGED',2500);
     updateRemote();return;
    }
   }
-  presentation('RETUNING · NEXT SCHEDULED PROGRAMME TO FOLLOW');
+  // No playable backup remains for this slot. Do not replay an ident in a loop
+  // or pretend a dead source is a normal scheduled programme.
+  presentation('SIGNAL UNAVAILABLE · NEXT SCHEDULED PROGRAMME TO FOLLOW');
  }
 
  function updateIntermission(){
@@ -200,7 +234,7 @@ const Broadcast=(()=>{
   if(mode==='live'&&!previewDate&&MONTHS[p.month-1]!==currentMonth){syncing=true;selectSchedule(MONTHS[p.month-1],null).finally(()=>syncing=false);return;}
   const pos=livePosition();if(!pos)return;
   if(mode==='live'&&(pos.item.slot_id!==slotKey||force)){resetPlayer();load();}
-  else if(mode==='live'&&poweredOn&&!holding&&!player.paused&&!player.seeking&&player.readyState>=3&&performance.now()-lastDriftCheck>12000){lastDriftCheck=performance.now();const target=seek();if(target>=player.duration-0.3&&!item()?.loop){if(gapMedia||NON_PROGRAMME.has(item()?.type))presentation('Next programme starts shortly');else fillGap();}else if(Math.abs(player.currentTime-target)>4&&Number.isFinite(player.duration))try{player.currentTime=Math.min(target,player.duration-0.1);}catch{}}
+  else if(mode==='live'&&poweredOn&&!holding&&!player.paused&&!player.seeking&&player.readyState>=3&&performance.now()-lastDriftCheck>12000){lastDriftCheck=performance.now();const target=seek();if(target>=player.duration-0.3&&!item()?.loop){if(gapMedia)fillGap('BACKUP PROGRAMME ENDED');else if(NON_PROGRAMME.has(item()?.type))presentation('Next programme starts shortly');else fillGap();}else if(Math.abs(player.currentTime-target)>4&&Number.isFinite(player.duration))try{player.currentTime=Math.min(target,player.duration-0.1);}catch{}}
   if(holding)updateIntermission();
  }
  let lastDriftCheck=0;
@@ -216,5 +250,5 @@ const Broadcast=(()=>{
   }
 currentMonth=MONTHS[BootlegClock.parts(now()).month-1];setInterval(sync,1000);setInterval(clock,300000);setInterval(health,60000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){clock().then(()=>sync());health();}});}
  async function deepLink(){const url=new URLSearchParams(location.search).get('watch');if(!url)return;try{const data=await fetchJson('source-library.json?v=0370');const p=data.programmes.find(p=>p.url===url);if(p){chooseItem(p);history.replaceState(null,'',location.pathname);}}catch{showStatus('SELECTED PROGRAMME UNAVAILABLE',3000);}}
- return {boot,now,day,item,sources,seek,playbackRate,load,play,returnLive,choose,chooseItem,skip,restart,alternate,retry,recover,ended,pause,sync,remote,mini,guide,deepLink,mode:()=>mode,holding:()=>holding,fillGap,presentation};
+ return {boot,now,day,item,sources,seek,playbackRate,notePlaying,backup:()=>Boolean(gapMedia),load,play,returnLive,choose,chooseItem,skip,restart,alternate,retry,recover,ended,pause,sync,remote,mini,guide,deepLink,mode:()=>mode,holding:()=>holding,fillGap,presentation};
 })();

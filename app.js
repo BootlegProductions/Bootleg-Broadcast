@@ -32,7 +32,7 @@ function getTodaySchedule(){return Broadcast.day()||getRotationDay();}
 function getCurrentChannelData(){return getTodaySchedule()?.channels?.[currentChannel]||null;}
 function getCurrentItem(){return Broadcast.item();}
 function memoryKey(){return `${previewDate?'preview':'calendar'}:${currentMonth}:${getTodaySchedule()?.date||previewDate||ukParts().day}:${getCurrentChannelData()?.name||currentChannel}`;}
-function setMemoryForCurrentItem(time=player.currentTime||0){if(Broadcast.mode()!=='live')return;const item=getCurrentItem();if(!item)return;channelMemory[memoryKey()]={episodeIndex:currentIndex,time,url:item.url};const keys=Object.keys(channelMemory);keys.slice(0,Math.max(0,keys.length-100)).forEach(k=>delete channelMemory[k]);persistSettings();}
+function setMemoryForCurrentItem(time=player.currentTime||0){if(Broadcast.mode()!=='live'||Broadcast.backup?.())return;const item=getCurrentItem();if(!item)return;channelMemory[memoryKey()]={episodeIndex:currentIndex,time,url:item.url};const keys=Object.keys(channelMemory);keys.slice(0,Math.max(0,keys.length-100)).forEach(k=>delete channelMemory[k]);persistSettings();}
 function saveChannelState(){setMemoryForCurrentItem();}
 function getItemSources(item){return Broadcast.sources(item);}
 function updateChannelBug(name){const logo=logos[name];$('channelBug').style.display=poweredOn&&logo?'block':'none';if(logo)$('channelBug').src=`assets/channel logos/${logo}`;}
@@ -53,7 +53,7 @@ function cancelRecovery() {
   clearSourceTimeout();
 }
 function resetPlayer(){++tuningGeneration;cancelRecovery();player.onloadedmetadata=null;player.onseeked=null;hasPlayedSource=false;player.pause();player.removeAttribute('src');player.load();}
-function armSourceTimeout(delay = 35000) {
+function armSourceTimeout(delay = Broadcast.backup?.() ? 12000 : 35000) {
   if (sourceTimer !== undefined || !poweredOn || Broadcast.holding()) return;
   const generation = tuningGeneration;
   sourceTimer = setTimeout(() => {
@@ -256,7 +256,7 @@ $('guide-today').addEventListener('click',async()=>{await selectSchedule(MONTHS[
 $('source-button').addEventListener('click',()=>{if(!tryNextAlternateSource(true)){Broadcast.retry();showStatus('RETRYING CURRENT SOURCE…',1800);}});
 player.addEventListener('ended',()=>Broadcast.ended());
 player.addEventListener('error',()=>{if(player.error&&player.getAttribute('src')&&!Broadcast.holding())recoverSource('PROGRAMME UNAVAILABLE');});
-player.addEventListener('playing',()=>{hasPlayedSource=true;cancelRecovery();consecutiveFailures=0;stalledAttempts=0;hideStatus();updateRemote();});
+player.addEventListener('playing',()=>{hasPlayedSource=true;Broadcast.notePlaying?.();cancelRecovery();consecutiveFailures=0;stalledAttempts=0;hideStatus();updateRemote();});
 player.addEventListener('pause',updateRemote);
 function showBuffering() {
   if (!poweredOn || Broadcast.holding() || !hasPlayedSource ||
