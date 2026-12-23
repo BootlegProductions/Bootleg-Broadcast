@@ -2,6 +2,8 @@
 
 ## 22 December 2026
 
+- Shifted the desktop CRT and aligned player a further 90px right at laptop resolution, without resizing; the outer rear can crop while the interactive front remains visible. Portrait and mobile layouts are unchanged.
+
 - Shifted the desktop CRT and its video player closer to the right edge, keeping the complete television visible and leaving its proportions and physical controls unchanged.
 
 - Integrated Oliver’s updated regular and Christmas desktop rooms. The floating wall shelf opens the existing VHS selector; the tape slot and eject target align with the VCR in the artwork. Portrait and October rooms are unchanged. Added optional silent animated desktop lighting from Oliver’s supplied videos, with still-image fallback and reduced-motion support.
