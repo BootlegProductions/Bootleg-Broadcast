@@ -27,7 +27,7 @@
     {
       "month": "december",
       "day": 6,
-      "airings": 8,
+      "airings": 9,
       "adverts": 6,
       "hold_minutes": 2.2100333333333038
     },
@@ -53,7 +53,7 @@
       "hold_minutes": 1.8267999999998432
     }
   ],
-  "new_seasonal_airings": 63,
+  "new_seasonal_airings": 64,
   "non_december_airings": 0,
   "christmas_ads_in_december": 19,
   "christmas_ads_in_october": 0,
@@ -64,8 +64,8 @@
     "Star Spangled TV": 12,
     "AAA": 14,
     "GirlyPop": 7,
-    "Dizzy": 3,
-    "What": 2
+    "What": 3,
+    "Dizzy": 3
   },
   "sample_airings": [
     {
@@ -177,6 +177,12 @@
       "at": 1301
     },
     {
+      "day": 6,
+      "channel": "What",
+      "title": "charmed 2018 — S01E09 — charmed 2018 s01e09 christmas — Preview",
+      "at": 1253
+    },
+    {
       "day": 12,
       "channel": "Off-Licence TV",
       "title": "All Star Comedy Carnival 1973",
@@ -205,12 +211,6 @@
       "channel": "AAA",
       "title": "Rab C Nesbitt home",
       "at": 946
-    },
-    {
-      "day": 12,
-      "channel": "GirlyPop",
-      "title": "French Fields — S02E07 — French Fields 2x07 Noel Noel",
-      "at": 1256
     }
   ]
 }
