@@ -253,7 +253,7 @@ body.movie-tape-loaded #player { object-fit: contain; margin: 0; }
   cursor: pointer;
   padding: 0 5px;
 }
-.shelf-subheading, .shelf-caption, .shelf-message {
+.shelf-subheading, .shelf-message {
   font-size: 11px;
   color: #ead1ac;
   margin: 7px 0;
@@ -275,7 +275,7 @@ body.movie-tape-loaded #player { object-fit: contain; margin: 0; }
   font-size: 12px;
   padding: 6px 8px;
 }
-.shelf-local, .shelf-step {
+.shelf-step {
   border: 1px solid #ae895e;
   background: linear-gradient(#684829, #3c291a);
   color: #ffedca;
@@ -401,7 +401,6 @@ body.movie-tape-loaded #player { object-fit: contain; margin: 0; }
   box-shadow: 1px 2px 2px #0006;
 }
 .case-duration { margin-top: 6px; }
-.empty-slot .shelf-add-tape { height: 92%; opacity: .86; }
 .shelf-empty { color: #f2d7b2; }
 .shelf-nav {
   display: flex;
@@ -447,7 +446,6 @@ body.movie-tape-loaded #player { object-fit: contain; margin: 0; }
 .shelf-search { flex-basis: 108px; }
 .movie-shelf.show-disc-menu .shelf-toolbar,
 .movie-shelf.show-disc-menu .shelf-subheading,
-.movie-shelf.show-disc-menu .shelf-caption,
 .movie-shelf.show-disc-menu .shelf-rail,
 .movie-shelf.show-disc-menu .shelf-nav,
 .movie-shelf.show-disc-menu .shelf-credits {
@@ -509,46 +507,6 @@ body.movie-tape-loaded #player { object-fit: contain; margin: 0; }
   outline-offset: 2px;
 }
 
-/* Optional local scan crops and unobtrusive editor, below the five-case rail. */
-.shelf-case .custom-spine-image {
-  position: absolute;
-  inset: 2px;
-  width: calc(100% - 4px);
-  height: calc(100% - 4px);
-  object-fit: fill;
-  border-radius: 1px;
-}
-.shelf-case.custom-spine .case-photo { visibility: hidden; }
-.shelf-case.rental .case-photo { object-fit: contain; filter: none; }
-.shelf-sleeve-editor {
-  margin-top: 10px;
-  color: #ead1ac;
-  font: 11px/1.4 "Courier New", monospace;
-}
-.shelf-sleeve-editor summary { cursor: pointer; }
-.shelf-sleeve-editor select, .shelf-sleeve-editor input[type="file"] {
-  display: block;
-  width: 100%;
-  margin: 7px 0;
-}
-.sleeve-preview {
-  display: block;
-  width: 42px;
-  height: 225px;
-  margin: 12px auto;
-  background: #25170e;
-  border: 2px solid #d7b784;
-}
-.sleeve-crop-controls { display: grid; gap: 6px; }
-.sleeve-crop-controls label {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-.sleeve-crop-controls input { width: 54%; }
-.sleeve-actions { display: flex; gap: 8px; margin: 9px 0; }
-.movie-shelf.show-disc-menu .shelf-sleeve-editor { display: none; }
-
 /* Varied plain-paper rental spines when no matching cover is available. */
 .shelf-case.copy.kraft {
   background: repeating-linear-gradient(-4deg, #cfb68a 0 3px, #c3a477 3px 5px);
@@ -563,8 +521,57 @@ body.movie-tape-loaded #player { object-fit: contain; margin: 0; }
   background: repeating-linear-gradient(90deg, #3d3933 0 4px, #24221e 4px 6px);
   color: #f5ecd4;
 }
-.catalogue-detail, .shelf-message .case-credit {
+
+/* Real fitted sleeve artwork comes from the exact matching title only.
+   The crop uses the original source proportions, with a paper-label fallback. */
+.spine-art {
+  position: absolute;
+  inset: 1px 2px 1px 1px;
+  z-index: 2;
   display: block;
-  margin: 4px 0;
+  opacity: 0;
+  overflow: hidden;
+  pointer-events: none;
+  border-radius: 1px 2px 2px 1px;
 }
-.shelf-message .shelf-local { margin-top: 5px; }
+.shelf-case.has-spine .spine-art { opacity: 1; }
+.spine-image {
+  display: block;
+  position: absolute;
+  object-fit: fill;
+  max-width: none;
+  max-height: none;
+}
+.shelf-case.has-spine .case-top,
+.shelf-case.has-spine .case-title,
+.shelf-case.has-spine .case-sticker,
+.shelf-case.has-spine .case-duration {
+  opacity: 0;
+}
+/* A real cassette-box texture supplied in Oliver's artwork ZIP. */
+.shelf-case.copy.caseless {
+  background: #272523 url("assets/shelf/caseless-vhs.png") center / 100% 100% no-repeat;
+  border-left-color: #272523;
+}
+.shelf-case.caseless .case-title {
+  position: absolute;
+  top: 30%;
+  bottom: 16%;
+  left: 14%;
+  right: 14%;
+  color: #26231e;
+  font: bold clamp(12px, 1.7vw, 16px)/1 "Comic Sans MS", cursive;
+  margin: 0;
+}
+.shelf-case.caseless .case-top,
+.shelf-case.caseless .case-sticker,
+.shelf-case.caseless .case-duration { opacity: 0; }
+.shelf-case.has-spine:focus-visible { outline: 2px solid #f1d38a; }
+
+/* Pre-cropped scans retain their own proportions, including slimmer DVD boxes. */
+.shelf-case.has-spine { background: #211e1a; }
+.spine-image.fitted { object-fit: contain; }
+.shelf-item.dvd-sleeve { flex-basis: calc((100% - 28px) * .146); }
+@media (max-width: 600px) {
+  .shelf-item.dvd-sleeve { flex-basis: calc((100% - 16px) * .146); }
+}

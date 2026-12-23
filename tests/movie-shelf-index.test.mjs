@@ -12,7 +12,7 @@ for (const movie of rows) {
   assert.equal(movie.type, 'Movie');
   assert.ok(movie.title);
   assert.ok(movie.source_count >= 1);
-  assert.equal(movie.url, undefined);
+  assert.match(movie.url, /^https?:\/\//);
   assert.equal(movie.cover, undefined);
 }
 const byTitle = title => rows.find(movie => movie.title === title);
@@ -28,4 +28,12 @@ assert.equal(byTitle('Fight Club (1999)').duration_seconds, null);
 for (const title of ['Pikachu Christmas', 'Robotboy - Halloween', 'Doctor Who — The Christmas Invasion']) {
   assert.equal(byTitle(title), undefined);
 }
-console.log('PASS: ' + rows.length + ' film titles and editions; distinct versions and metadata-only index.');
+vm.runInContext(readFileSync(new URL('../movie-shelf-artwork.js', import.meta.url), 'utf8'), context);
+const artwork = context.BOOTLEG_SHELF_ARTWORK;
+assert.ok(Object.keys(artwork).length >= 8);
+for (const [title, spine] of Object.entries(artwork)) {
+  assert.ok(byTitle(title), title + ' matches an exact indexed title');
+  assert.ok(readFileSync(new URL('../' + spine.url, import.meta.url)).length > 0);
+  assert.ok(spine.credit);
+}
+console.log('PASS: ' + rows.length + ' film titles and editions, existing playable links and eight fitted sleeves.');

@@ -1,6 +1,5 @@
 /* Bootleg Broadcast • a separate, opt-in film cabinet.
- * This never changes the shared live schedule. Media is either explicitly
- * cleared in movie-shelf-catalogue.js or selected from the visitor's device.
+ * Cases use the existing video catalogue, without changing the shared schedule.
  */
 (() => {
   'use strict';
@@ -36,19 +35,20 @@
   const normalizeTitle = text => String(text || '').normalize('NFKD').toLowerCase()
     .replace(/\p{Mark}/gu, '').replace(/[^\p{Letter}\p{Number}]+/gu, '');
   const clearedTitles = new Set(playableCatalogue.map(movie => normalizeTitle(movie.title)));
-  const caseStyles = ['copy', 'copy kraft', 'copy grey', 'copy white', 'copy black'];
+  const caseStyles = ['copy', 'copy kraft', 'copy grey', 'copy white', 'copy black', 'copy caseless'];
+  const artwork = globalThis.BOOTLEG_SHELF_ARTWORK || {};
   const catalogue = [
     ...playableCatalogue,
     ...(globalThis.BOOTLEG_SHELF_INDEX || [])
-      .filter(movie => movie.type === 'Movie' && movie.title && !clearedTitles.has(normalizeTitle(movie.title)))
+      .filter(movie => movie.type === 'Movie' && movie.title && movie.url && !clearedTitles.has(normalizeTitle(movie.title)))
       .map((movie, index) => ({
         ...movie,
-        catalogueOnly: true,
         case_style: index % 13 === 0 ? 'rental' : caseStyles[index % caseStyles.length]
       }))
   ];
-  const localMovies = [];
-  const localUrls = new Set();
+  // Put fitted original sleeves first; the remaining collection is alphabetical.
+  catalogue.sort((a, b) => Number(Boolean(artwork[b.title])) - Number(Boolean(artwork[a.title])) ||
+    a.title.localeCompare(b.title, 'en-GB', {numeric: true, sensitivity: 'base'}));
   let activeMovie = null;
   let lastOpener = null;
 
@@ -167,26 +167,13 @@
   const close = button('shelf-close', '×', () => dialog.close());
   close.setAttribute('aria-label', 'Close video shelf');
   header.append(heading, close);
-  const subheading = element('p', 'shelf-subheading', 'Slide the spines · Insert a playable tape or inspect a film');
+  const subheading = element('p', 'shelf-subheading', 'Slide along the spines · Select a movie to play');
   const toolbar = element('div', 'shelf-toolbar');
   const search = element('input', 'shelf-search');
   search.type = 'search';
   search.placeholder = 'Find a film…';
   search.setAttribute('aria-label', 'Find a film');
-  const localInput = element('input', '');
-  localInput.type = 'file';
-  localInput.accept = 'video/*,.mp4,.webm,.ogv,.mov,.m4v';
-  localInput.multiple = true;
-  localInput.hidden = true;
-  const addLocal = button('shelf-local', '+ MY OWN FILMS', () => localInput.click());
-  const discInput = element('input', '');
-  discInput.type = 'file';
-  discInput.multiple = true;
-  discInput.accept = 'video/*,image/*,.mp4,.webm,.ogv,.mov,.m4v,.json';
-  discInput.hidden = true;
-  const addDisc = button('shelf-local', '+ MY DVD', () => discInput.click());
-  toolbar.append(search, addLocal, addDisc, localInput, discInput);
-  const privacy = element('p', 'shelf-caption', 'Catalogue cases link to programme details. Your own tapes stay on this device.');
+  toolbar.append(search);
   const rail = element('div', 'shelf-rail');
   rail.setAttribute('aria-label', 'Movie cases');
   const previous = button('shelf-step', '‹', () => rail.scrollBy({left: -rail.clientWidth * .8, behavior: motion()}));
@@ -206,8 +193,7 @@
   const discMenu = element('section', 'disc-menu');
   discMenu.hidden = true;
   discMenu.setAttribute('aria-label', 'DVD menu');
-  const sleeveEditor = BootlegSleeveEditor.create({element, button, refresh: render});
-  dialog.append(header, subheading, toolbar, privacy, rail, nav, message, credits, discMenu, sleeveEditor.details);
+  dialog.append(header, subheading, toolbar, rail, nav, message, credits, discMenu);
   document.body.append(dialog);
 
   function motion() {
@@ -334,54 +320,48 @@
     updateDisplay();
   }
 
-  function showCatalogueDetails(movie) {
-    const parts = [movie.title];
-    const minutes = [...new Set((movie.durations_seconds || []).map(seconds => Math.round(seconds / 60)))];
-    if (minutes.length > 1) parts.push(minutes[0] + '–' + minutes.at(-1) + ' min · versions vary');
-    else if (minutes.length === 1) parts.push(minutes[0] + ' min');
-    else parts.push('Runtime not recorded');
-    if (movie.channels?.length) parts.push(movie.channels.join(' / '));
-    parts.push((movie.source_count || 1) + ' catalogue source(s)');
-    message.replaceChildren(element('strong', 'catalogue-detail', parts.join(' · ')));
-    message.append(element('span', 'catalogue-detail', 'Browse the existing source record or insert your own compatible film.'));
-    const lookupLink = (label, href) => {
-      const link = element('a', 'case-credit', label);
-      link.href = href;
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
-      message.append(link);
-    };
-    for (const title of movie.lookup_titles || []) {
-      lookupLink('SOURCE LIBRARY — ' + title, 'sources.html?query=' + encodeURIComponent(title));
-    }
-    if (movie.origins?.includes('december')) {
-      lookupLink('DECEMBER FILM SCHEDULE', 'https://github.com/BootlegProductions/Bootleg-Broadcast/blob/main/DECEMBER-LINEUP.md#feature-films-added-9-december');
-    }
-    if (!movie.lookup_titles?.length && movie.origins?.includes('holiday')) {
-      lookupLink('HOLIDAY SCHEDULE', 'schedule-audit.html');
-    }
-    const local = button('shelf-local', 'INSERT MY OWN COPY', () => localInput.click());
-    message.append(local);
-    message.scrollIntoView?.({block: 'nearest', behavior: motion()});
+  function addSpineArt(cover, spine) {
+    const crop = spine.crop || [0, 0, 1, 1];
+    const [x, y, width, height] = crop;
+    if (!spine.url || width <= 0 || height <= 0) return;
+    const wrap = element('span', 'spine-art');
+    const image = element('img', 'spine-image');
+    image.alt = '';
+    image.loading = 'lazy';
+    image.referrerPolicy = 'no-referrer';
+    image.style.width = (100 / width) + '%';
+    image.style.height = (100 / height) + '%';
+    image.style.left = (-100 * x / width) + '%';
+    image.style.top = (-100 * y / height) + '%';
+    if (x === 0 && y === 0 && width === 1 && height === 1) image.classList.add('fitted');
+    image.addEventListener('load', () => cover.classList.add('has-spine'));
+    image.addEventListener('error', () => wrap.remove());
+    image.src = spine.url;
+    wrap.append(image);
+    cover.append(wrap);
   }
 
   function render() {
     const query = search.value.trim().toLowerCase();
     const normalizedQuery = normalizeTitle(query);
     message.replaceChildren();
-    const rows = [...playableCatalogue, ...localMovies, ...catalogue.slice(playableCatalogue.length)]
+    const rows = catalogue
       .filter(movie => !normalizedQuery || normalizeTitle([
         movie.title, ...(movie.lookup_titles || []), ...(movie.channels || [])
       ].join(' ')).includes(normalizedQuery));
     rail.replaceChildren();
     creditList.replaceChildren();
-    sleeveEditor.updateRows(rows);
     for (const movie of rows) {
       const item = element('article', 'shelf-item');
-      const cover = button('shelf-case ' + (movie.case_style || 'copy'), '', () => movie.catalogueOnly ? showCatalogueDetails(movie) : selectMovie(movie));
-      cover.setAttribute('aria-label', (movie.catalogueOnly ? 'Inspect ' : 'Insert ') + movie.title);
+      const cover = button('shelf-case ' + (movie.case_style || 'copy'), '', () => selectMovie(movie));
+      cover.setAttribute('aria-label', 'Insert ' + movie.title);
+      const spine = artwork[movie.title];
+      if (spine) {
+        if (spine.format === 'dvd') item.classList.add('dvd-sleeve');
+        addSpineArt(cover, spine);
+      }
       cover.append(element('span', 'case-top', movie.disc ? 'DVD · VIDEO' : movie.case_style === 'rental' ? 'BOOTLEG RENTAL' : 'VHS · VIDEO'));
-      if (movie.cover) {
+      if (movie.cover && !spine) {
         const image = element('img', 'case-photo');
         image.src = movie.cover;
         image.alt = '';
@@ -395,14 +375,13 @@
       }
       cover.append(
         element('strong', 'case-title', movie.title),
-        element('span', 'case-sticker', movie.catalogueOnly ? 'CATALOGUE' : movie.local ? 'YOUR COPY' : 'PLAYABLE'),
-        element('span', 'case-duration', movie.duration_seconds ? Math.round(movie.duration_seconds / 60) + ' MIN' : movie.catalogueOnly ? 'RUNTIME ?' : 'LOCAL VIDEO')
+        element('span', 'case-sticker', 'REWIND ME'),
+        element('span', 'case-duration', movie.duration_seconds ? Math.round(movie.duration_seconds / 60) + ' MIN' : 'RUNTIME ?')
       );
-      sleeveEditor.applyToCase(movie, cover);
       item.append(cover);
       const creditRow = element('p', 'credit-row');
       if (movie.source_page) {
-        const credit = element('a', 'case-credit', movie.rights + ' · film source');
+        const credit = element('a', 'case-credit', movie.title + ' · ' + (movie.rights || 'source record'));
         credit.href = movie.source_page;
         credit.target = '_blank';
         credit.rel = 'noopener noreferrer';
@@ -415,67 +394,28 @@
         credit.rel = 'noopener noreferrer';
         creditRow.append(credit);
       }
-      rail.append(item);
-      if (movie.source_page) creditList.append(creditRow);
-    }
-    // Keep five spine positions visible; an empty slot is not a fake movie.
-    if (!query && rows.length < 5) {
-      for (let i = rows.length; i < 5; i++) {
-        const empty = element('article', 'shelf-item empty-slot');
-        if (i === rows.length) {
-          const add = button('shelf-case copy shelf-add-tape', '', () => localInput.click());
-          add.setAttribute('aria-label', 'Add your own film');
-          add.append(element('span', 'case-top', 'VHS'), element('strong', 'case-title', '+ Your own tape'), element('span', 'case-sticker', 'ADD FILM'));
-          empty.append(add);
-        }
-        rail.append(empty);
+      if (spine?.source) {
+        const credit = element('a', 'case-credit', spine.credit || 'Sleeve artwork source');
+        credit.href = spine.source;
+        credit.target = '_blank';
+        credit.rel = 'noopener noreferrer';
+        creditRow.append(credit);
+      } else if (spine?.credit) {
+        creditRow.append(element('span', 'case-credit', spine.credit));
       }
+      if (movie.url) {
+        const link = element('a', 'case-credit', 'Check ' + movie.title + ' video link');
+        link.href = movie.url;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        creditRow.append(link);
+      }
+      rail.append(item);
+      creditList.append(creditRow);
     }
-    const playableCount = rows.filter(movie => !movie.catalogueOnly).length;
-    count.textContent = rows.length + (rows.length === 1 ? ' film' : ' films') + ' · ' + playableCount + ' playable';
-    if (!rows.length) rail.append(element('p', 'shelf-empty', 'No matching films. Try another title or add your own video.'));
+    count.textContent = rows.length + (rows.length === 1 ? ' film' : ' films');
+    if (!rows.length) rail.append(element('p', 'shelf-empty', 'No matching films. Try another title.'));
     rail.scrollLeft = 0;
-  }
-
-  function addFiles() {
-    let added = 0;
-    for (const file of localInput.files || []) {
-      if (!file.type.startsWith('video/') && !/\.(mp4|webm|ogv|mov|m4v)$/i.test(file.name)) continue;
-      const url = URL.createObjectURL(file);
-      localUrls.add(url);
-      localMovies.push({
-        id: 'local-' + localMovies.length,
-        title: file.name.replace(/\.[^.]+$/, ''),
-        type: 'Movie',
-        url,
-        local: true,
-        case_style: localMovies.length % 3 === 1 ? 'rental' : 'copy'
-      });
-      added++;
-    }
-    localInput.value = '';
-    search.value = '';
-    render();
-    message.textContent = added ? added + ' personal film(s) added for this visit.' : 'Choose a browser-compatible video file.';
-  }
-
-  async function addDiscFiles() {
-    try {
-      const movie = await BootlegDiscMenu.importDisc(discInput.files, file => {
-        const url = URL.createObjectURL(file);
-        localUrls.add(url);
-        return url;
-      });
-      movie.id = 'local-disc-' + localMovies.length;
-      localMovies.push(movie);
-      search.value = '';
-      render();
-      showDiscMenu(movie);
-    } catch (error) {
-      message.textContent = error.message || 'Unable to open that disc.';
-    } finally {
-      discInput.value = '';
-    }
   }
 
   function updateDisplay() {
@@ -503,8 +443,6 @@
   }
 
   search.addEventListener('input', render);
-  localInput.addEventListener('change', addFiles);
-  discInput.addEventListener('change', addDiscFiles);
   dialog.addEventListener('keydown', event => event.stopPropagation());
   dialog.addEventListener('close', () => {
     hideDiscMenu();
@@ -515,8 +453,5 @@
     player.addEventListener(event, updateDisplay);
   }
   setInterval(updateDisplay, 500);
-  window.addEventListener('pagehide', event => {
-    if (!event.persisted) localUrls.forEach(url => URL.revokeObjectURL(url));
-  });
   updateDisplay();
 })();

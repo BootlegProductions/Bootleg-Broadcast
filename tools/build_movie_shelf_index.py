@@ -1,7 +1,7 @@
-"""Build the searchable movie shelf from the existing media catalogue.
+"""Build the searchable movie shelf from existing Broadcast films.
 
-This metadata index contains no new stream or cover URLs. On-demand
-playback sources are maintained separately in movie-shelf-catalogue.js.
+Every playable case reuses an existing catalogue or scheduled source.
+No searches for or additions of new video sources are performed.
 """
 from pathlib import Path
 from hashlib import sha1
@@ -67,7 +67,7 @@ def build_index(programmes, holiday_programmes=(), december_windows=None):
     for programme, origin in all_rows:
         raw_title = str(programme.get("title") or "").strip()
         if (programme.get("type") != "Movie" or not raw_title or not programme.get("url")
-            or raw_title in NOT_FILMS or raw_title.startswith("Doctor Who —")):
+            or programme.get("broadcast_held") or raw_title in NOT_FILMS or raw_title.startswith("Doctor Who —")):
             continue
         title = TITLE_ALIASES.get(raw_title, raw_title)
         key = normalized(title)
@@ -77,6 +77,7 @@ def build_index(programmes, holiday_programmes=(), december_windows=None):
                 "title": title,
                 "type": "Movie",
                 "source_keys": set(),
+                "sources": [],
                 "durations": set(),
                 "channels": set(),
                 "lookup_titles": set(),
@@ -91,6 +92,14 @@ def build_index(programmes, holiday_programmes=(), december_windows=None):
             seconds = 0
         if seconds > 0:
             entry["durations"].add(round(seconds))
+        # Prefer the exact scheduled editions, then sources with more evidence.
+        # Other candidate URLs must come from the same existing title record.
+        source = str(programme["url"])
+        if urlsplit(source).scheme not in ("http", "https"):
+            continue
+        rank = (origin == "december", bool(programme.get("direct_link_check")), bool(programme.get("metadata_filename_confirmed")), seconds > 0)
+        alternates = [u for u in programme.get("alternates", []) if isinstance(u, str) and urlsplit(u).scheme in ("http", "https")]
+        entry["sources"].append((rank, source, round(seconds) if seconds > 0 else None, programme.get("source_page"), alternates))
         names = programme.get("channels") or [programme.get("channel")]
         if isinstance(names, str):
             names = [names]
@@ -102,7 +111,17 @@ def build_index(programmes, holiday_programmes=(), december_windows=None):
     rows = []
     for entry in groups.values():
         durations = sorted(entry.pop("durations"))
-        entry["duration_seconds"] = durations[-1] if durations else None
+        candidates = sorted(entry.pop("sources"), key=lambda row: row[0], reverse=True)
+        if not candidates:
+            continue
+        primary = candidates[0]
+        entry["url"] = primary[1]
+        entry["duration_seconds"] = primary[2] or (durations[-1] if durations else None)
+        entry["source_page"] = primary[3]
+        # Same film title/edition only; existing compatible alternate URLs can
+        # be reused without inventing alternate media or changing the schedule.
+        ordered_urls = [u for candidate in candidates for u in [candidate[1], *candidate[4]]]
+        entry["alternates"] = [u for u in dict.fromkeys(ordered_urls) if u != primary[1]]
         entry["durations_seconds"] = durations
         entry["source_count"] = len(entry.pop("source_keys"))
         for key in ("channels", "lookup_titles", "origins"):
@@ -124,7 +143,7 @@ def main():
     windows = json.loads(re.search(r"const windows = (.+?);\s*\n", december, re.DOTALL).group(1))
     movies = build_index(source, holiday, windows)
     text = (
-        "/* Generated from existing film metadata; not a playback catalogue. */\n"
+        "/* Generated from existing Broadcast film sources and metadata. */\n"
         "globalThis.BOOTLEG_SHELF_INDEX = [\n"
         + ",\n".join("  " + json.dumps(row, ensure_ascii=False, separators=(", ", ": ")) for row in movies)
         + "\n];\n"

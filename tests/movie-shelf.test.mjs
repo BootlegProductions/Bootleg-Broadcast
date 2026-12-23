@@ -41,17 +41,15 @@ const context = {
 };
 vm.createContext(context);
 vm.runInContext(readFileSync(new URL('../movie-shelf-catalogue.js',import.meta.url),'utf8'),context);
-for (const script of ['movie-disc-menu.js','movie-sleeve-editor.js','movie-shelf.js']) {
-  vm.runInContext(readFileSync(new URL('../'+script,import.meta.url),'utf8'),context);
-}
+vm.runInContext(readFileSync(new URL('../movie-shelf.js',import.meta.url),'utf8'),context);
 const cabinet=el('stage').children[0], dialog=body.children[0];
 assert.equal(context.BOOTLEG_SHELF_MOVIES.length, 3);
 cabinet.children[2].children[0].click();
 assert.ok(dialog.open);
-const rail=dialog.children[4];
-assert.equal(rail.children.length,5,'Five visible spine positions including an add-tape slot and empty space');
-assert.equal(rail.children[3].children[0].attrs['aria-label'],'Add your own film');
-rail.children[0].children[0].click();
+const rail=dialog.children[3];
+assert.equal(rail.children.length,3,'Only the existing film cases are shown');
+assert.equal(dialog.children[2].children.length,1,'Search only, no upload controls');
+rail.children.find(row => row.children[0].attrs['aria-label']==='Insert Nosferatu (1922)').children[0].click();
 assert.equal(target.mode,'ondemand');
 assert.equal(target.item.channel,undefined,'Preserve previous live channel');
 assert.equal(target.item.shelfId,'shelf-nosferatu');
@@ -68,4 +66,4 @@ controls.children[5].click();
 assert.equal(context.poweredOn,false);assert.equal(target.up,true);assert.equal(target.next,true);
 controls.children[1].click();
 assert.equal(dialog.open,true,'TV/AV also opens the shelf');
-console.log('PASS: shelf opens, three curated films, insert, original channel preserved, timer, eject, physical controls');
+console.log('PASS: shelf opens, existing films, insert, original channel preserved, timer, eject, physical controls');

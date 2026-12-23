@@ -45,12 +45,10 @@ vm.runInContext(readFileSync(new URL('../broadcast-ui.js',import.meta.url),'utf8
 vm.runInContext('Broadcast.load()',context);
 assert.equal(loads.at(-1).offset,20);
 vm.runInContext(readFileSync(new URL('../movie-shelf-catalogue.js',import.meta.url),'utf8'),context);
-for (const script of ['movie-disc-menu.js','movie-sleeve-editor.js','movie-shelf.js']) {
-  vm.runInContext(readFileSync(new URL('../'+script,import.meta.url),'utf8'),context);
-}
+vm.runInContext(readFileSync(new URL('../movie-shelf.js',import.meta.url),'utf8'),context);
 const cabinet=el('stage').children[0],dialog=body.children[0];
 cabinet.children[2].children[0].click();
-dialog.children[4].children[0].children[0].click();
+dialog.children[3].children.find(row=>row.children[0].attrs['aria-label']==='Insert Nosferatu (1922)').children[0].click();
 assert.equal(context.currentChannel,1);
 assert.equal(loads.at(-1).p.shelfId,'shelf-nosferatu');
 assert.equal(loads.at(-1).offset,0);
@@ -62,7 +60,7 @@ assert.equal(loads.at(-1).p.slot_id,'B');
 assert.equal(loads.at(-1).offset,36);
 assert.equal(vm.runInContext('Broadcast.mode()',context),'live');
 cabinet.children[2].children[0].click();
-dialog.children[4].children[1].children[0].click();
+dialog.children[3].children.find(row=>row.children[0].attrs['aria-label']==='Insert The Cabinet of Dr. Caligari (1920)').children[0].click();
 nextSlot={item:slotB,index:1,offset:60};
 vm.runInContext('Broadcast.ended()',context);
 context.tick();

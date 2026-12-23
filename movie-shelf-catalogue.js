@@ -1,5 +1,5 @@
-/* Only public-domain or expressly licensed films; do not scrape the unreviewed
- * schedule. Each record includes reference and source URL. */
+/* Separately reviewed films to include alongside the existing Broadcast catalogue.
+ * Each record includes reference and source URL. */
 globalThis.BOOTLEG_SHELF_MOVIES = [
   {
     "id": "shelf-nosferatu",

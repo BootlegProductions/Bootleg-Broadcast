@@ -4,8 +4,8 @@
 
 - Shifted the desktop CRT and aligned player a further 90px right at laptop resolution, without resizing; the outer rear can crop while the interactive front remains visible. Portrait and mobile layouts are unchanged.
 - Added a separate TV/AV remote control, corrected keyboard Enter activation for the photographed controls, and kept return-to-live from both tape completion and channel selection.
-- Indexed 328 existing film titles and editions from the source library and seasonal overrides in the searchable five-spine shelf, alongside the three reviewed playable films. No additional video URLs were introduced by the index.
-- Added a local DVD-file menu with chapter and extra selection, unavailable feature states, and a local sleeve crop tool for full-wrap scans.
+- Linked the searchable five-spine film shelf directly to 327 existing film titles/editions plus three existing reviewed films. Selections use existing sources and recorded alternates, not an upload form; held commentary remains excluded.
+- Removed the local sleeve and disc import controls. Fitted eight matched sleeve excerpts from Oliver’s ZIP and the supplied Archive collections automatically, retained distinct rental and photocopy fallback styles, and preserved data-driven DVD menu support.
 
 ## 22 December 2026
 
